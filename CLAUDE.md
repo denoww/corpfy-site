@@ -8,10 +8,12 @@ ou clica Entrar se já é cliente. Contrato de origem: 04/12/2026 (9 cartões, t
 **Deploy = `git push` no `main`.** O Pages publica direto (~1 min + cache). Conferir:
 `diff <(curl -s https://www.corpfy.com/index.html) index.html && echo "prod == HEAD"`
 
-⛔ **Ainda SEM domínio próprio e SEM arquivo `CNAME`.** Quem liga o domínio é a sessão
-principal: configura o DNS, define a variável do repo `CORPFY_CNAME_LIBERADO=1`, commita o
-`CNAME` (`www.corpfy.com`) e então pode remover a trava (e) do `guarda.yml`. Depois disso, ligar
-o ping do IndexNow (copiar `indexnow.py` e o passo do `seo.yml` do `baterponto-site`).
+**Domínio próprio no ar: `www.corpfy.com`** (arquivo `CNAME` na raiz; não apagar). O apex
+`corpfy.com` tem os registros A/AAAA do GitHub Pages e redireciona para o `www`. **HTTPS
+obrigatório** ligado no Pages. Search Console do domínio `corpfy.com` verificado, com o
+`sitemap.xml` enviado. A variável do repo `CORPFY_CNAME_LIBERADO=1` está definida, então a trava
+(e) do `guarda.yml` passa; pode ser removida de vez. Falta ligar o ping do IndexNow (copiar
+`indexnow.py` e o passo do `seo.yml` do `baterponto-site`).
 A chave `7b3e9c1a4f6d24b8e0a5c7d9f1234567.txt` fica na raiz: não apagar nem renomear.
 ⚠️ A `404.html` usa caminho RELATIVO (`s/img/...`), igual à home: funciona no github.io e na raiz
 do domínio; numa URL funda (`/a/b/c`) o logo some (`onerror`), mas a página e os botões seguem.
@@ -73,4 +75,3 @@ Ordem: `header.topo` → `#inicio` → `#janelas` → `#trilhas` → `#como` →
   final parado e seção com altura normal (`.motor--parado`)**; `?anim` força o caminho de usuário
   no headless e `?anim&ir=0.5` rola até essa fração do fecho (para print).
 - ⛔ O motor é genérico ("motor próprio, primeira linha em 2012"): NUNCA dizer que é o Seu Condomínio.
-- `s/js/motor.js` (WebGL da versão anterior) ficou no repositório, mas a home não o carrega mais.

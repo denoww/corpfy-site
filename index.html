@@ -842,7 +842,8 @@ button{font:inherit;color:inherit}
 
   /* WhatsApp flutuante some quando o rodapé aparece */
   var waf=$('.waf');
-  if('IntersectionObserver' in window){new IntersectionObserver(function(es){waf.classList.toggle('some',es[0].isIntersecting)}).observe($('.rp'))}
+  /* e também enquanto o palco do fecho (#motor) ocupa a tela, para não cobrir o botão dele */
+  if('IntersectionObserver' in window){var vis={};var ow=new IntersectionObserver(function(es){es.forEach(function(x){vis[x.target.id||'rp']=x.isIntersecting});waf.classList.toggle('some',vis.rp||vis.motor)});ow.observe($('.rp'));if($('#motor'))ow.observe($('#motor'))}
 
   /* a gaveta */
   var gv=$('#gaveta'),gt=$('.gaveta__tela',gv),gi=$('.gaveta__info',gv),tit=$('#gv-tit'),atual=-1,origem=null;
