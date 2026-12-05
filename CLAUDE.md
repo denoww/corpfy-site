@@ -15,14 +15,14 @@ obrigatório** ligado no Pages. Search Console do domínio `corpfy.com` verifica
 (e) do `guarda.yml` passa; pode ser removida de vez. Falta ligar o ping do IndexNow (copiar
 `indexnow.py` e o passo do `seo.yml` do `baterponto-site`).
 A chave `7b3e9c1a4f6d24b8e0a5c7d9f1234567.txt` fica na raiz: não apagar nem renomear.
-⚠️ A `404.html` usa caminho RELATIVO (`s/img/...`), igual à home: funciona no github.io e na raiz
+A `404.html` é tema escuro só, como a home. ⚠️ Ela usa caminho RELATIVO (`s/img/...`), igual à home: funciona no github.io e na raiz
 do domínio; numa URL funda (`/a/b/c`) o logo some (`onerror`), mas a página e os botões seguem.
 
 ## Logo e cor da corpfy
 - **Logo é PLACEHOLDER** (04/12/2026), em caminhos FIXOS: `s/img/corpfy-logo.svg`,
   `s/img/corpfy-logo-negativo.svg`, `s/img/favicon.svg`. Para trocar o logo, troque os arquivos;
-  o HTML (header, rodapé, favicon, JSON-LD `logo`) não muda. ⚠️ O `s/img/og.png` (1200×630) foi
-  gerado com o placeholder: **regere quando o logo final chegar**.
+  o HTML (header, rodapé, favicon, JSON-LD `logo`) não muda. O `s/img/og.png` (1200×630, tema escuro #121212, H1 atual + logo 08e) foi
+  regerado em 05/12/2026 com o placeholder: **regere quando o logo final chegar**.
 - **Cor = verde Spotify `--cf-marca:#1DB954`.** Branco sobre ele dá 2,59:1 e REPROVA: só entra como
   destaque/ícone ou fundo com texto escuro `--cf-marca-texto:#121212` (7,24:1). Botão de ação com
   texto branco usa `--cf-acao:#117A37` (5,44:1 no #fff; 4,99:1 no #f5f5f7).

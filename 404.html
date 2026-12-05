@@ -8,16 +8,15 @@
 <!-- 404 não é indexada, mas os links são seguidos: é assim que o crawler reencontra
      as páginas boas a partir de um link velho quebrado. -->
 <meta name="robots" content="noindex, follow" />
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121212" />
+<meta name="theme-color" content="#121212" />
+<meta name="color-scheme" content="dark" />
 <!-- Caminho RELATIVO, como na home (decisão 04/12): funciona no github.io/corpfy-site/ e no
      domínio na raiz (/qualquer). Numa URL funda (/a/b/c) o logo some sem quebrar a página
      (onerror) e os botões continuam levando ao início e ao WhatsApp.
-     Tema: segue o sistema (sem JS); mesmos tokens --cf-* da home. -->
+     Tema: escuro só, igual à home (05/12/2026). -->
 <link rel="icon" type="image/svg+xml" href="s/img/favicon.svg" />
 <style>
-  :root{color-scheme:light;--cf-fundo:#fff;--cf-texto:#121212;--cf-suave:#545454;--cf-borda:#8A8A8A;--cf-foco:#117A37;--cf-verde:#1DB954;--cf-wa:#075E54;--cf-vis-claro:block;--cf-vis-escuro:none}
-  @media (prefers-color-scheme:dark){:root{color-scheme:dark;--cf-fundo:#121212;--cf-texto:#F2F2F2;--cf-suave:#A8A8A8;--cf-borda:#6E6E6E;--cf-foco:#1DB954;--cf-vis-claro:none;--cf-vis-escuro:block}}
+  :root{color-scheme:dark;--cf-fundo:#121212;--cf-texto:#F2F2F2;--cf-suave:#A8A8A8;--cf-borda:#6E6E6E;--cf-foco:#1DB954;--cf-verde:#1DB954;--cf-wa:#0B7A6D;--cf-vis-claro:none;--cf-vis-escuro:block}
   *{box-sizing:border-box}
   body{margin:0;min-height:100vh;display:flex;align-items:center;background:var(--cf-fundo);color:var(--cf-texto);padding:24px clamp(20px,6vw,64px);
     font:400 1.0625rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
@@ -45,7 +44,7 @@
     <p class="sub">Os nove produtos existem, e estão todos a um clique.</p> <!-- fonte: briefing — 9 produtos -->
     <nav aria-label="Caminhos">
       <a class="btn prim" href="/">Voltar ao início</a>
-      <a class="btn sec" href="/#portfolio">Ver o portfólio</a>
+      <a class="btn sec" href="/#janelas">Ver o portfólio</a>
       <a class="btn wa" href="https://wa.me/5562985673142?text=Ol%C3%A1%2C%20vim%20pelo%20corpfy%20e%20quero%20ajuda%20para%20escolher%20um%20sistema." target="_blank" rel="noopener" aria-label="Falar no WhatsApp com o corpfy (abre em nova aba)">Falar no WhatsApp</a>
     </nav>
   </main>
