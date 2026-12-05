@@ -285,7 +285,7 @@ TELAS = {
 
 # ---------------------------------------------------------------- produtos (fonte: site atual do corpfy)
 P = [
- dict(slug='beleza', nome='beleza', cor='#BE185D', site='https://beleza.corpfy.com', logar='https://beleza.corpfy.com/logar', host='beleza.corpfy.com',
+ dict(slug='beleza', nome='beleza', cor='#8A5A1C', site='https://beleza.corpfy.com', logar='https://beleza.corpfy.com/logar', host='beleza.corpfy.com',
       st='novo', st_txt='Novo · primeiros clientes', cat='Robôs de WhatsApp', iso='2026-12-04', data='dez 2026', pub='salao', pub_txt='Salão e consultório',
       desc='Robôs de WhatsApp sob medida para salão e consultório. O primeiro, a Fada, cobre falta de profissional.',
       preco='Orçado depois do diagnóstico.',
