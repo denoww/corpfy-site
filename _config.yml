@@ -1,0 +1,24 @@
+# Config do Jekyll — este site é HTML ESTÁTICO ESCRITO À MÃO (molde: baterponto-site).
+#
+# O GitHub Pages publica tudo que não começa com `.` ou `_`. Sem a lista abaixo, o playbook
+# interno (CLAUDE.md) e ferramentas ficariam SERVIDOS em texto plano. Arquivo SEM front matter
+# é copiado VERBATIM, então `index.html` segue byte a byte igual ao fonte e a conferência
+# `diff <(curl -s https://www.corpfy.com/index.html) index.html` continua valendo.
+#
+# `.github/`, `.whatsapp` e `.git*` já não são publicados (começam com ponto).
+# Sem `plugins:` de propósito: o sitemap é gerado pelo `.github/scripts/seo.py` (workflow seo.yml).
+
+url: "https://www.corpfy.com"
+
+exclude:
+  # documentação interna
+  - CLAUDE.md
+  - README.md
+  - "*.md"
+  # ferramentas locais (gerador, recorte de imagem etc.) — só rodam na máquina do dev
+  - tools
+  # defaults do Jekyll que o `exclude` substituiria se eu não os repetisse
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules

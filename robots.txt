@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Allow geral de propósito: libera também GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot,
+# ClaudeBot e Google-Extended — o assistente de IA é o canal medido das marcas
+# (ROADMAP_multi_produto.md §7.6/§8.6 no repo do ERP). Não endurecer sem medir.
+Sitemap: https://www.corpfy.com/sitemap.xml

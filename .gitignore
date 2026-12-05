@@ -1,0 +1,25 @@
+# Projeto do vídeo e os MP4 ficam fora do git
+video/
+*.mp4
+*.mov
+*.webm
+
+# Lixo de ferramenta / sistema
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+node_modules/
+__pycache__/
+*.pyc
+.playwright-mcp/
+tmp/
+*.log
+
+# Credenciais nunca entram
+.env
+.env.*
+*.pem
+*.key

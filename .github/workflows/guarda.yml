@@ -1,0 +1,108 @@
+# Guarda da vitrine www.corpfy.com: contato, destinos de login, domínio e copy.
+#
+# POR QUE ISTO EXISTE (molde: baterponto-site)
+# Número de WhatsApp errado, link de Entrar para um subdomínio que não existe, ou um CNAME
+# ligado antes da hora NÃO quebram nada visível: a página continua bonita e o lead some.
+# Este job transforma cada um desses erros mudos em CI vermelho.
+#
+# `.whatsapp` na raiz é a FONTE DA VERDADE do número (dotfile: o Pages não publica).
+# O HTML segue literal (sem front matter, para o `diff <(curl -s …) index.html` valer) e é
+# ESTE job que garante que o literal nunca divirja.
+
+name: guarda (contato, login, domínio, copy)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  guarda:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # (a)
+      - name: O número canônico é bem formado
+        run: |
+          CANON=$(cat .whatsapp | tr -d '[:space:]')
+          echo "canônico: $CANON"
+          echo "$CANON" | grep -qE '^55[0-9]{11}$' \
+            || { echo "::error::.whatsapp deve ser 55 + DDD + 9 dígitos (13 no total), veio '$CANON'"; exit 1; }
+
+      # (b) `git ls-files` confere só o que está RASTREADO.
+      - name: Todo link wa.me aponta para o número canônico
+        run: |
+          CANON=$(cat .whatsapp | tr -d '[:space:]')
+          FONTES=$(git ls-files '*.html' '*.py' '*.md' '*.txt')
+          ACHADOS=$(grep -Ioh 'wa\.me/[0-9]\{10,\}' $FONTES \
+                    | sed 's|wa\.me/||' | sort -u | grep -v "^$CANON$" || true)
+          if [ -n "$ACHADOS" ]; then
+            echo "::error::wa.me divergente do .whatsapp ($CANON): $ACHADOS"
+            grep -In 'wa\.me/[0-9]\{10,\}' $FONTES | grep -v "wa\.me/$CANON" || true
+            exit 1
+          fi
+          grep -q "wa\.me/$CANON" index.html \
+            || { echo "::error::index.html não tem nenhum link wa.me/$CANON"; exit 1; }
+          echo "todos os links wa.me batem com $CANON"
+
+      # (c)
+      - name: O telefone do dado estruturado bate com o canônico
+        run: |
+          CANON=$(cat .whatsapp | tr -d '[:space:]')
+          RUINS=$(grep -rIoh '"telephone" *: *"[^"]*"' --include='*.html' . \
+                  | grep -v "\"+$CANON\"" || true)
+          if [ -n "$RUINS" ]; then
+            echo "::error::JSON-LD com telefone que não é +$CANON: $RUINS"
+            exit 1
+          fi
+          echo "nenhum telefone divergente no JSON-LD"
+
+      # (d) Não existe login único da corpfy: cada sistema entra pelo SEU subdomínio, e só
+      # estes 8 existem (contrato de 04/12/2026; o Seevia é app, sem Entrar). Um typo como
+      # `hospedagen.corpfy.com/logar` daria erro de DNS para o cliente, e nada no site avisaria.
+      - name: Todo /logar da corpfy usa um dos 8 subdomínios do contrato
+        run: |
+          PERMITIDOS='beleza condominio baterponto atendeaqui vendeaqui acompanhaobra hospedagem tv'
+          FONTES=$(git ls-files '*.html' '*.txt' '*.md')
+          RUINS=""
+          for H in $(grep -Ioh 'https\?://[a-zA-Z0-9.-]*corpfy\.com/logar' $FONTES | sort -u); do
+            SUB=$(echo "$H" | sed -E 's#^https?://##; s#\.corpfy\.com/logar$##')
+            case " $PERMITIDOS " in
+              *" $SUB "*) [ "${H#https://}" != "$H" ] || RUINS="$RUINS $H(sem-https)";;
+              *) RUINS="$RUINS $H";;
+            esac
+          done
+          if [ -n "$RUINS" ]; then
+            echo "::error::link de login fora dos 8 subdomínios do contrato:$RUINS"
+            exit 1
+          fi
+          for SUB in $PERMITIDOS; do
+            grep -q "https://$SUB\.corpfy\.com/logar" index.html \
+              || { echo "::error::index.html sem o Entrar de $SUB.corpfy.com/logar (cartão perdeu o botão?)"; exit 1; }
+          done
+          echo "todos os /logar usam subdomínios do contrato, e os 8 estão na home"
+
+      # (e) ⛔ TRAVA DO DOMÍNIO. Enquanto o DNS de www.corpfy.com não estiver configurado, um
+      # arquivo CNAME faria o Pages redirecionar o github.io para um host que não responde —
+      # o site some. Quem LIGA o domínio é a sessão principal: ela configura o DNS, define a
+      # variável do repositório `CORPFY_CNAME_LIBERADO=1` (Settings > Variables) e só então
+      # commita o CNAME. Depois disso, esta trava pode ser removida de vez.
+      - name: Sem arquivo CNAME enquanto o domínio não for liberado
+        env:
+          LIBERADO: ${{ vars.CORPFY_CNAME_LIBERADO }}
+        run: |
+          if [ -e CNAME ] && [ "$LIBERADO" != "1" ]; then
+            echo "::error::arquivo CNAME presente sem a variável CORPFY_CNAME_LIBERADO=1 — o domínio ainda não foi ligado pela sessão principal"
+            exit 1
+          fi
+          echo "trava do domínio ok (CNAME presente: $([ -e CNAME ] && echo sim || echo não), liberado: ${LIBERADO:-não})"
+
+      # (f) Copy: sem emoji, sem "!", sem promessa proibida, grafia das marcas — no texto
+      # VISÍVEL (script/style/comentário fora). A regra vive no seo.py para não duplicar.
+      - name: Copy sem emoji, sem exclamação e sem promessa proibida
+        run: python3 .github/scripts/seo.py --copy
