@@ -49,18 +49,27 @@ veracidade: frase nova sem fonte não entra. O beleza não promete nenhuma funci
 não implementado); o Seevia só diz o que o roadmap do app dá como feito.
 Mudou um produto? Atualize o cartão, o `ItemList` do JSON-LD e o `llms.txt` juntos.
 
-## O que cada cartão leva (`index.html`, seção `#produtos`)
-`<article class="card" style="--m:<cor>" data-publico="empresa|condominio|hospedagem|salao">` com
-`.card__logo` (`assets/marcas/<slug>.svg`, `alt=""`), `.card__nome` (h3), `.card__desc` e
-`.card__acoes` com 3 ações, cada uma com `aria-label` que começa pelo texto visível e diz o produto:
-1. **Conhecer** (`.btn--marca`) → site do produto, nova aba;
-2. **Chamar no WhatsApp** (`.btn--wa`) → `wa.me/5562985673142?text=` do contrato, nova aba;
-3. **Entrar** (`.btn--link`) → `https://<sub>.corpfy.com/logar`, mesma aba; no Seevia é
-   "Baixar o app (Android)" (Google Play).
-Exceção beleza: selo "Novo", WhatsApp é o botão principal e "Conhecer" vira secundário
-(`.btn--sec`) enquanto o site está em construção.
-JS (inline, mínimo): chips de filtro (`aria-pressed`, `hidden`, status para leitor de tela) e o
-WhatsApp flutuante (IntersectionObserver). Sem JS: os 9 cartões aparecem, os chips somem, o
-flutuante fica visível no celular.
-Auditoria: o runner Playwright da integração (snippet do ux.md) mede 320/360/412/768/1024/1440,
-teclado, foco encoberto e sem-JS; o teto é o topo do 1º cartão ≤ 600px em 360×740.
+## Estrutura da página (`index.html`, venture studio, 04/12/2026, volta 2 do juiz)
+Ordem: `#topo` → `#inicio` → `#numeros` → `#tese` → `#como` → `#portfolio` → `#linha` → `#proximo` →
+`#duvidas` → rodapé. Abre como estúdio (tese e "como nasce") antes do catálogo.
+- **Header:** logo, nav (≥1024px; no celular `<details class="menu">`), **Entrar** =
+  `<details class="entrar-menu">` com os 8 `/logar` + Seevia (funciona sem JS; JS fecha com Esc,
+  clique fora e abre um menu por vez), WhatsApp (≥1024px), `button.tema-btn[aria-pressed]`.
+- **Hero:** rótulo "9 produtos · 1 motor · desde 2012", H1 único, motor SVG `aria-hidden`
+  (rótulos ≥13px no desktop; no celular `ol.motor__nomes` com os 9 nomes). "Já é cliente?" → `#entrar`.
+- **`#numeros`:** manchete h2 "8 produtos em 6 meses, sobre um motor de 2012." + 9 · 1 · 8 · 6.
+- **`#tese`:** 4 princípios + `.herda` ("O que um produto novo já herda no dia 1"; o que o motor
+  faz é atribuído só ao Seu Condomínio).
+- **`#portfolio`:** chips `.chip[aria-pressed]` + `#dir-total[role=status]` + 9
+  `article.card#p-<slug>[data-publico][style=--m:<cor>]`: `img.card__logo` (`alt=""`; Seu Condomínio
+  com `.card__logo--tile`, fundo branco), `.card__corpo` (h3 + `.card__desc` = `description` do
+  `ItemList`), `ul.card__meta` (`.tag--cat`, `.tag--ano`, `.tag--status[data-status=no-ar|novo|piloto]`),
+  `.card__acoes`: Conhecer (nova aba), WhatsApp (nova aba), Entrar + subdomínio (mesma aba;
+  Seevia = "App Android"). Ordem: Seu Condomínio, depois do mais novo ao mais antigo.
+- **Rodapé:** `nav#entrar` = uma lista só, cada produto com o nome (→ site) e Entrar (→ `/logar`).
+- ⚠️ Status verdadeiro: reservarhospedagem é **Em piloto** (llms do produto), nunca "No ar".
+**JS inline** (sem ele tudo aparece; `html.no-js` esconde chips e tema): tema (`localStorage['cf-tema']`,
+anti-flash no `<head>`), menus, filtro, flutuante (IntersectionObserver). Motor: o 1º quadro já
+mostra os 9 nós; anima só com JS e sem `prefers-reduced-motion`. Teste/print do tema:
+`index.html?tema=escuro|claro` (força sem gravar), com `google-chrome --headless=new
+--virtual-time-budget=7000 --screenshot=… file://…/index.html?tema=escuro`.

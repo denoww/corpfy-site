@@ -1,39 +1,58 @@
 # corpfy
 
-> Um sistema para cada problema do seu negócio.
+> Uma casa de produtos de software. Cada um resolve um problema.
 
-Vitrine dos produtos da empresa brasileira que faz o Seu Condomínio. Cada produto
-resolve um problema, tem site, preço e conta próprios, e todos rodam na plataforma do
-Seu Condomínio. Público: dono e gestor de empresa pequena no Brasil, salão de beleza e
-consultório, síndico, administradora de condomínio, quem opera hospedagem e vizinhança
-que quer vigiar junto. Site: https://www.corpfy.com/
+O corpfy é a casa de produtos de software da mesma empresa que faz o Seu Condomínio.
+É um venture studio no sentido literal: cria os próprios produtos, em vez de investir nos dos
+outros. Cada produto nasce para um problema só, tem nome, site e preço próprios, e todos rodam
+no mesmo motor: o sistema que faz o Seu Condomínio funcionar (primeira linha de código em
+setembro de 2012). Público: dono e gestor de empresa pequena no Brasil, salão de beleza e
+consultório, síndico, administradora de condomínio, quem opera hospedagem e vizinhança que quer
+vigiar junto. Site: https://www.corpfy.com/
 
-## Os produtos
-- baterponto (baterponto.app): ponto eletrônico no celular do funcionário, com NSR na tela no mesmo segundo e espelho de ponto. Grátis até 2 pessoas.
-- atendeaqui (atendeaqui.app): vários atendentes no mesmo WhatsApp, com chat do site e Telegram numa caixa de entrada só. Grátis com 1 atendente.
-- vendeaqui (vendeaqui.app): CRM de vendas em que o funil anda com o que o time já registra e a conversa abre no WhatsApp. Grátis para 1 usuário; a conta é aberta pela equipe.
-- acompanhaobra (acompanhaobra.app): obra do contrato ao termo de conclusão — cotação por link, contrato, medição, aditivo e documentação técnica. A primeira obra é grátis.
-- Corpflix (corpflix.com.br): TV de mídia indoor que a equipe instala, publica e vigia. Preço sob orçamento.
-- reservarhospedagem (reservarhospedagem.app): reserva direta, limpeza avisada no checkout e acerto com o proprietário, para condomínio com temporada, pousada e hotel pequeno. As 2 primeiras unidades são grátis.
-- Seu Condomínio (seucondominio.com.br): sistema de gestão para condomínios e administradoras — financeiro, portaria, app do morador e WhatsApp do condomínio.
-- Seevia (seevia.com.br): app de vizinhança solidária — as câmeras da casa no celular, ao vivo e gravadas, e os vizinhos que aceitarem compartilhar vendo junto. App só para Android.
-- beleza (beleza.corpfy.com): robôs de WhatsApp sob medida para salão de beleza e consultório odontológico; o primeiro, a Fada, cobre a falta de profissional. Projeto sob medida, orçado depois do diagnóstico.
+## Como um produto nasce
+1. Um problema concreto de negócio, que cabe numa frase.
+2. Montado sobre o motor, em vez de começar do zero.
+3. Abre primeiro para poucos clientes (é o que o beleza está fazendo agora).
+4. Ganha nome, site, preço e uma entrada própria (produto.corpfy.com/logar; o Seevia é app).
+
+## Linha do tempo
+- set/2012: primeira linha do motor, no Seu Condomínio (o carro-chefe).
+- jun/2026: Seevia.
+- jul/2026: baterponto e atendeaqui.
+- ago/2026: acompanhaobra.
+- set/2026: Corpflix e vendeaqui.
+- out/2026: reservarhospedagem.
+- dez/2026: beleza, o mais novo.
+Ou seja: 9 produtos, 1 motor, 8 lançados em 2026.
+
+## Os produtos (site; entrada de quem já é cliente)
+- Seu Condomínio (seucondominio.com.br; condominio.corpfy.com/logar): sistema de condomínio e administradora, o carro-chefe, onde o motor nasceu. Financeiro, portaria, app do morador, WhatsApp do condomínio e assembleia online.
+- beleza (beleza.corpfy.com; beleza.corpfy.com/logar): robôs de WhatsApp sob medida para salão de beleza e consultório odontológico; o primeiro, a Fada, cobre falta de profissional. Abrindo os primeiros clientes. Projeto sob medida, orçado depois do diagnóstico.
+- reservarhospedagem (reservarhospedagem.app; hospedagem.corpfy.com/logar): reserva direta no site próprio, limpeza avisada no checkout e acerto com o proprietário, para temporada, pousada e hotel pequeno. Em piloto: em operação em um condomínio piloto de temporada; o site de reservas e o acerto com o proprietário são marcados como piloto. As 2 primeiras unidades são grátis.
+- vendeaqui (vendeaqui.app; vendeaqui.corpfy.com/logar): CRM em que o funil anda quando o time registra contato, demonstração, proposta e venda; a conversa abre no WhatsApp. Grátis para 1 usuário; a conta é aberta pela equipe.
+- Corpflix (corpflix.com.br; tv.corpfy.com/logar): TV de mídia indoor; a equipe instala o player, publica o que o cliente manda e acompanha a tela. Preço sob orçamento, sem plano grátis.
+- acompanhaobra (acompanhaobra.app; acompanhaobra.corpfy.com/logar): obra do contrato ao termo de conclusão — cotação por link, contrato, cronograma, medição e aditivo. A primeira obra é grátis.
+- atendeaqui (atendeaqui.app; atendeaqui.corpfy.com/logar): WhatsApp (vários números), chat do site e Telegram numa caixa só, com vários atendentes. Grátis com 1 atendente. App iOS e Android.
+- baterponto (baterponto.app; baterponto.corpfy.com/logar): ponto no celular do funcionário, com o comprovante (NSR) na tela no mesmo segundo e espelho de ponto. Grátis até 2 pessoas. App iOS e Android.
+- Seevia (seevia.com.br; app Android no Google Play): vizinhança solidária — as câmeras da casa no celular, ao vivo e gravadas, e os vizinhos que aceitarem compartilhar vendo junto.
 
 ## O que o corpfy NÃO é
+- NÃO é investidor nem aceleradora de terceiros: não investe dinheiro em empresas, não tem demo day e não aceita startups de fora. Quem tem um problema de negócio que nenhum sistema resolve pode contar no WhatsApp; não há promessa de que vire produto.
 - NÃO é um sistema único: não existe login único nem pacote com todos os produtos; cada um é contratado e acessado separado.
-- NÃO vende nem cobra nada pela própria página: preço, teste e contratação são de cada produto.
-- O beleza NÃO tem agenda própria nem agendamento online para o cliente final: são robôs de WhatsApp sob medida, ligados ao sistema que o salão ou consultório já usa.
+- NÃO vende nada pela própria página: preço, teste e contratação são de cada produto.
+- O beleza NÃO tem agenda própria nem agendamento online: são robôs de WhatsApp sob medida.
 - NÃO temos número de clientes nem de anos de mercado para divulgar nesta página.
 
 ## Contato
 - WhatsApp: https://wa.me/5562985673142
 
 ## Detalhe de cada produto
-- https://www.baterponto.app/llms.txt
-- https://www.atendeaqui.app/llms.txt
-- https://www.vendeaqui.app/llms.txt
-- https://www.acompanhaobra.app/llms.txt
-- https://www.corpflix.com.br/llms.txt
-- https://www.reservarhospedagem.app/llms.txt
 - https://www.seucondominio.com.br/llms.txt
 - https://beleza.corpfy.com/llms.txt
+- https://www.reservarhospedagem.app/llms.txt
+- https://www.vendeaqui.app/llms.txt
+- https://www.corpflix.com.br/llms.txt
+- https://www.acompanhaobra.app/llms.txt
+- https://www.atendeaqui.app/llms.txt
+- https://www.baterponto.app/llms.txt

@@ -3,39 +3,50 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Página não encontrada — corpfy</title>
-<meta name="description" content="Esta página não existe ou mudou de lugar. Volte para o início e escolha o seu produto, ou chame a gente no WhatsApp." />
+<title>Página não encontrada · corpfy</title>
+<meta name="description" content="Esta página não existe. Volte ao início, veja o portfólio com os nove produtos ou fale com a gente no WhatsApp." />
 <!-- 404 não é indexada, mas os links são seguidos: é assim que o crawler reencontra
      as páginas boas a partir de um link velho quebrado. -->
 <meta name="robots" content="noindex, follow" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121212" />
 <!-- Caminho RELATIVO, como na home (decisão 04/12): funciona no github.io/corpfy-site/ e no
      domínio na raiz (/qualquer). Numa URL funda (/a/b/c) o logo some sem quebrar a página
-     (onerror) e os botões continuam levando ao início e ao WhatsApp. -->
+     (onerror) e os botões continuam levando ao início e ao WhatsApp.
+     Tema: segue o sistema (sem JS); mesmos tokens --cf-* da home. -->
 <link rel="icon" type="image/svg+xml" href="s/img/favicon.svg" />
 <style>
+  :root{color-scheme:light;--cf-fundo:#fff;--cf-texto:#121212;--cf-suave:#545454;--cf-borda:#8A8A8A;--cf-foco:#117A37;--cf-verde:#1DB954;--cf-wa:#075E54;--cf-vis-claro:block;--cf-vis-escuro:none}
+  @media (prefers-color-scheme:dark){:root{color-scheme:dark;--cf-fundo:#121212;--cf-texto:#F2F2F2;--cf-suave:#A8A8A8;--cf-borda:#6E6E6E;--cf-foco:#1DB954;--cf-vis-claro:none;--cf-vis-escuro:block}}
   *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
-    background:#f5f5f7;color:#1d1d1f;padding:24px;
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
-  main{max-width:560px;text-align:center}
-  .simb{width:auto;height:48px;margin:0 auto 20px;display:block}
-  h1{font-size:clamp(28px,6vw,40px);line-height:1.12;margin:0 0 14px;font-weight:600}
-  p.sub{font-size:18px;line-height:1.5;color:#6e6e73;margin:0 0 28px}
-  nav{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-  a.btn{display:inline-flex;align-items:center;min-height:44px;border-radius:980px;padding:0 22px;font-size:17px;text-decoration:none}
-  a.cheio{background:#117A37;color:#fff}
-  a.wa{background:#075E54;color:#fff}
-  a:focus-visible{outline:3px solid #0066cc;outline-offset:3px}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;background:var(--cf-fundo);color:var(--cf-texto);padding:24px clamp(20px,6vw,64px);
+    font:400 1.0625rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  main{max-width:44rem;display:grid;gap:24px;justify-items:start}
+  .so-claro{display:var(--cf-vis-claro);height:34px;width:auto}
+  .so-escuro{display:var(--cf-vis-escuro);height:46px;width:auto;margin-left:-8px}
+  .rotulo{display:inline-flex;align-items:center;gap:8px;font:600 .8125rem/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--cf-suave)}
+  .rotulo::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--cf-verde)}
+  h1{margin:0;font-size:clamp(2.25rem,1.2rem + 4vw,4rem);line-height:1;letter-spacing:-.04em;font-weight:800}
+  p.sub{margin:0;font-size:clamp(1.0625rem,1rem + .5vw,1.3rem);line-height:1.5;color:var(--cf-suave)}
+  nav{display:flex;flex-wrap:wrap;gap:12px}
+  a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;padding:0 22px;border:1.5px solid transparent;font-weight:650;text-decoration:none;color:var(--cf-texto)}
+  a.prim{background:var(--cf-verde);color:#121212}
+  a.sec{border-color:var(--cf-borda)}
+  a.wa{background:var(--cf-wa);color:#fff}
+  a:focus-visible{outline:3px solid var(--cf-foco);outline-offset:3px}
 </style>
 </head>
 <body>
   <main>
-    <img class="simb" src="s/img/corpfy-logo.svg" alt="" width="122" height="48" onerror="this.remove()" />
-    <h1>Esta página não existe ou mudou de lugar.</h1>
-    <p class="sub">Volte para o início e escolha o seu produto, ou chame a gente no WhatsApp.</p>
+    <img class="so-claro" src="s/img/corpfy-logo.svg" alt="corpfy" width="100" height="34" onerror="this.remove()" />
+    <img class="so-escuro" src="s/img/corpfy-logo-negativo.svg" alt="corpfy" width="117" height="46" onerror="this.remove()" />
+    <span class="rotulo">Erro 404</span>
+    <h1>Esta página não existe.</h1>
+    <p class="sub">Os nove produtos existem, e estão todos a um clique.</p> <!-- fonte: briefing — 9 produtos -->
     <nav aria-label="Caminhos">
-      <a class="btn cheio" href="/" aria-label="Voltar ao início: página inicial do corpfy">Voltar ao início</a>
-      <a class="btn wa" href="https://wa.me/5562985673142?text=Ol%C3%A1%2C%20vim%20pelo%20corpfy%20e%20quero%20ajuda%20para%20escolher%20um%20sistema." target="_blank" rel="noopener" aria-label="Chamar no WhatsApp com a equipe do corpfy (abre em nova aba)">Chamar no WhatsApp</a>
+      <a class="btn prim" href="/">Voltar ao início</a>
+      <a class="btn sec" href="/#portfolio">Ver o portfólio</a>
+      <a class="btn wa" href="https://wa.me/5562985673142?text=Ol%C3%A1%2C%20vim%20pelo%20corpfy%20e%20quero%20ajuda%20para%20escolher%20um%20sistema." target="_blank" rel="noopener" aria-label="Falar no WhatsApp com o corpfy (abre em nova aba)">Falar no WhatsApp</a>
     </nav>
   </main>
 </body>
