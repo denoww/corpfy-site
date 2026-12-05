@@ -65,6 +65,10 @@ Ordem: `header.topo` → `#inicio` → `#janelas` → `#trilhas` → `#como` →
 - **`#janelas`:** "sala de controle" (9 · 1 · 8 · set 2012 + relógio local), chips de filtro
   (`aria-pressed`; janelas fora do filtro apagam, nenhuma sai do lugar), 9 `article.jan#p-<slug>`
   com mini-telas ILUSTRATIVAS (dados de exemplo, selo "ilustração") que trocam a cada 7 s.
+  Troca = regra GLOBAL (`@keyframes troca`): quadro opaco com corte seco de `visibility` (só um quadro na
+  tela por vez, sem fantasma) e o miolo apaga/acende 0,5 s em volta do corte (`miolo`). Sem ruído/scanline.
+  Selo no topo à direita nas 9, também no celular (a barra de título reserva `--ilu`); piso de texto `--piso`
+  (8 px numa tela de 170 px). Cada designer tem seu bloco de CSS (`designer1/2/3`) e de HTML no `build.py`.
   Clicar abre a **gaveta** (`<dialog>`) com descrição, ficha e Conhecer/WhatsApp/Entrar; sem JS
   a `.info` aparece embaixo de cada janela. `#p-<slug>` na URL abre a gaveta daquele produto.
 - **`#trilhas`:** Em piloto (reservarhospedagem) · Novo (beleza) · No ar (7).
