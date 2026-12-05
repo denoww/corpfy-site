@@ -26,7 +26,7 @@ do domínio; numa URL funda (`/a/b/c`) o logo some (`onerror`), mas a página e 
   texto branco usa `--cf-acao:#117A37` (5,44:1 no #fff; 4,99:1 no #f5f5f7).
 - **WhatsApp ≠ corpfy:** o `--cf-wa` era #1A7F4B, quase idêntico ao `#117A37`. Virou o
   verde-petróleo do próprio WhatsApp, `#075E54` (7,67:1; 7,04:1 no #f5f5f7), sempre com ícone +
-  rótulo. O `#25D366` oficial com branco dá 1,98:1. O vendeaqui (`#15803D`) também é verde, mas só
+  rótulo. No tema escuro é `#0B7A6D` (branco 5,23:1; a forma fica ≥ 3:1 contra #121212 e #1C1C1C). O `#25D366` oficial com branco dá 1,98:1. O vendeaqui (`#15803D`) também é verde, mas só
   aparece dentro do cartão dele, junto do nome.
 
 ## Guardas (CI)
@@ -55,21 +55,38 @@ Ordem: `#topo` → `#inicio` → `#numeros` → `#tese` → `#como` → `#portfo
 - **Header:** logo, nav (≥1024px; no celular `<details class="menu">`), **Entrar** =
   `<details class="entrar-menu">` com os 8 `/logar` + Seevia (funciona sem JS; JS fecha com Esc,
   clique fora e abre um menu por vez), WhatsApp (≥1024px), `button.tema-btn[aria-pressed]`.
-- **Hero:** rótulo "9 produtos · 1 motor · desde 2012", H1 único, motor SVG `aria-hidden`
-  (rótulos ≥13px no desktop; no celular `ol.motor__nomes` com os 9 nomes). "Já é cliente?" → `#entrar`.
+- **Hero:** rótulo "9 produtos · 1 motor · desde 2012", H1 único, "Já é cliente?" → `#entrar`.
+  O motor é uma peça **WebGL puro** (`s/js/motor.js`, `defer`, sem biblioteca/CDN, ~6 KB gzip): núcleo
+  verde pulsando, 9 produtos em 3 órbitas 3D com brilho na cor da marca, linhas de energia e campo
+  de partículas; hover/toque mostra o nome (`.motor__dica`). Produtos e cores vêm de `ul.motor__lista`
+  (`.sr`, do mais novo ao mais antigo, SC por último); `div.motor__palco role="img"` tem o aria-label.
+  **Fallback:** o `svg.motor__estatico` equivalente fica na tela sem JS/sem WebGL/contexto perdido;
+  o JS só põe `.motor--gl` (troca SVG→canvas) se o 1º quadro sair. Movimento reduzido = 1 quadro
+  parado; pausa fora da tela (IntersectionObserver) e com aba oculta; DPR ≤ 2. ☠️ Atribuir
+  `canvas.width` limpa o canvas mesmo com o mesmo valor — `mede()` só mexe se mudou (senão o quadro
+  parado some). Testar: `google-chrome --headless=new --use-gl=swiftshader --enable-unsafe-swiftshader
+  --enable-webgl --ignore-gpu-blocklist`; `figure.motor[data-motor]` diz `gl` ou `svg`.
 - **`#numeros`:** manchete h2 "8 produtos em 6 meses, sobre um motor de 2012." + 9 · 1 · 8 · 6.
-- **`#tese`:** 4 princípios + `.herda` ("O que um produto novo já herda no dia 1"; o que o motor
-  faz é atribuído só ao Seu Condomínio).
+- **`#tese`:** 4 princípios + `.herda` ("Sobre o que um produto novo nasce"; o que o motor
+  faz é descrito de forma genérica, sem citar o Seu Condomínio).
 - **`#portfolio`:** chips `.chip[aria-pressed]` + `#dir-total[role=status]` + 9
   `article.card#p-<slug>[data-publico][style=--m:<cor>]`: `img.card__logo` (`alt=""`; Seu Condomínio
   com `.card__logo--tile`, fundo branco), `.card__corpo` (h3 + `.card__desc` = `description` do
   `ItemList`), `ul.card__meta` (`.tag--cat`, `.tag--ano`, `.tag--status[data-status=no-ar|novo|piloto]`),
   `.card__acoes`: Conhecer (nova aba), WhatsApp (nova aba), Entrar + subdomínio (mesma aba;
-  Seevia = "App Android"). Ordem: Seu Condomínio, depois do mais novo ao mais antigo.
+  Seevia = "App Android"). Ordem: do mais novo ao mais antigo; o Seu Condomínio é um produto como os outros (fica por último). ⛔ Pedido do Rodrigo (04/12/2026): NÃO dizer que o motor é o Seu Condomínio nem que a empresa é "a mesma do Seu Condomínio" — o motor é genérico ("motor próprio, primeira linha em 2012").
 - **Rodapé:** `nav#entrar` = uma lista só, cada produto com o nome (→ site) e Entrar (→ `/logar`).
 - ⚠️ Status verdadeiro: reservarhospedagem é **Em piloto** (llms do produto), nunca "No ar".
 **JS inline** (sem ele tudo aparece; `html.no-js` esconde chips e tema): tema (`localStorage['cf-tema']`,
-anti-flash no `<head>`), menus, filtro, flutuante (IntersectionObserver). Motor: o 1º quadro já
-mostra os 9 nós; anima só com JS e sem `prefers-reduced-motion`. Teste/print do tema:
+anti-flash no `<head>`), menus, filtro, flutuante (IntersectionObserver; some perto do rodapé e,
+< 480px, vira círculo só com ícone). **Movimento** (2º `<script>` inline + bloco "movimento" no fim do
+`<style>`): reveal ao rolar, contagem dos números, FLIP do filtro, fio da `#linha`. ☠️ Nunca pode
+deixar conteúdo invisível: sem JS/reduced-motion nada esconde; `.js:not(.mo)` mostra tudo em 1,5 s
+se o script não chegar; observer mudo em 1,5 s, robô/headless ou script atrasado = tudo visível sem
+transição (`mo0`); e uma varredura no scroll/load mostra tudo que já está acima do fim da tela.
+Por isso o print headless sai sem animação (é o caminho robô); teste de usuário real = Playwright
+com `navigator.webdriver=false`. Ícones da tese/herda/passos: SVG inline `.cf-ico` (o ponto verde
+`.cf-ico__n` é o núcleo do motor). Menu/Entrar abertos: o véu é a sombra gigante do painel
+cortada por `clip-path` (um `position:fixed` dentro do `.topo` quebraria com `backdrop-filter`). Teste/print do tema:
 `index.html?tema=escuro|claro` (força sem gravar), com `google-chrome --headless=new
 --virtual-time-budget=7000 --screenshot=… file://…/index.html?tema=escuro`.
