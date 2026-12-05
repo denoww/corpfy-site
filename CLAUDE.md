@@ -49,44 +49,28 @@ veracidade: frase nova sem fonte não entra. O beleza não promete nenhuma funci
 não implementado); o Seevia só diz o que o roadmap do app dá como feito.
 Mudou um produto? Atualize o cartão, o `ItemList` do JSON-LD e o `llms.txt` juntos.
 
-## Estrutura da página (`index.html`, venture studio, 04/12/2026, volta 2 do juiz)
-Ordem: `#topo` → `#inicio` → `#numeros` → `#tese` → `#como` → `#portfolio` → `#linha` → `#proximo` →
-`#duvidas` → rodapé. Abre como estúdio (tese e "como nasce") antes do catálogo.
-- **Header:** logo, nav (≥1024px; no celular `<details class="menu">`), **Entrar** =
-  `<details class="entrar-menu">` com os 8 `/logar` + Seevia (funciona sem JS; JS fecha com Esc,
-  clique fora e abre um menu por vez), WhatsApp (≥1024px), `button.tema-btn[aria-pressed]`.
-- **Hero:** rótulo "9 produtos · 1 motor · desde 2012", H1 único, "Já é cliente?" → `#entrar`.
-  O motor é uma peça **WebGL puro** (`s/js/motor.js`, `defer`, sem biblioteca/CDN, ~6 KB gzip): núcleo
-  verde pulsando, 9 produtos em 3 órbitas 3D com brilho na cor da marca, linhas de energia e campo
-  de partículas; hover/toque mostra o nome (`.motor__dica`). Produtos e cores vêm de `ul.motor__lista`
-  (`.sr`, do mais novo ao mais antigo, SC por último); `div.motor__palco role="img"` tem o aria-label.
-  **Fallback:** o `svg.motor__estatico` equivalente fica na tela sem JS/sem WebGL/contexto perdido;
-  o JS só põe `.motor--gl` (troca SVG→canvas) se o 1º quadro sair. Movimento reduzido = 1 quadro
-  parado; pausa fora da tela (IntersectionObserver) e com aba oculta; DPR ≤ 2. ☠️ Atribuir
-  `canvas.width` limpa o canvas mesmo com o mesmo valor — `mede()` só mexe se mudou (senão o quadro
-  parado some). Testar: `google-chrome --headless=new --use-gl=swiftshader --enable-unsafe-swiftshader
-  --enable-webgl --ignore-gpu-blocklist`; `figure.motor[data-motor]` diz `gl` ou `svg`.
-- **`#numeros`:** manchete h2 "8 produtos em 6 meses, sobre um motor de 2012." + 9 · 1 · 8 · 6.
-- **`#tese`:** 4 princípios + `.herda` ("Sobre o que um produto novo nasce"; o que o motor
-  faz é descrito de forma genérica, sem citar o Seu Condomínio).
-- **`#portfolio`:** chips `.chip[aria-pressed]` + `#dir-total[role=status]` + 9
-  `article.card#p-<slug>[data-publico][style=--m:<cor>]`: `img.card__logo` (`alt=""`; Seu Condomínio
-  com `.card__logo--tile`, fundo branco), `.card__corpo` (h3 + `.card__desc` = `description` do
-  `ItemList`), `ul.card__meta` (`.tag--cat`, `.tag--ano`, `.tag--status[data-status=no-ar|novo|piloto]`),
-  `.card__acoes`: Conhecer (nova aba), WhatsApp (nova aba), Entrar + subdomínio (mesma aba;
-  Seevia = "App Android"). Ordem: do mais novo ao mais antigo; o Seu Condomínio é um produto como os outros (fica por último). ⛔ Pedido do Rodrigo (04/12/2026): NÃO dizer que o motor é o Seu Condomínio nem que a empresa é "a mesma do Seu Condomínio" — o motor é genérico ("motor próprio, primeira linha em 2012").
-- **Rodapé:** `nav#entrar` = uma lista só, cada produto com o nome (→ site) e Entrar (→ `/logar`).
-- ⚠️ Status verdadeiro: reservarhospedagem é **Em piloto** (llms do produto), nunca "No ar".
-**JS inline** (sem ele tudo aparece; `html.no-js` esconde chips e tema): tema (`localStorage['cf-tema']`,
-anti-flash no `<head>`), menus, filtro, flutuante (IntersectionObserver; some perto do rodapé e,
-< 480px, vira círculo só com ícone). **Movimento** (2º `<script>` inline + bloco "movimento" no fim do
-`<style>`): reveal ao rolar, contagem dos números, FLIP do filtro, fio da `#linha`. ☠️ Nunca pode
-deixar conteúdo invisível: sem JS/reduced-motion nada esconde; `.js:not(.mo)` mostra tudo em 1,5 s
-se o script não chegar; observer mudo em 1,5 s, robô/headless ou script atrasado = tudo visível sem
-transição (`mo0`); e uma varredura no scroll/load mostra tudo que já está acima do fim da tela.
-Por isso o print headless sai sem animação (é o caminho robô); teste de usuário real = Playwright
-com `navigator.webdriver=false`. Ícones da tese/herda/passos: SVG inline `.cf-ico` (o ponto verde
-`.cf-ico__n` é o núcleo do motor). Menu/Entrar abertos: o véu é a sombra gigante do painel
-cortada por `clip-path` (um `position:fixed` dentro do `.topo` quebraria com `backdrop-filter`). Teste/print do tema:
-`index.html?tema=escuro|claro` (força sem gravar), com `google-chrome --headless=new
---virtual-time-budget=7000 --screenshot=… file://…/index.html?tema=escuro`.
+## Estrutura da página (`index.html`, "Vitrine viva" + fecho do Manifesto, 05/12/2026)
+⚠️ **O `index.html` é GERADO**: edite `tools/home/template.html` (HTML/CSS/JS) e
+`tools/home/build.py` (produtos, mini-telas, FAQ, JSON-LD, links) e rode
+`python3 tools/home/build.py`. Editar o `index.html` à mão = perder na próxima geração.
+`tools/` não é publicado (`_config.yml`) nem entra no `seo.py`. Tema escuro só (sem botão de tema).
+
+Ordem: `header.topo` → `#inicio` → `#janelas` → `#trilhas` → `#como` → `#proximo` → `#duvidas` →
+`#manifesto` → `#motor` → `footer.rp` (com `nav#entrar`).
+- **Header:** logo 08e (`s/img/corpfy-logo-negativo.svg`), nav (desktop), **Entrar** =
+  `<details class="em">` com os 8 `/logar` + Seevia (Google Play), WhatsApp.
+- **`#inicio`:** H1 único "Nove produtos, nove janelas. Escolha a sua." + 2 caminhos (Entrar / WhatsApp).
+- **`#janelas`:** "sala de controle" (9 · 1 · 8 · set 2012 + relógio local), chips de filtro
+  (`aria-pressed`; janelas fora do filtro apagam, nenhuma sai do lugar), 9 `article.jan#p-<slug>`
+  com mini-telas ILUSTRATIVAS (dados de exemplo, selo "ilustração") que trocam a cada 7 s.
+  Clicar abre a **gaveta** (`<dialog>`) com descrição, ficha e Conhecer/WhatsApp/Entrar; sem JS
+  a `.info` aparece embaixo de cada janela. `#p-<slug>` na URL abre a gaveta daquele produto.
+- **`#trilhas`:** Em piloto (reservarhospedagem) · Novo (beleza) · No ar (7).
+- **`#manifesto` + `#motor`** (fecho trazido da versão Manifesto): 3 frases-manifesto com ponto
+  verde e, em seguida, seção de 280vh com palco sticky em SVG: 9 pontos verdes se juntam no núcleo
+  e os 9 produtos entram em 3 órbitas, sob "UM MOTOR.". Fonte condensada "Manifesto" embutida
+  (woff2 base64, ~12 KB). **Movimento reduzido e headless/robô (`navigator.webdriver`) = quadro
+  final parado e seção com altura normal (`.motor--parado`)**; `?anim` força o caminho de usuário
+  no headless e `?anim&ir=0.5` rola até essa fração do fecho (para print).
+- ⛔ O motor é genérico ("motor próprio, primeira linha em 2012"): NUNCA dizer que é o Seu Condomínio.
+- `s/js/motor.js` (WebGL da versão anterior) ficou no repositório, mas a home não o carrega mais.
