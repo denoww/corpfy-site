@@ -76,10 +76,12 @@ button{font:inherit;color:inherit}
 .nav ul{display:flex;gap:4px}
 .nav a{display:block;padding:12px 12px;border-radius:999px;text-decoration:none;font-size:14px;color:var(--mu)}
 .nav a:hover{color:var(--tx);background:var(--pl)}
+.topo__blog{display:block;padding:12px 10px;border-radius:999px;text-decoration:none;font-size:14px;color:var(--mu)}
+.topo__blog:hover{color:var(--tx);background:var(--pl)}
 .topo__wa{display:none}
 .topo__wa-ic{display:inline-flex;width:44px;height:44px;border-radius:50%;background:var(--wa);color:#fff;align-items:center;justify-content:center;flex:none}
 .topo__wa-ic .ico{width:22px;height:22px}
-@media (min-width:1024px){.nav{display:block;margin-right:8px}.topo__wa{display:inline-flex}.topo__wa-ic{display:none}}
+@media (min-width:1024px){.nav{display:block;margin-right:8px}.topo__wa{display:inline-flex}.topo__wa-ic{display:none}.topo__blog{display:none}}
 .em{position:relative}
 .em>summary{list-style:none}
 .em>summary::-webkit-details-marker{display:none}
@@ -565,6 +567,9 @@ button{font:inherit;color:inherit}
 .rp__lema{font-size:clamp(22px,4vw,34px);font-weight:800;letter-spacing:-.03em}
 .rp__lema em{font-style:normal;color:var(--verde)}
 .rp small{color:var(--mu2);font-size:13px}
+.rp__mais{margin-top:24px}
+.rp__l{display:inline-block;text-decoration:none;font-weight:600;padding:12px 0}
+.rp__l:hover{color:var(--verde)}
 
 /* WhatsApp flutuante */
 .waf{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:40;display:inline-flex;align-items:center;gap:8px;height:54px;padding:0 20px 0 16px;border-radius:999px;background:var(--wa);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgb(0 0 0/.45);transition:transform .3s,opacity .3s}
@@ -728,7 +733,8 @@ button{font:inherit;color:inherit}
 <header class="topo">
   <div class="wrap topo__b">
     <a class="topo__logo" href="#inicio" aria-label="corpfy, início"><img class="logo" src="s/img/corpfy-logo-negativo.svg" width="117" height="46" alt="" /></a>
-    <nav class="nav" aria-label="Seções"><ul><li><a href="#janelas">Janelas</a></li><li><a href="#trilhas">Em que pé está</a></li><li><a href="#como">Como nasce</a></li><li><a href="#duvidas">Dúvidas</a></li></ul></nav>
+    <nav class="nav" aria-label="Seções"><ul><li><a href="#janelas">Janelas</a></li><li><a href="#trilhas">Em que pé está</a></li><li><a href="#como">Como nasce</a></li><li><a href="#duvidas">Dúvidas</a></li><li><a href="https://blog.corpfy.com/">Blog</a></li></ul></nav>
+    <a class="topo__blog" href="https://blog.corpfy.com/">Blog</a> <!-- fonte: briefing 05/12/2026 — blog da incubadora no ar em blog.corpfy.com -->
     <details class="em">
       <summary class="bt bt--sec bt--p">Entrar</summary>
       <nav class="em__p" aria-label="Entrar no seu produto">
@@ -1060,6 +1066,7 @@ button{font:inherit;color:inherit}
       <p class="rp__t" id="h-entrar">Já é cliente? Entre no seu produto</p> <!-- fonte: briefing — tabela de sites e logins; Seevia = Google Play -->
       <ul><li style="--m:#8A5A1C"><a class="rp__n" href="https://fada.corpfy.com" target="_blank" rel="noopener">Fada</a><a class="rp__e" href="https://fada.corpfy.com/logar" aria-label="Entrar, Fada">Entrar</a></li><li style="--m:#0F766E"><a class="rp__n" href="https://www.reservarhospedagem.app" target="_blank" rel="noopener">reservarhospedagem</a><a class="rp__e" href="https://hospedagem.corpfy.com/logar" aria-label="Entrar, reservarhospedagem">Entrar</a></li><li style="--m:#15803D"><a class="rp__n" href="https://www.vendeaqui.app" target="_blank" rel="noopener">vendeaqui</a><a class="rp__e" href="https://vendeaqui.corpfy.com/logar" aria-label="Entrar, vendeaqui">Entrar</a></li><li style="--m:#9100FF"><a class="rp__n" href="https://www.corpflix.com.br" target="_blank" rel="noopener">Corpflix</a><a class="rp__e" href="https://tv.corpfy.com/logar" aria-label="Entrar, Corpflix">Entrar</a></li><li style="--m:#B45309"><a class="rp__n" href="https://www.acompanhaobra.app" target="_blank" rel="noopener">acompanhaobra</a><a class="rp__e" href="https://acompanhaobra.corpfy.com/logar" aria-label="Entrar, acompanhaobra">Entrar</a></li><li style="--m:#D93B18"><a class="rp__n" href="https://www.atendeaqui.app" target="_blank" rel="noopener">atendeaqui</a><a class="rp__e" href="https://atendeaqui.corpfy.com/logar" aria-label="Entrar, atendeaqui">Entrar</a></li><li style="--m:#7C3AED"><a class="rp__n" href="https://www.baterponto.app" target="_blank" rel="noopener">baterponto</a><a class="rp__e" href="https://baterponto.corpfy.com/logar" aria-label="Entrar, baterponto">Entrar</a></li><li style="--m:#104FD4"><a class="rp__n" href="https://seevia.com.br" target="_blank" rel="noopener">Seevia</a><a class="rp__e" href="https://play.google.com/store/apps/details?id=br.com.seevia.seevia" aria-label="App Android, Seevia">App Android</a></li><li style="--m:#00789f"><a class="rp__n" href="https://www.seucondominio.com.br" target="_blank" rel="noopener">Seu Condomínio</a><a class="rp__e" href="https://condominio.corpfy.com/logar" aria-label="Entrar, Seu Condomínio">Entrar</a></li></ul>
     </nav>
+    <p class="rp__mais"><a class="rp__l" href="https://blog.corpfy.com/">Blog</a></p> <!-- fonte: briefing 05/12/2026 — blog da incubadora no ar em blog.corpfy.com -->
     <div class="rp__fim">
       <img class="rp__logo" src="s/img/corpfy-logo-negativo.svg" width="117" height="46" alt="corpfy" />
       <p class="rp__lema">Um problema, <em>um produto.</em></p> <!-- fonte: briefing — cada produto para um problema -->
