@@ -131,12 +131,25 @@ button{font:inherit;color:inherit}
 #relogio{margin-left:auto;font:600 13px var(--mono);color:var(--tx);font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (max-width:1023px){#relogio{order:2}.sala__fatos{order:3;flex-basis:100%}}
 .no-js #relogio{display:none}
-.filtro{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.filtro{position:sticky;top:var(--th,65px);z-index:30;margin:0 -6px 6px;background:var(--bg);border-bottom:1px solid transparent;transition:border-color .2s}
+.filtro.preso{border-bottom-color:var(--li)}
+.filtro__trilho{position:relative;display:flex;align-items:center;gap:8px;padding:10px 6px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.filtro__trilho::-webkit-scrollbar{display:none}
+.filtro::before,.filtro::after{content:"";position:absolute;z-index:1;top:0;bottom:1px;pointer-events:none;opacity:0;transition:opacity .2s}
+.filtro::before{left:0;width:28px;background:linear-gradient(270deg,transparent,var(--bg) 80%)}
+.filtro::after{right:0;width:40px;background:linear-gradient(90deg,transparent,var(--bg) 80%)}
+.filtro.antes::before,.filtro.mais::after{opacity:1}
+.ft-rot{flex:none;margin:0 4px 0 0;white-space:nowrap}
+@media (max-width:899px){.filtro{margin-inline:-16px}.filtro__trilho{padding-inline:16px}.filtro__trilho::after{content:"";flex:0 0 8px}}
 .no-js .filtro,.no-js #ft-status{display:none}
-.chip{flex:none;min-height:44px;padding:6px 16px;border-radius:999px;border:1px solid var(--li2);background:transparent;font-size:14px;color:var(--mu);cursor:pointer}
+.chip{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px 6px 16px;border-radius:999px;border:1px solid var(--li2);background:transparent;font-size:14px;color:var(--mu);cursor:pointer;white-space:nowrap}
+.chip__n{min-width:22px;height:22px;padding:0 6px;display:inline-grid;place-items:center;border-radius:999px;background:var(--pl2);font:600 12px/1 var(--mono);color:var(--tx)}
 .chip[aria-pressed=true]{background:var(--tx);color:#111;border-color:var(--tx);font-weight:700}
-.chip:hover{border-color:var(--verde)}
-#ft-status{font:12px var(--mono);color:var(--mu);margin:-8px 0 14px}
+.chip[aria-pressed=true] .chip__n{background:#111;color:var(--tx)}
+@media (hover:hover){.chip:hover{border-color:var(--verde)}}
+.chip:focus-visible{outline:3px solid var(--verde);outline-offset:2px;border-radius:999px}
+#ft-status{font:12px var(--mono);color:var(--mu);margin:0 0 12px}
+.jan[hidden]{display:none!important}
 
 .mosaico{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .jan--g{grid-column:1/-1}
@@ -144,6 +157,9 @@ button{font:inherit;color:inherit}
   .mosaico{grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
   .jan{grid-column:span 3}
   .jan--g{grid-column:span 6;grid-row:span 2}
+  /* filtro com 3 produtos: o principal grande (8 colunas) e os outros dois empilhados ao lado */
+  .mosaico.tres .jan{grid-column:span 4}
+  .mosaico.tres .jan--g{grid-column:span 8;grid-row:span 2}
 }
 
 .jan{position:relative;min-width:0;--mx:color-mix(in srgb,var(--m) 70%,#fff)}
@@ -191,7 +207,6 @@ button{font:inherit;color:inherit}
 @media (max-width:479px){.jan:not(.jan--g) .jan__leg{padding:2px 10px 12px}.jan:not(.jan--g) .jan__nome{font-size:15px}.jan:not(.jan--g) .tela{margin:6px}.jan:not(.jan--g) .jan__url{display:none}.jan:not(.jan--g) .jan__barra{justify-content:space-between}.jan:not(.jan--g) .jan__meta{white-space:normal;font-size:11.5px;line-height:1.35}}
 @media (min-width:600px) and (max-width:1023px){.jan--g .jan__abrir{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:auto 1fr}.jan--g .jan__barra{grid-column:1/-1}.jan--g .tela{margin:10px;align-self:start}.jan--g .jan__leg{padding:16px 18px 18px 8px;justify-content:center}.jan--g .jan__ver{margin-top:14px}}
 .jan__abrir:hover,.jan__abrir:focus-visible{border-color:var(--m);box-shadow:0 0 0 1px var(--m),0 18px 50px -12px color-mix(in srgb,var(--m) 60%,transparent),0 0 70px -20px var(--m)}
-.mosaico.ft .jan.fora .jan__abrir{opacity:.28;filter:grayscale(1)}
 
 /* gaveta no lugar (sem JS): o conteúdo aparece embaixo da janela */
 .info{padding:14px 2px 6px}
@@ -735,7 +750,7 @@ button{font:inherit;color:inherit}
         <p class="ab0__sub">Cada produto resolve um problema do seu negócio. Todos rodam sobre o mesmo motor próprio, com a primeira linha escrita em 2012.</p> <!-- fonte: briefing — cada produto para um problema; todos no mesmo motor; 1º commit 2012-09-18 -->
       </div>
       <div class="cam" aria-label="Dois caminhos">
-        <a href="#entrar"><small>Já sou cliente</small><strong>Entrar no meu produto</strong><span class="seta" aria-hidden="true">&#8595;</span></a>
+        <a href="#entrar" data-abre-entrar><small>Já sou cliente</small><strong>Entrar no meu produto</strong><span class="seta" aria-hidden="true">&#8595;</span></a>
         <a class="cam--wa" href="https://wa.me/5562985673142?text=Ol%C3%A1%2C%20vim%20pelo%20corpfy%20e%20quero%20ajuda%20para%20escolher%20um%20sistema." target="_blank" rel="noopener" aria-label="Procuro um sistema, Falar no WhatsApp (abre em nova aba)"><small>Procuro um sistema</small><strong>Falar no WhatsApp</strong><span class="seta" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></span></a>
       </div>
     </div>
@@ -749,14 +764,15 @@ button{font:inherit;color:inherit}
         <p class="sala__fatos"><span><b>9</b> produtos</span><span><b>1</b> motor</span><span><b>8</b> lançados em 2026</span><span>primeira linha em <b>set 2012</b></span></p> <!-- fonte: briefing — 9 produtos, 1 motor, 8 lançados em 2026 (jun a dez), 1º commit 2012-09-18 -->
         <time id="relogio" aria-hidden="true"></time>
       </div>
-      <div class="filtro" role="group" aria-label="Destacar produtos para">
-        <button type="button" class="chip" data-f="todos" aria-pressed="true">Todos</button>
-        <button type="button" class="chip" data-f="empresa" aria-pressed="false">Empresa</button>
-        <button type="button" class="chip" data-f="condominio" aria-pressed="false">Condomínio</button>
-        <button type="button" class="chip" data-f="hospedagem" aria-pressed="false">Hospedagem</button>
-        <button type="button" class="chip" data-f="salao" aria-pressed="false">Salão e consultório</button>
-      </div>
-      <p id="ft-status" role="status" aria-live="polite">Todas as 9 janelas acesas</p>
+      <div class="filtro"><div class="filtro__trilho" role="group" aria-labelledby="ft-rot">
+        <span class="rot ft-rot" id="ft-rot">Para quem é</span>
+        <button type="button" class="chip" data-f="todos" data-nome="" data-ordem="beleza reservarhospedagem vendeaqui corpflix acompanhaobra atendeaqui baterponto seevia seucondominio" aria-pressed="true" aria-label="Todos, 9 produtos">Todos<span class="chip__n" aria-hidden="true">9</span></button>
+        <button type="button" class="chip" data-f="condominio" data-nome="condomínio" data-ordem="seucondominio seevia acompanhaobra corpflix baterponto" aria-pressed="false" aria-label="Condomínio, 5 produtos">Condomínio<span class="chip__n" aria-hidden="true">5</span></button>
+        <button type="button" class="chip" data-f="salao" data-nome="salão e consultório" data-ordem="beleza atendeaqui baterponto" aria-pressed="false" aria-label="Salão e consultório, 3 produtos">Salão e consultório<span class="chip__n" aria-hidden="true">3</span></button>
+        <button type="button" class="chip" data-f="hospedagem" data-nome="hospedagem" data-ordem="reservarhospedagem atendeaqui baterponto" aria-pressed="false" aria-label="Hospedagem, 3 produtos">Hospedagem<span class="chip__n" aria-hidden="true">3</span></button>
+        <button type="button" class="chip" data-f="empresa" data-nome="qualquer empresa" data-ordem="atendeaqui baterponto vendeaqui corpflix acompanhaobra" aria-pressed="false" aria-label="Qualquer empresa, 5 produtos">Qualquer empresa<span class="chip__n" aria-hidden="true">5</span></button>
+      </div></div>
+      <p id="ft-status" role="status" aria-live="polite">Mostrando os 9 produtos</p>
       <div class="mosaico">
 <article class="jan jan--g" id="p-beleza" data-pub="salao" data-st="novo" style="--m:#8A5A1C;--d:-7.0s">
   <h3 class="jan__h"><button type="button" class="jan__abrir" data-p="beleza" aria-haspopup="dialog">
@@ -812,7 +828,7 @@ button{font:inherit;color:inherit}
     <p class="info__nota">As telas da janela são ilustrações, com dados de exemplo.</p>
   </div>
 </article>
-<article class="jan" id="p-corpflix" data-pub="empresa condominio" data-st="no-ar" style="--m:#9100FF;--d:-5.74s">
+<article class="jan" id="p-corpflix" data-pub="condominio empresa" data-st="no-ar" style="--m:#9100FF;--d:-5.74s">
   <h3 class="jan__h"><button type="button" class="jan__abrir" data-p="corpflix" aria-haspopup="dialog">
     <span class="jan__barra"><span class="jan__luzes" aria-hidden="true"></span><span class="mk mk-corpflix" aria-hidden="true"></span><span class="jan__url">tv.corpfy.com</span><span class="selo selo--no-ar">No ar</span></span>
     <span class="tela" aria-hidden="true"><span class="tela__in"><div style="--k:0" class="q d2 d2-tvq"><div class="d2-tvtopo"><span class="d2-aovivo">no ar</span><b>Tela 01</b><span>recepção</span></div><div class="d2-tv"><div class="d2-slide"><div class="d2-slide__tx"><span class="d2-tag">Aviso</span><b>Manutenção do elevador</b><span>quinta, das 9h às 12h</span></div><i class="d2-slide__ico" aria-hidden="true"><i></i><i></i></i></div><div class="d2-prog"><i class="f"></i><i class="a"></i><i></i><i></i></div></div></div><div style="--k:1" class="q d2 d2-cf"><div class="ab"><b>Programação</b><small>Tela 01 · recepção</small></div><div class="d2-cx"><p class="d2-pl"><i class="d2-th d2-th--1"></i><b>Boas-vindas<small>imagem · 10 s</small></b></p><p class="d2-pl d2-pl--novo"><i class="d2-th d2-th--2"></i><b>Manutenção do elevador<small>imagem · 15 s</small></b><span class="d2-chip">publicado</span></p><p class="d2-pl"><i class="d2-th d2-th--3"></i><b>Vídeo de exemplo<small>vídeo · 30 s</small></b></p><span class="d2-rod">3 itens em sequência</span></div></div><div style="--k:2" class="q d2 d2-cf"><div class="ab"><b>Telas</b><small>acompanhamento</small></div><div class="d2-cx d2-grade"><p class="d2-tl"><i class="d2-th d2-th--1"></i><b>Tela 01<small>recepção</small></b><span class="d2-on">ligada</span></p><p class="d2-tl"><i class="d2-th d2-th--2"></i><b>Tela 02<small>elevador</small></b><span class="d2-on">ligada</span></p><p class="d2-tl"><i class="d2-th d2-th--3"></i><b>Tela 03<small>hall</small></b><span class="d2-on">ligada</span></p><p class="d2-tl"><i class="d2-th d2-th--4"></i><b>Tela 04<small>academia</small></b><span class="d2-on">ligada</span></p></div></div></span><span class="tela__ilu">ilustração</span></span>
@@ -830,7 +846,7 @@ button{font:inherit;color:inherit}
     <p class="info__nota">As telas da janela são ilustrações, com dados de exemplo.</p>
   </div>
 </article>
-<article class="jan" id="p-acompanhaobra" data-pub="empresa condominio" data-st="no-ar" style="--m:#B45309;--d:-5.32s">
+<article class="jan" id="p-acompanhaobra" data-pub="condominio empresa" data-st="no-ar" style="--m:#B45309;--d:-5.32s">
   <h3 class="jan__h"><button type="button" class="jan__abrir" data-p="acompanhaobra" aria-haspopup="dialog">
     <span class="jan__barra"><span class="jan__luzes" aria-hidden="true"></span><span class="mk mk-acompanhaobra" aria-hidden="true"></span><span class="jan__url">acompanhaobra.corpfy.com</span><span class="selo selo--no-ar">No ar</span></span>
     <span class="tela" aria-hidden="true"><span class="tela__in"><div style="--k:0" class="q d2 d2-ob"><div class="ab"><b>Cronograma</b><small>obra de exemplo</small></div><div class="d2-cx"><div class="d2-gt"><span class="d2-gt__c"></span><span class="d2-gt__s">S1</span><span class="d2-gt__s">S2</span><span class="d2-gt__s">S3</span><span class="d2-gt__s">S4</span><span class="d2-gt__s">S5</span><span class="d2-gt__s">S6</span><span class="d2-gt__s">S7</span><span class="d2-gt__s">S8</span><span class="d2-gt__c"></span><span class="d2-gt__n">Fundação</span><span class="d2-gt__l"><i style="--a:0;--z:2;--f:100%"></i></span><span class="d2-gt__p">100%</span><span class="d2-gt__n">Estrutura</span><span class="d2-gt__l"><i style="--a:1;--z:4;--f:70%"></i></span><span class="d2-gt__p">70%</span><span class="d2-gt__n">Alvenaria</span><span class="d2-gt__l"><i style="--a:3;--z:6;--f:40%"></i></span><span class="d2-gt__p">40%</span><span class="d2-gt__n">Acabamento</span><span class="d2-gt__l"><i style="--a:5;--z:7;--f:0%"></i></span><span class="d2-gt__p">0%</span><span class="d2-gt__n">Entrega</span><span class="d2-gt__l"><i style="--a:7;--z:8;--f:0%"></i></span><span class="d2-gt__p">0%</span><em class="d2-hoje"><small>hoje</small></em></div><div class="d2-geral"><span>Avanço geral</span><b>52%</b><i style="--f:52%"></i></div></div></div><div style="--k:1" class="q d2 d2-ob"><div class="ab"><b>Medição 03</b><small>obra de exemplo</small></div><div class="d2-cx"><div class="d2-kpi"><p><small>Medido</small><b>51%</b></p><p><small>Valor da medição</small><b>R$ 10.000,00</b></p><p><small>Situação</small><span class="d2-chip d2-chip--am">em análise</span></p></div><div class="d2-md"><span>Alvenaria</span><i style="--f:90%"></i><b>90%</b><span>Elétrica</span><i style="--f:60%"></i><b>60%</b><span>Hidráulica</span><i style="--f:45%"></i><b>45%</b><span>Pintura</span><i style="--f:10%"></i><b>10%</b></div></div></div><div style="--k:2" class="q d2 d2-ob"><div class="ab"><b>Do contrato ao termo</b></div><div class="d2-cx"><ol class="d2-et"><li class="f">Contrato</li><li class="f">Cotação</li><li class="f">Medições</li><li class="a">Aditivo 01</li><li>Termo</li></ol><div class="d2-adt"><p class="d2-adt__t"><b>Aditivo 01</b><span class="d2-chip d2-chip--am">aguardando assinatura</span></p><p><small>Prazo</small><b>+ 15 dias</b></p><p><small>Valor</small><b>+ R$ 2.000,00</b></p><p><small>Motivo</small><b>troca de material</b></p><p><small>Assinaturas</small><b>1 de 2</b></p></div></div></div></span><span class="tela__ilu">ilustração</span></span>
@@ -848,7 +864,7 @@ button{font:inherit;color:inherit}
     <p class="info__nota">As telas da janela são ilustrações, com dados de exemplo.</p>
   </div>
 </article>
-<article class="jan" id="p-atendeaqui" data-pub="empresa" data-st="no-ar" style="--m:#D93B18;--d:-4.9s">
+<article class="jan" id="p-atendeaqui" data-pub="salao hospedagem empresa" data-st="no-ar" style="--m:#D93B18;--d:-4.9s">
   <h3 class="jan__h"><button type="button" class="jan__abrir" data-p="atendeaqui" aria-haspopup="dialog">
     <span class="jan__barra"><span class="jan__luzes" aria-hidden="true"></span><span class="mk mk-atendeaqui" aria-hidden="true"></span><span class="jan__url">atendeaqui.corpfy.com</span><span class="selo selo--no-ar">No ar</span></span>
     <span class="tela" aria-hidden="true"><span class="tela__in"><div style="--k:0" class="q d2 d2-at"><div class="ab"><b>Caixa de entrada</b><small>todos os canais</small></div><div class="d2-cx d2-cx--lista"><p class="d2-abas"><b>Todas</b><span>WhatsApp</span><span>Site</span><span>Telegram</span></p><p class="d2-cv"><i class="d2-av" style="--av:#7c5cff">A</i><b>Cliente A<small><em class="d2-cn d2-cn--wa">WhatsApp</em> · Vocês abrem no sábado?</small></b><span class="d2-cv__h">09:12<i class="d2-nl">2</i></span></p><p class="d2-cv"><i class="d2-av" style="--av:#0f8a7e">B</i><b>Cliente B<small><em class="d2-cn d2-cn--site">Site</em> · Quero um orçamento.</small></b><span class="d2-cv__h">09:05<i class="d2-nl">1</i></span></p><p class="d2-cv"><i class="d2-av" style="--av:#c2410c">C</i><b>Cliente C<small><em class="d2-cn d2-cn--tg">Telegram</em> · Obrigado, deu certo.</small></b><span class="d2-cv__h">08:47</span></p><p class="d2-cv"><i class="d2-av" style="--av:#2563eb">D</i><b>Cliente D<small><em class="d2-cn d2-cn--wa">WhatsApp</em> · Pode me mandar o endereço?</small></b><span class="d2-cv__h">08:30</span></p></div></div><div style="--k:1" class="q d2 d2-at"><div class="ab"><b>Cliente A</b><small>WhatsApp</small></div><div class="d2-cx d2-chat"><p class="d2-sis d2-sis--dia">hoje</p><p class="d2-bl">Olá, queria tirar uma dúvida.</p><p class="d2-bl">Vocês abrem no sábado?</p><p class="d2-sis">Atendente 2 assumiu a conversa</p><p class="d2-bl d2-bl--eu">Abrimos, sim. Das 8h às 12h.</p><p class="d2-cmp"><span>Escreva uma mensagem</span></p></div></div><div style="--k:2" class="q d2 d2-at"><div class="ab"><b>Equipe</b><small>agora</small></div><div class="d2-cx"><div class="d2-kpi d2-kpi--at"><p><small>Abertas</small><b>5</b></p><p><small>Na fila</small><b>1</b></p><p><small>Online</small><b>2 de 3</b></p></div><p class="d2-ag"><i class="d2-av" style="--av:#7c5cff">1</i><b>Atendente 1<small>online</small></b><span class="d2-carga"><i></i><i></i><i></i></span><span class="d2-ag__n">3 conversas</span></p><p class="d2-ag"><i class="d2-av" style="--av:#0f8a7e">2</i><b>Atendente 2<small>online</small></b><span class="d2-carga"><i></i><i></i></span><span class="d2-ag__n">2 conversas</span></p><p class="d2-ag d2-ag--off"><i class="d2-av" style="--av:#8e8e93">3</i><b>Atendente 3<small>ausente</small></b><span class="d2-carga"></span><span class="d2-ag__n"></span></p></div></div></span><span class="tela__ilu">ilustração</span></span>
@@ -866,7 +882,7 @@ button{font:inherit;color:inherit}
     <p class="info__nota">As telas da janela são ilustrações, com dados de exemplo.</p>
   </div>
 </article>
-<article class="jan" id="p-baterponto" data-pub="empresa condominio" data-st="no-ar" style="--m:#7C3AED;--d:-4.48s">
+<article class="jan" id="p-baterponto" data-pub="condominio salao hospedagem empresa" data-st="no-ar" style="--m:#7C3AED;--d:-4.48s">
   <h3 class="jan__h"><button type="button" class="jan__abrir" data-p="baterponto" aria-haspopup="dialog">
     <span class="jan__barra"><span class="jan__luzes" aria-hidden="true"></span><span class="mk mk-baterponto" aria-hidden="true"></span><span class="jan__url">baterponto.corpfy.com</span><span class="selo selo--no-ar">No ar</span></span>
     <span class="tela" aria-hidden="true"><span class="tela__in"><div style="--k:0" class="q d3 bp "><div class="bp__top"><span class="bp__av">A</span><b>Funcionário A</b><span class="bp__dia">hoje</span></div><div class="bp__c"><div class="bp__agora"><span class="bp__rot">agora</span><b class="bp__h">08:00</b><span class="bp__prox">Próxima batida: <b>Entrada</b></span></div><span class="bp__bt"><svg class="d3i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5l3.2 2"/></svg><b>Bater ponto</b></span></div></div><div style="--k:1" class="q d3 bp "><div class="bp__top"><span class="bp__av">A</span><b>Funcionário A</b><span class="bp__dia">hoje</span></div><div class="bp__c"><div class="bp__feito"><span class="bp__ok"><svg class="d3i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Ponto registrado</b><span>Entrada às 08:00:12</span></div><div class="bp__comp"><span class="bp__rot">comprovante</span><p><span>NSR</span><b>000001</b></p><p><span>Data</span><b>hoje</b></p><p><span>Hora</span><b>08:00:12</b></p></div></div></div><div style="--k:2" class="q d3 bp "><div class="bp__top"><span class="bp__av">A</span><b>Funcionário A</b><span class="bp__dia">hoje</span></div><div class="bp__c"><div class="bp__dia2"><div class="bp__lin"><span class="bp__rot">batidas de hoje</span><span class="bp__cont">3 de 4</span></div><div class="bp__bats"><p><span>Entrada</span><b>08:00</b><svg class="d3i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></p><p><span>Almoço</span><b>12:00</b><svg class="d3i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></p><p><span>Volta</span><b>13:00</b><svg class="d3i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></p><p class="pend"><span>Saída</span><b>--:--</b></p></div><span class="bp__jor">Jornada de exemplo: 08:00 às 17:00</span></div></div></div></span><span class="tela__ilu">ilustração</span></span>
@@ -1075,22 +1091,69 @@ button{font:inherit;color:inherit}
   var em=$('.em');
   document.addEventListener('click',function(ev){if(em.open&&!ev.target.closest('.em'))em.removeAttribute('open')});
   document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&em.open){em.removeAttribute('open');$('summary',em).focus()}});
+  /* "Entrar no meu produto" abre o menu Entrar do topo (sem JS, o link segue para a lista do rodapé) */
+  $$('[data-abre-entrar]').forEach(function(a){a.addEventListener('click',function(ev){
+    ev.preventDefault();ev.stopPropagation();em.setAttribute('open','');
+    var l=$('.em__p a',em);if(l)l.focus({preventScroll:true});
+  })});
 
   /* relógio da sala (hora local de quem visita) */
   var rl=$('#relogio');
   function hora(){var d=new Date();rl.textContent=d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+' · '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}
   hora();setInterval(hora,15000);
 
-  /* filtro: as janelas de fora apagam, nenhuma sai do lugar */
-  var mos=$('.mosaico'),jans=$$('.jan'),st=$('#ft-status');
-  var nomes={empresa:'empresa',condominio:'condomínio',hospedagem:'hospedagem',salao:'salão e consultório'};
-  $$('.chip').forEach(function(b){b.addEventListener('click',function(){
-    var f=b.dataset.f,n=0;
-    $$('.chip').forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false')});
-    jans.forEach(function(j){var ok=f==='todos'||(' '+j.dataset.pub+' ').indexOf(' '+f+' ')>-1;j.classList.toggle('fora',!ok);if(ok)n++});
-    mos.classList.toggle('ft',f!=='todos');
-    st.textContent=f==='todos'?'Todas as 9 janelas acesas':n+' de 9 janelas acesas para '+nomes[f];
-  })});
+  /* filtro "Para quem é": MOSTRA só os produtos daquele público (os outros saem da página, do Tab e
+     da gaveta), põe primeiro o produto feito para ele (ordem de data-ordem, que vem de FILTROS no
+     build.py), dá a janela grande a esse primeiro, anima a troca de lugar (FLIP) e leva a pessoa até
+     o resultado. Estado em ?para=<público> com replaceState; o hash fica livre para a gaveta. */
+  var mos=$('.mosaico'),jans=$$('.jan'),st=$('#ft-status'),ft=$('.filtro'),tri=$('.filtro__trilho'),chips=$$('.chip'),topo=$('.topo');
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var gv=$('#gaveta');
+  function th(){return topo?topo.offsetHeight:0}
+  function poeTh(){document.documentElement.style.setProperty('--th',th()+'px')}
+  function lista(){return $$('.jan',mos).filter(function(j){return!j.hidden})}
+  function bordas(){
+    ft.classList.toggle('mais',tri.scrollLeft+tri.clientWidth<tri.scrollWidth-4);ft.classList.toggle('antes',tri.scrollLeft>4);
+    ft.classList.toggle('preso',ft.getBoundingClientRect().top<=th()+1&&ft.previousElementSibling.getBoundingClientRect().bottom<th());
+  }
+  /* chip escolhido ou focado nunca fica escondido atrás da borda da linha que rola de lado */
+  function mostra(ch){var l=ch.offsetLeft-32,r=ch.offsetLeft+ch.offsetWidth+44;if(l<tri.scrollLeft||r>tri.scrollLeft+tri.clientWidth)tri.scrollTo({left:l<tri.scrollLeft?l:r-tri.clientWidth,behavior:reduz?'auto':'smooth'})}
+  function aplica(f,toque){
+    var ch=chips.filter(function(o){return o.dataset.f===f})[0]||chips[0];f=ch.dataset.f;
+    var ordem=ch.dataset.ordem.split(' '),antes=new Map();
+    if(toque&&!reduz&&mos.animate)jans.forEach(function(j){if(!j.hidden)antes.set(j,j.getBoundingClientRect())});
+    chips.forEach(function(o){o.setAttribute('aria-pressed',o===ch?'true':'false')});
+    ordem.forEach(function(s,i){var j=document.getElementById('p-'+s);mos.appendChild(j);j.hidden=false;j.classList.toggle('jan--g',i===0)});
+    jans.forEach(function(j){if(ordem.indexOf(j.id.slice(2))<0){j.hidden=true;j.classList.remove('jan--g');mos.appendChild(j)}});
+    mos.classList.toggle('tres',ordem.length===3);
+    st.textContent=f==='todos'?'Mostrando os 9 produtos':'Mostrando '+ordem.length+' de 9 produtos para '+ch.dataset.nome;
+    if(history.replaceState&&!(gv&&gv.open)){
+      var q=location.search.replace(/^\?/,'').split('&').filter(function(x){return x&&!/^para=/.test(x)});
+      if(f!=='todos')q.unshift('para='+f);
+      history.replaceState(null,'',location.pathname+(q.length?'?'+q.join('&'):'')+(toque?'':location.hash));
+    }
+    mostra(ch);bordas();
+    if(!toque)return;
+    /* resultado longe (abaixo de ~55% da tela ou já passado): rola até a 1ª janela ficar logo abaixo da barra */
+    var top=mos.getBoundingClientRect().top,alvo=th()+ft.offsetHeight+8;
+    if(top>innerHeight*.55||top<alvo-2)scrollTo({top:Math.max(0,scrollY+top-alvo),behavior:reduz?'auto':'smooth'});
+    if(!antes.size)return;
+    lista().forEach(function(j){
+      var a=antes.get(j),d=j.getBoundingClientRect();
+      if(!a){j.animate([{opacity:0,transform:'translateY(14px) scale(.98)'},{opacity:1,transform:'none'}],{duration:380,easing:'cubic-bezier(.2,.7,.2,1)',delay:120,fill:'backwards'});return}
+      if(Math.abs(a.width-d.width)>2){j.animate([{opacity:.2},{opacity:1}],{duration:380,easing:'ease-out'});return}
+      var dx=a.left-d.left,dy=a.top-d.top;if(!dx&&!dy)return;
+      j.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.7,.2,1)'});
+    });
+  }
+  chips.forEach(function(b){
+    b.addEventListener('click',function(){aplica(b.dataset.f,true)});
+    b.addEventListener('focus',function(){if(!b.matches||b.matches(':focus-visible'))mostra(b)});
+  });
+  poeTh();addEventListener('resize',function(){poeTh();bordas()});
+  tri.addEventListener('scroll',bordas,{passive:true});addEventListener('scroll',bordas,{passive:true});
+  var para=/[?&]para=([a-z]+)/.exec(location.search);
+  aplica(para?para[1]:'todos',false);
 
   /* telas fora da vista ou aba oculta: pausa a troca */
   if('IntersectionObserver' in window){
@@ -1102,42 +1165,45 @@ button{font:inherit;color:inherit}
   /* WhatsApp flutuante some quando o rodapé aparece */
   var waf=$('.waf');
   /* e também enquanto o palco do fecho (#motor) ocupa a tela, para não cobrir o botão dele */
-  /* e enquanto a abertura e os filtros estão à vista: o topo já tem o WhatsApp e o botão cobriria os chips */
-  if('IntersectionObserver' in window){var vis={},alvos=[['rp',$('.rp')],['motor',$('#motor')],['ini',$('#inicio')],['ft',$('.filtro')],['man',$('#manifesto')]].filter(function(a){return a[1]});var ow=new IntersectionObserver(function(es){es.forEach(function(x){alvos.forEach(function(a){if(a[1]===x.target)vis[a[0]]=x.isIntersecting})});waf.classList.toggle('some',!!(vis.rp||vis.motor||vis.ini||vis.ft||vis.man))});alvos.forEach(function(a){ow.observe(a[1])})}
+  /* e enquanto a abertura está à vista: o topo já tem o WhatsApp (a barra do filtro gruda no alto, longe do botão) */
+  if('IntersectionObserver' in window){var vis={},alvos=[['rp',$('.rp')],['motor',$('#motor')],['ini',$('#inicio')],['man',$('#manifesto')]].filter(function(a){return a[1]});var ow=new IntersectionObserver(function(es){es.forEach(function(x){alvos.forEach(function(a){if(a[1]===x.target)vis[a[0]]=x.isIntersecting})});waf.classList.toggle('some',!!(vis.rp||vis.motor||vis.ini||vis.man))});alvos.forEach(function(a){ow.observe(a[1])})}
 
   /* a gaveta */
-  var gv=$('#gaveta'),gt=$('.gaveta__tela',gv),gi=$('.gaveta__info',gv),tit=$('#gv-tit'),atual=-1,origem=null;
+  /* a gaveta anda só entre os produtos do filtro ativo, na ordem da grade (nav); vinda das trilhas
+     com o produto fora do filtro, anda entre os 9 */
+  var gt=$('.gaveta__tela',gv),gi=$('.gaveta__info',gv),tit=$('#gv-tit'),atual=-1,origem=null,nav=jans;
   if(!gv.showModal){document.documentElement.classList.remove('js');return}
+  function abreJ(j){var l=lista();nav=l.indexOf(j)>-1?l:jans;abre(nav.indexOf(j))}
   function abre(i){
-    atual=(i+jans.length)%jans.length;
-    var j=jans[atual];
+    atual=(i+nav.length)%nav.length;
+    var j=nav[atual];
     gv.style.setProperty('--m',j.style.getPropertyValue('--m'));
     gt.innerHTML='';gi.innerHTML='';
     var t=$('.tela',j).cloneNode(true);t.style.setProperty('--d','-1.5s');gt.appendChild(t);
     gi.appendChild($('.info',j).cloneNode(true));
-    tit.textContent='Produto '+(atual+1)+' de '+jans.length;
+    tit.textContent='Produto '+(atual+1)+' de '+nav.length;
     if(!gv.open)gv.showModal();
     gv.querySelector('.gaveta__c').scrollTop=0;
     if(history.replaceState)history.replaceState(null,'','#'+j.id);
   }
   function fecha(){gv.close()}
   gv.addEventListener('close',function(){if(history.replaceState)history.replaceState(null,'',location.pathname+location.search);if(origem)origem.focus()});
-  $$('.jan__abrir').forEach(function(b,i){b.addEventListener('click',function(){origem=b;abre(i)})});
+  $$('.jan__abrir').forEach(function(b){b.addEventListener('click',function(){origem=b;abreJ(b.closest('.jan'))})});
   $$('.tr__nome').forEach(function(a){a.addEventListener('click',function(ev){
-    var i=jans.indexOf(document.getElementById('p-'+a.dataset.p));if(i<0)return;ev.preventDefault();origem=a;abre(i)})});
+    var j=document.getElementById('p-'+a.dataset.p);if(jans.indexOf(j)<0)return;ev.preventDefault();origem=a;abreJ(j)})});
   gv.addEventListener('click',function(ev){
     var b=ev.target.closest('[data-gv]');
-    if(b){var v=b.dataset.gv;if(v==='x')fecha();else{abre(atual+ +v);origem=$('.jan__abrir',jans[atual])}return}
+    if(b){var v=b.dataset.gv;if(v==='x')fecha();else{abre(atual+ +v);origem=$('.jan__abrir',nav[atual])}return}
     if(!ev.target.closest('.gaveta__c'))fecha();
   });
   gv.addEventListener('keydown',function(ev){
     if(ev.target.closest('a'))return;
-    if(ev.key==='ArrowRight'){abre(atual+1);origem=$('.jan__abrir',jans[atual])}
-    if(ev.key==='ArrowLeft'){abre(atual-1);origem=$('.jan__abrir',jans[atual])}
+    if(ev.key==='ArrowRight'){abre(atual+1);origem=$('.jan__abrir',nav[atual])}
+    if(ev.key==='ArrowLeft'){abre(atual-1);origem=$('.jan__abrir',nav[atual])}
   });
   /* link direto para um produto: #p-baterponto abre a gaveta dele */
   var h=location.hash&&document.getElementById(location.hash.slice(1));
-  if(h&&jans.indexOf(h)>-1){origem=$('.jan__abrir',h);abre(jans.indexOf(h))}
+  if(h&&jans.indexOf(h)>-1){origem=$('.jan__abrir',h);abreJ(h)}
 })();
 </script>
 <script>

@@ -62,15 +62,21 @@ Ordem: `header.topo` → `#inicio` → `#janelas` → `#trilhas` → `#como` →
 - **Header:** logo 08e (`s/img/corpfy-logo-negativo.svg`), nav (desktop), **Entrar** =
   `<details class="em">` com os 8 `/logar` + Seevia (Google Play), WhatsApp.
 - **`#inicio`:** H1 único "Nove produtos, nove janelas. Escolha a sua." + 2 caminhos (Entrar / WhatsApp).
-- **`#janelas`:** "sala de controle" (9 · 1 · 8 · set 2012 + relógio local), chips de filtro
-  (`aria-pressed`; janelas fora do filtro apagam, nenhuma sai do lugar), 9 `article.jan#p-<slug>`
+  "Entrar no meu produto" (`data-abre-entrar`) abre o menu Entrar do topo; sem JS vai para `#entrar` no rodapé.
+- **`#janelas`:** "sala de controle" (9 · 1 · 8 · set 2012 + relógio local), filtro "Para quem é"
+  (barra presa sob o topo; no celular, linha única que rola de lado). A lista `FILTROS` do `build.py` manda:
+  ordem de cada público (o 1º vira a janela grande), contagem do chip e `data-pub`. Filtrar ESCONDE (`hidden`)
+  e reordena o DOM (ordem visual = Tab), anima (FLIP, só sem movimento reduzido), rola até o resultado se ele
+  estiver abaixo de 55% da tela ou já tiver passado, e grava `?para=<público>` (replaceState; canonical segue `/`).
+  Com 3 produtos, no desktop, a grade vira 8+4 (`.mosaico.tres`). "Todos" segue a ordem de P (beleza grande). 9 `article.jan#p-<slug>`
   com mini-telas ILUSTRATIVAS (dados de exemplo, selo "ilustração") que trocam a cada 7 s.
   Troca = regra GLOBAL (`@keyframes troca`): quadro opaco com corte seco de `visibility` (só um quadro na
   tela por vez, sem fantasma) e o miolo apaga/acende 0,5 s em volta do corte (`miolo`). Sem ruído/scanline.
   Selo no topo à direita nas 9, também no celular (a barra de título reserva `--ilu`); piso de texto `--piso`
   (8 px numa tela de 170 px). Cada designer tem seu bloco de CSS (`designer1/2/3`) e de HTML no `build.py`.
   Clicar abre a **gaveta** (`<dialog>`) com descrição, ficha e Conhecer/WhatsApp/Entrar; sem JS
-  a `.info` aparece embaixo de cada janela. `#p-<slug>` na URL abre a gaveta daquele produto.
+  a `.info` aparece embaixo de cada janela. `#p-<slug>` na URL abre a gaveta daquele produto
+  (`?para=condominio#p-seevia` filtra e abre; a gaveta anda só entre os filtrados, "Produto 2 de 5").
 - **`#trilhas`:** Em piloto (reservarhospedagem) · Novo (beleza) · No ar (7).
 - **`#manifesto` + `#motor`** (fecho trazido da versão Manifesto): 3 frases-manifesto com ponto
   verde e, em seguida, seção de 280vh com palco sticky em SVG: 9 pontos verdes se juntam no núcleo

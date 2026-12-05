@@ -286,45 +286,74 @@ TELAS = {
 # ---------------------------------------------------------------- produtos (fonte: site atual do corpfy)
 P = [
  dict(slug='beleza', nome='beleza', cor='#8A5A1C', site='https://beleza.corpfy.com', logar='https://beleza.corpfy.com/logar', host='beleza.corpfy.com',
-      st='novo', st_txt='Novo · primeiros clientes', cat='Robôs de WhatsApp', iso='2026-12-04', data='dez 2026', pub='salao', pub_txt='Salão e consultório',
+      st='novo', st_txt='Novo · primeiros clientes', cat='Robôs de WhatsApp', iso='2026-12-04', data='dez 2026', pub_txt='Salão e consultório',
       desc='Robôs de WhatsApp sob medida para salão e consultório. O primeiro, a Fada, cobre falta de profissional.',
       preco='Orçado depois do diagnóstico.',
       wa=WA + 'Ol%C3%A1%2C%20quero%20conhecer%20o%20beleza%20para%20o%20meu%20sal%C3%A3o%20ou%20consult%C3%B3rio%20%28vim%20pelo%20corpfy%29.'),
  dict(slug='reservarhospedagem', nome='reservarhospedagem', cor='#0F766E', site='https://www.reservarhospedagem.app', logar='https://hospedagem.corpfy.com/logar', host='hospedagem.corpfy.com',
-      st='piloto', st_txt='Em piloto', cat='Hospedagem', iso='2026-10-01', data='out 2026', pub='hospedagem', pub_txt='Temporada, pousada e hotel pequeno',
+      st='piloto', st_txt='Em piloto', cat='Hospedagem', iso='2026-10-01', data='out 2026', pub_txt='Temporada, pousada e hotel pequeno',
       desc='Reserva direta no seu site, limpeza avisada no checkout e acerto com o proprietário. 2 unidades grátis.',
       preco='As 2 primeiras unidades são grátis.'),
  dict(slug='vendeaqui', nome='vendeaqui', cor='#15803D', site='https://www.vendeaqui.app', logar='https://vendeaqui.corpfy.com/logar', host='vendeaqui.corpfy.com',
-      st='no-ar', st_txt='No ar · conta aberta pela equipe', cat='CRM de vendas', iso='2026-09-13', data='set 2026', pub='empresa', pub_txt='Empresa',
+      st='no-ar', st_txt='No ar · conta aberta pela equipe', cat='CRM de vendas', iso='2026-09-13', data='set 2026', pub_txt='Empresa',
       desc='CRM em que o funil anda quando o time registra contato, proposta e venda. Grátis para 1 usuário.',
       preco='Grátis para 1 usuário.'),
  dict(slug='corpflix', nome='Corpflix', cor='#9100FF', site='https://www.corpflix.com.br', logar='https://tv.corpfy.com/logar', host='tv.corpfy.com',
-      st='no-ar', st_txt='No ar · sob orçamento', cat='Mídia indoor', iso='2026-09-11', data='set 2026', pub='empresa condominio', pub_txt='Empresa e condomínio',
+      st='no-ar', st_txt='No ar · sob orçamento', cat='Mídia indoor', iso='2026-09-11', data='set 2026', pub_txt='Empresa e condomínio',
       desc='TV de mídia indoor: a equipe instala o player, publica o que você manda e acompanha a tela.',
       preco='Sob orçamento.'),
  dict(slug='acompanhaobra', nome='acompanhaobra', cor='#B45309', site='https://www.acompanhaobra.app', logar='https://acompanhaobra.corpfy.com/logar', host='acompanhaobra.corpfy.com',
-      st='no-ar', st_txt='No ar', cat='Gestão de obra', iso='2026-08-20', data='ago 2026', pub='empresa condominio', pub_txt='Empresa e condomínio',
+      st='no-ar', st_txt='No ar', cat='Gestão de obra', iso='2026-08-20', data='ago 2026', pub_txt='Empresa e condomínio',
       desc='A obra do contrato ao termo de conclusão: cotação, cronograma, medição e aditivo. A primeira é grátis.',
       preco='A primeira obra é grátis.'),
  dict(slug='atendeaqui', nome='atendeaqui', cor='#D93B18', site='https://www.atendeaqui.app', logar='https://atendeaqui.corpfy.com/logar', host='atendeaqui.corpfy.com',
-      st='no-ar', st_txt='No ar · app iOS e Android', cat='Atendimento', iso='2026-07-11', data='jul 2026', pub='empresa', pub_txt='Empresa',
+      st='no-ar', st_txt='No ar · app iOS e Android', cat='Atendimento', iso='2026-07-11', data='jul 2026', pub_txt='Empresa',
       desc='WhatsApp, chat do site e Telegram numa caixa só, com vários atendentes. Grátis com 1 atendente.',
       preco='Grátis com 1 atendente.'),
  dict(slug='baterponto', nome='baterponto', cor='#7C3AED', site='https://www.baterponto.app', logar='https://baterponto.corpfy.com/logar', host='baterponto.corpfy.com',
-      st='no-ar', st_txt='No ar · app iOS e Android', cat='Ponto eletrônico', iso='2026-07-10', data='jul 2026', pub='empresa condominio', pub_txt='Empresa e condomínio',
+      st='no-ar', st_txt='No ar · app iOS e Android', cat='Ponto eletrônico', iso='2026-07-10', data='jul 2026', pub_txt='Empresa e condomínio',
       desc='Ponto no celular do funcionário, com o comprovante na tela no mesmo segundo. Grátis até 2 pessoas.',
       preco='Grátis até 2 pessoas.'),
  dict(slug='seevia', nome='Seevia', cor='#104FD4', site='https://seevia.com.br', logar='https://play.google.com/store/apps/details?id=br.com.seevia.seevia', host='app Android',
-      st='no-ar', st_txt='App Android', cat='Vizinhança solidária', iso='2026-06-13', data='jun 2026', pub='condominio', pub_txt='Casa e vizinhança',
+      st='no-ar', st_txt='App Android', cat='Vizinhança solidária', iso='2026-06-13', data='jun 2026', pub_txt='Casa e vizinhança',
       desc='As câmeras da sua casa no celular, ao vivo e gravadas, com os vizinhos que aceitarem ver junto.',
       preco=None, app=True),
  dict(slug='seucondominio', nome='Seu Condomínio', cor='#00789f', site='https://www.seucondominio.com.br', logar='https://condominio.corpfy.com/logar', host='condominio.corpfy.com',
-      st='no-ar', st_txt='No ar', cat='Condomínio e administradora', iso=None, data=None, pub='condominio', pub_txt='Condomínio e administradora',
+      st='no-ar', st_txt='No ar', cat='Condomínio e administradora', iso=None, data=None, pub_txt='Condomínio e administradora',
       desc='Sistema de condomínio e administradora: financeiro, portaria, app do morador e assembleia online.',
       preco=None),
 ]
 SELO = {'novo': 'Novo', 'piloto': 'Em piloto', 'no-ar': 'No ar'}
 e = html.escape
+
+# ---------------------------------------------------------------- filtro "Para quem é"
+# (chave, rótulo do chip, nome no status, slugs NA ORDEM em que aparecem; o 1º vira a janela grande).
+# Filtrar ESCONDE quem não serve e reordena a grade: o produto feito para aquele público vem primeiro;
+# os que servem a qualquer empresa (atendeaqui, baterponto) vêm depois. O "Para quem" da gaveta
+# (pub_txt) não muda: o filtro é navegação, não ficha. A contagem do chip sai daqui, nunca à mão.
+# A vista "Todos" segue a ordem de P (o beleza, o mais novo, é a janela grande).
+FILTROS = [
+ ('todos', 'Todos', '', [p['slug'] for p in P]),
+ ('condominio', 'Condomínio', 'condomínio', ['seucondominio', 'seevia', 'acompanhaobra', 'corpflix', 'baterponto']),
+ ('salao', 'Salão e consultório', 'salão e consultório', ['beleza', 'atendeaqui', 'baterponto']),
+ ('hospedagem', 'Hospedagem', 'hospedagem', ['reservarhospedagem', 'atendeaqui', 'baterponto']),
+ ('empresa', 'Qualquer empresa', 'qualquer empresa', ['atendeaqui', 'baterponto', 'vendeaqui', 'corpflix', 'acompanhaobra']),
+]
+_slugs = {p['slug'] for p in P}
+for _k, _r, _n, _o in FILTROS:
+    assert set(_o) <= _slugs and len(set(_o)) == len(_o), _k
+for p in P:
+    p['pub'] = ' '.join(k for k, _, _, o in FILTROS if k != 'todos' and p['slug'] in o)
+
+def filtro():
+    out = []
+    for k, rot, nome, ordem in FILTROS:
+        n = len(ordem)
+        on = 'true' if k == 'todos' else 'false'
+        lab = f'{rot}, {n} produto' + ('' if n == 1 else 's')
+        out.append(f'<button type="button" class="chip" data-f="{k}" data-nome="{nome}" data-ordem="{" ".join(ordem)}" aria-pressed="{on}" aria-label="{lab}">'
+                   f'{rot}<span class="chip__n" aria-hidden="true">{n}</span></button>')
+    return '\n        '.join(out)
 
 def janela(i, p):
     s = p['slug']
@@ -428,7 +457,7 @@ def main():
     tr = {k: ''.join(linha_trilha(p) for p in P if p['st'] == k) for k in SELO}
     rep = {
         '%%MARCAS%%': marcas_css(), '%%LOGO%%': logo(), '%%JSONLD%%': jsonld(),
-        '%%JANELAS%%': ''.join(janela(i, p) for i, p in enumerate(P)),
+        '%%JANELAS%%': ''.join(janela(i, p) for i, p in enumerate(P)), '%%FILTRO%%': filtro(),
         '%%ENTRAR%%': entrar, '%%RODAPE%%': rodape, '%%FAQ%%': faq,
         '%%TR_PILOTO%%': tr['piloto'], '%%TR_NOVO%%': tr['novo'], '%%TR_NOAR%%': tr['no-ar'],
         '%%WA_GERAL%%': WA_GERAL, '%%WA_PROB%%': WA_PROB, '%%ICO_WA%%': ICO_WA,
