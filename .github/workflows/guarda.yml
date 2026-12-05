@@ -67,7 +67,7 @@ jobs:
       # `hospedagen.corpfy.com/logar` daria erro de DNS para o cliente, e nada no site avisaria.
       - name: Todo /logar da corpfy usa um dos 8 subdomínios do contrato
         run: |
-          PERMITIDOS='beleza condominio baterponto atendeaqui vendeaqui acompanhaobra hospedagem tv'
+          PERMITIDOS='fada condominio baterponto atendeaqui vendeaqui acompanhaobra hospedagem tv'
           FONTES=$(git ls-files '*.html' '*.txt' '*.md')
           RUINS=""
           for H in $(grep -Ioh 'https\?://[a-zA-Z0-9.-]*corpfy\.com/logar' $FONTES | sort -u); do

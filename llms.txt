@@ -13,7 +13,7 @@ vigiar junto. Site: https://www.corpfy.com/
 ## Como um produto nasce
 1. Um problema concreto de negócio, que cabe numa frase.
 2. Montado sobre o motor, em vez de começar do zero.
-3. Abre primeiro para poucos clientes (é o que o beleza está fazendo agora).
+3. Abre primeiro para poucos clientes (é o que a Fada está fazendo agora).
 4. Ganha nome, site, preço e uma entrada própria (produto.corpfy.com/logar; o Seevia é app).
 
 ## Linha do tempo
@@ -23,11 +23,11 @@ vigiar junto. Site: https://www.corpfy.com/
 - ago/2026: acompanhaobra.
 - set/2026: Corpflix e vendeaqui.
 - out/2026: reservarhospedagem.
-- dez/2026: beleza, o mais novo.
+- dez/2026: Fada, o mais novo.
 Ou seja: 9 produtos, 1 motor, 8 lançados em 2026.
 
 ## Os produtos (site; entrada de quem já é cliente)
-- beleza (beleza.corpfy.com; beleza.corpfy.com/logar): robôs de WhatsApp sob medida para salão de beleza e consultório odontológico; o primeiro, a Fada, cobre falta de profissional. Abrindo os primeiros clientes. Projeto sob medida, orçado depois do diagnóstico.
+- Fada (fada.corpfy.com; fada.corpfy.com/logar): cobre a falta de profissional no salão pelo WhatsApp — oferece o turno de quem faltou à equipe e confirma a cobertura. Abrindo os primeiros clientes. Projetos sob medida da Fada, orçados depois do diagnóstico.
 - reservarhospedagem (reservarhospedagem.app; hospedagem.corpfy.com/logar): reserva direta no site próprio, limpeza avisada no checkout e acerto com o proprietário, para temporada, pousada e hotel pequeno. Em piloto: em operação em um condomínio piloto de temporada; o site de reservas e o acerto com o proprietário são marcados como piloto. As 2 primeiras unidades são grátis.
 - vendeaqui (vendeaqui.app; vendeaqui.corpfy.com/logar): CRM em que o funil anda quando o time registra contato, demonstração, proposta e venda; a conversa abre no WhatsApp. Grátis para 1 usuário; a conta é aberta pela equipe.
 - Corpflix (corpflix.com.br; tv.corpfy.com/logar): TV de mídia indoor; a equipe instala o player, publica o que o cliente manda e acompanha a tela. Preço sob orçamento, sem plano grátis.
@@ -41,7 +41,7 @@ Ou seja: 9 produtos, 1 motor, 8 lançados em 2026.
 - NÃO é investidor nem aceleradora de terceiros: não investe dinheiro em empresas, não tem demo day e não aceita startups de fora. Quem tem um problema de negócio que nenhum sistema resolve pode contar no WhatsApp; não há promessa de que vire produto.
 - NÃO é um sistema único: não existe login único nem pacote com todos os produtos; cada um é contratado e acessado separado.
 - NÃO vende nada pela própria página: preço, teste e contratação são de cada produto.
-- O beleza NÃO tem agenda própria nem agendamento online: são robôs de WhatsApp sob medida.
+- A Fada NÃO tem agenda própria nem agendamento online: é um robô de WhatsApp.
 - NÃO temos número de clientes nem de anos de mercado para divulgar nesta página.
 
 ## Contato
@@ -49,7 +49,7 @@ Ou seja: 9 produtos, 1 motor, 8 lançados em 2026.
 
 ## Detalhe de cada produto
 - https://www.seucondominio.com.br/llms.txt
-- https://beleza.corpfy.com/llms.txt
+- https://fada.corpfy.com/llms.txt
 - https://www.reservarhospedagem.app/llms.txt
 - https://www.vendeaqui.app/llms.txt
 - https://www.corpflix.com.br/llms.txt

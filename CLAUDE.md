@@ -33,7 +33,7 @@ do domínio; numa URL funda (`/a/b/c`) o logo some (`onerror`), mas a página e 
 
 ## Guardas (CI)
 - `guarda.yml`: `.whatsapp` é a fonte do número (5562985673142); todo `wa.me` e o `telephone`
-  do JSON-LD batem com ele; todo `https://<sub>.corpfy.com/logar` usa só `beleza condominio
+  do JSON-LD batem com ele; todo `https://<sub>.corpfy.com/logar` usa só `fada condominio
   baterponto atendeaqui vendeaqui acompanhaobra hospedagem tv`; CNAME proibido até liberar; copy.
 - `seo.yml` → `.github/scripts/seo.py`: title ≤ 60, description ≤ 155, um `<h1>`, canonical
   `https://www.corpfy.com/`, `og:*`, JSON-LD com `Organization` + `ItemList` de 9 produtos +
@@ -45,10 +45,12 @@ do domínio; numa URL funda (`/a/b/c`) o logo some (`onerror`), mas a página e 
 pt-BR, sem jargão, **sem emoji, sem ponto de exclamação, sem promessa que não existe** (nada de
 número de clientes ou anos não publicados nos sites dos produtos). Grafia do registry: Seu
 Condomínio, baterponto, atendeaqui, acompanhaobra, vendeaqui, reservarhospedagem, Corpflix,
-Seevia, beleza; **corpfy sempre minúsculo**. O `seo.py --copy` reprova o que conseguir ver.
+Seevia, Fada; **corpfy sempre minúsculo**. O `seo.py --copy` reprova o que conseguir ver.
 Os comentários `<!-- fonte: ... -->` ao lado de cada frase são do redator, para o juiz de
-veracidade: frase nova sem fonte não entra. O beleza não promete nenhuma funcionalidade (MVP
-não implementado); o Seevia só diz o que o roadmap do app dá como feito.
+veracidade: frase nova sem fonte não entra. A Fada (ex-beleza, renomeada em 05/12/2026; marca e robô são um só,
+`fada.corpfy.com`, com `beleza.corpfy.com` no ar como espelho sem 301) só diz a frase do cartão;
+os projetos sob medida são "projetos sob medida da Fada", sem detalhar. Slug interno segue `beleza`
+(`mk-beleza`, `p-beleza`, `t-beleza`, `assets/marcas/beleza.svg`); o Seevia só diz o que o roadmap do app dá como feito.
 Mudou um produto? Atualize o cartão, o `ItemList` do JSON-LD e o `llms.txt` juntos.
 
 ## Estrutura da página (`index.html`, "Vitrine viva" + fecho do Manifesto, 05/12/2026)
@@ -68,7 +70,7 @@ Ordem: `header.topo` → `#inicio` → `#janelas` → `#trilhas` → `#como` →
   ordem de cada público (o 1º vira a janela grande), contagem do chip e `data-pub`. Filtrar ESCONDE (`hidden`)
   e reordena o DOM (ordem visual = Tab), anima (FLIP, só sem movimento reduzido), rola até o resultado se ele
   estiver abaixo de 55% da tela ou já tiver passado, e grava `?para=<público>` (replaceState; canonical segue `/`).
-  Com 3 produtos, no desktop, a grade vira 8+4 (`.mosaico.tres`). "Todos" segue a ordem de P (beleza grande). 9 `article.jan#p-<slug>`
+  Com 3 produtos, no desktop, a grade vira 8+4 (`.mosaico.tres`). "Todos" segue a ordem de P (Fada grande). 9 `article.jan#p-<slug>`
   com mini-telas ILUSTRATIVAS (dados de exemplo, selo "ilustração") que trocam a cada 7 s.
   Troca = regra GLOBAL (`@keyframes troca`): quadro opaco com corte seco de `visibility` (só um quadro na
   tela por vez, sem fantasma) e o miolo apaga/acende 0,5 s em volta do corte (`miolo`). Sem ruído/scanline.
@@ -77,7 +79,7 @@ Ordem: `header.topo` → `#inicio` → `#janelas` → `#trilhas` → `#como` →
   Clicar abre a **gaveta** (`<dialog>`) com descrição, ficha e Conhecer/WhatsApp/Entrar; sem JS
   a `.info` aparece embaixo de cada janela. `#p-<slug>` na URL abre a gaveta daquele produto
   (`?para=condominio#p-seevia` filtra e abre; a gaveta anda só entre os filtrados, "Produto 2 de 5").
-- **`#trilhas`:** Em piloto (reservarhospedagem) · Novo (beleza) · No ar (7).
+- **`#trilhas`:** Em piloto (reservarhospedagem) · Novo (Fada) · No ar (7).
 - **`#manifesto` + `#motor`** (fecho trazido da versão Manifesto): 3 frases-manifesto com ponto
   verde e, em seguida, seção de 280vh com palco sticky em SVG: 9 pontos verdes se juntam no núcleo
   e os 9 produtos entram em 3 órbitas, sob "UM MOTOR.". Fonte condensada "Manifesto" embutida

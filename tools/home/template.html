@@ -565,7 +565,7 @@ button{font:inherit;color:inherit}
 @media (min-width:1024px){.waf{display:none}}
 @media (max-width:479px){.waf{width:56px;height:56px;padding:0;gap:0;justify-content:center}.waf span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
 
-/* designer1: beleza, reservarhospedagem, vendeaqui
+/* designer1: beleza (Fada), reservarhospedagem, vendeaqui
    A troca é a regra global (corte seco); aqui só o conteúdo NOVO entra com fade, e o que já
    estava na conversa/funil fica parado, como num app de verdade. */
 .tela .q.t-d1{background:#F4F5F7;color:#1d1d1f;font-size:clamp(8px,4.1cqw,13px);line-height:1.25;letter-spacing:0;-webkit-font-smoothing:antialiased}
@@ -770,11 +770,11 @@ button{font:inherit;color:inherit}
     <div class="wrap">
       <div class="sec__cab">
         <p class="rot">Em que pé está cada um</p>
-        <h2 id="h-trilhas">Piloto, novo, no ar.</h2> <!-- fonte: briefing — status de cada produto (reservarhospedagem em piloto, beleza novo, 7 no ar) -->
+        <h2 id="h-trilhas">Piloto, novo, no ar.</h2> <!-- fonte: briefing — status de cada produto (reservarhospedagem em piloto, Fada nova, 7 no ar) -->
         <p class="sec__sub">A situação de cada produto hoje.</p> <!-- fonte: briefing — status de cada produto -->
       </div>
       <div class="trilhas">
-        <!-- fonte: briefing — reservarhospedagem em piloto (llms do produto); beleza novo, primeiros clientes; 7 no ar -->
+        <!-- fonte: briefing — reservarhospedagem em piloto (llms do produto); Fada nova, primeiros clientes; 7 no ar -->
         <div class="tr tr--piloto"><div class="tr__cab"><h3>Em piloto</h3><span class="tr__qtd">1</span></div><p class="tr__exp">Em operação num cliente piloto, antes de abrir para todos.</p><ul>%%TR_PILOTO%%</ul></div>
         <div class="tr tr--novo"><div class="tr__cab"><h3>Novo</h3><span class="tr__qtd">1</span></div><p class="tr__exp">Acabou de nascer e está abrindo os primeiros clientes.</p><ul>%%TR_NOVO%%</ul></div>
         <div class="tr tr--noar"><div class="tr__cab"><h3>No ar</h3><span class="tr__qtd">7</span></div><p class="tr__exp">Em uso, com site próprio e entrada ou app.</p><ul>%%TR_NOAR%%</ul></div>
@@ -792,7 +792,7 @@ button{font:inherit;color:inherit}
       <ol class="passos">
         <li class="passo"><span class="passo__n">01</span><h3>Nasce para um problema.</h3><p>Uma dor de negócio que cabe numa frase. Por exemplo: a obra atrasa e o dono só fica sabendo no fim.</p></li> <!-- fonte: briefing — cada produto para um problema; a frase é exemplo -->
         <li class="passo"><span class="passo__n">02</span><h3>É construído sobre o motor.</h3><p>Usa o motor próprio que já está em uso, em vez de começar do zero.</p></li> <!-- fonte: briefing — todos rodam no mesmo motor -->
-        <li class="passo"><span class="passo__n">03</span><h3>Abre para poucos clientes.</h3><p>É o que o beleza está fazendo agora.</p></li> <!-- fonte: briefing — beleza "abrindo os primeiros clientes" -->
+        <li class="passo"><span class="passo__n">03</span><h3>Abre para poucos clientes.</h3><p>É o que a Fada está fazendo agora.</p></li> <!-- fonte: briefing — Fada (ex-beleza) "abrindo os primeiros clientes" -->
         <li class="passo"><span class="passo__n">04</span><h3>Ganha nome, site e entrada.</h3><p>Nome, site e preço próprios, e um endereço para entrar: <em>produto</em>.corpfy.com/logar.</p></li> <!-- fonte: briefing — nome, site e preço próprios; 8 com login em produto.corpfy.com/logar -->
       </ol>
     </div>
@@ -1021,7 +1021,7 @@ button{font:inherit;color:inherit}
   var robo=(navigator.webdriver||/HeadlessChrome/.test(navigator.userAgent))&&!/[?&]anim/.test(location.search);
   var NS='http://www.w3.org/2000/svg';
   var cores=['#8A5A1C','#7C3AED','#D93B18','#15803D','#9100FF','#B45309','#0F766E','#104FD4','#00789f'];
-  var nomes=['beleza','baterponto','atendeaqui','vendeaqui','Corpflix','acompanhaobra','reservarhospedagem','Seevia','Seu Condomínio'];
+  var nomes=['Fada','baterponto','atendeaqui','vendeaqui','Corpflix','acompanhaobra','reservarhospedagem','Seevia','Seu Condomínio'];
   var gP=d.getElementById('pontos'),gS=d.getElementById('sats'),gO=d.getElementById('orbitas');
   var nuc=d.getElementById('nucleo'),halo=d.getElementById('halo');
   var pts=[],sats=[],aneis=[{rx:98,ry:50,t:-14},{rx:142,ry:68,t:16},{rx:186,ry:88,t:-5}];
