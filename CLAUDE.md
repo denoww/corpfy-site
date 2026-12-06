@@ -32,7 +32,7 @@ do domínio; numa URL funda (`/a/b/c`) o logo some (`onerror`), mas a página e 
   aparece dentro do cartão dele, junto do nome.
 
 ## Guardas (CI)
-- `guarda.yml`: `.whatsapp` é a fonte do número (5562985673142); todo `wa.me` e o `telephone`
+- `guarda.yml`: `.whatsapp` é a fonte do número (556293043053); todo `wa.me` e o `telephone`
   do JSON-LD batem com ele; todo `https://<sub>.corpfy.com/logar` usa só `fada condominio
   baterponto atendeaqui vendeaqui acompanhaobra hospedagem tv`; CNAME proibido até liberar; copy.
 - `seo.yml` → `.github/scripts/seo.py`: title ≤ 60, description ≤ 155, um `<h1>`, canonical

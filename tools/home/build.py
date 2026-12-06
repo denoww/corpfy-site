@@ -6,7 +6,7 @@ SITE = pathlib.Path(__file__).resolve().parents[2]
 OUT = SITE / 'index.html'
 SRC = pathlib.Path(__file__).parent
 
-WA = 'https://wa.me/5562985673142?text='
+WA = 'https://wa.me/556293043053?text='
 WA_GERAL = WA + 'Ol%C3%A1%2C%20vim%20pelo%20corpfy%20e%20quero%20ajuda%20para%20escolher%20um%20sistema.'
 WA_PROB = WA + 'Ol%C3%A1%2C%20vim%20pelo%20corpfy%20e%20tenho%20um%20problema%20de%20neg%C3%B3cio%20que%20nenhum%20sistema%20resolve.'
 
@@ -423,7 +423,7 @@ def jsonld():
         {'@type': 'Organization', '@id': 'https://www.corpfy.com/#org', 'name': 'corpfy', 'url': 'https://www.corpfy.com/',
          'logo': 'https://www.corpfy.com/s/img/corpfy-logo.svg',
          'description': 'Casa de produtos de software: nove produtos, cada um para um problema, todos sobre o mesmo motor próprio.',
-         'contactPoint': {'@type': 'ContactPoint', 'telephone': '+5562985673142', 'contactType': 'sales', 'availableLanguage': 'pt-BR'}},
+         'contactPoint': {'@type': 'ContactPoint', 'telephone': '+556293043053', 'contactType': 'sales', 'availableLanguage': 'pt-BR'}},
         {'@type': 'ItemList', '@id': 'https://www.corpfy.com/#portfolio', 'name': 'Portfólio do corpfy', 'numberOfItems': 9, 'itemListElement': itens},
         {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in FAQ]},
     ]}
