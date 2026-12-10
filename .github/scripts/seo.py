@@ -178,8 +178,8 @@ def confere_assets(arq: Path, bruto: str) -> None:
     for m in re.finditer(r'(?:content="|"logo": ")' + re.escape(BASE) + r'([^"]+)"', bruto):
         vistos.add(m.group(1))
     for ref in sorted(vistos):
-        if (RAIZ / ref).is_file():
-            continue
+        if (RAIZ / ref).is_file() or (ref.endswith('/') and (RAIZ / ref / 'index.html').is_file()):
+            continue  # URL de pasta (og:url de /privacidade/) vale se a pasta tem index.html
         if ref in PENDENTES_DO_DESIGNER:
             aviso(f'{rotulo(arq)}: {ref} ainda não existe (pendente do designer)')
         else:
