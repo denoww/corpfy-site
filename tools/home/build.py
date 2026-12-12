@@ -318,7 +318,7 @@ P = [
       st='no-ar', st_txt='App Android', cat='Vizinhança solidária', iso='2026-06-13', data='jun 2026', pub_txt='Casa e vizinhança',
       desc='As câmeras da sua casa no celular, ao vivo e gravadas, com os vizinhos que aceitarem ver junto.',
       preco=None, app=True),
- dict(slug='seucondominio', nome='Seu Condomínio', cor='#00789f', site='https://www.seucondominio.com.br', logar='https://condominio.corpfy.com/logar', host='condominio.corpfy.com',
+ dict(slug='seucondominio', wa='https://wa.me/556231429759?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20Seu%20Condom%C3%ADnio%20%28vim%20pelo%20corpfy%29.', nome='Seu Condomínio', cor='#00789f', site='https://www.seucondominio.com.br', logar='https://condominio.corpfy.com/logar', host='condominio.corpfy.com',
       st='no-ar', st_txt='No ar', cat='Condomínio e administradora', iso=None, data=None, pub_txt='Condomínio e administradora',
       desc='Sistema de condomínio e administradora: financeiro, portaria, app do morador e assembleia online.',
       preco=None),
@@ -445,6 +445,16 @@ def logo():
     svg = (SITE / 's/img/corpfy-logo-negativo.svg').read_text().strip()
     return svg.replace('<svg ', '<svg class="logo" role="img" aria-label="corpfy" focusable="false" ', 1)
 
+def sem_notas(t):
+    """Tira do HTML publicado os comentários de HTML, CSS e JS (são notas internas; ficam só aqui no fonte)."""
+    t = re.sub(r'(<(style|script)\b[^>]*>)(.*?)(</\2>)',
+               lambda m: m[1] + (m[3] if 'json' in m[1] else re.sub(r'/\*.*?\*/', '', m[3], flags=re.S)) + m[4], t, flags=re.S)
+    t = re.sub(r'<!--.*?-->', '', t, flags=re.S)
+    t = re.sub(r'[ \t]+$', '', t, flags=re.M)
+    t = re.sub(r'\n{3,}', '\n\n', t)
+    assert '<!--' not in t and '/*' not in t, 'sobrou comentário no HTML publicado'
+    return t
+
 def main():
     t = (SRC / 'template.html').read_text()
     entrar = ''.join(
@@ -465,6 +475,7 @@ def main():
     for k, v in rep.items():
         t = t.replace(k, v)
     assert '%%' not in t, re.findall(r'%%\w+%%', t)
+    t = sem_notas(t)
     OUT.write_text(t)
     print(OUT, len(t.encode()), 'bytes')
 

@@ -18,6 +18,10 @@ A chave `7b3e9c1a4f6d24b8e0a5c7d9f1234567.txt` fica na raiz: não apagar nem ren
 A `404.html` é tema escuro só, como a home. ⚠️ Ela usa caminho RELATIVO (`s/img/...`), igual à home: funciona no github.io e na raiz
 do domínio; numa URL funda (`/a/b/c`) o logo some (`onerror`), mas a página e os botões seguem.
 
+A `404.html` não é indexada, mas os links dela são seguidos (`follow`): o crawler reencontra as páginas boas.
+A `privacidade/index.html` afirma que o site não carrega analytics, pixel, fonte nem script de terceiro
+(conferido em 09/12/2026): no dia em que entrar GA4 ou similar, ela muda NO MESMO COMMIT.
+
 ## Logo e cor da corpfy
 - **Logo é PLACEHOLDER** (04/12/2026), em caminhos FIXOS: `s/img/corpfy-logo.svg`,
   `s/img/corpfy-logo-negativo.svg`, `s/img/favicon.svg`. Para trocar o logo, troque os arquivos;
@@ -47,7 +51,9 @@ número de clientes ou anos não publicados nos sites dos produtos). Grafia do r
 Condomínio, baterponto, atendeaqui, acompanhaobra, vendeaqui, reservarhospedagem, Corpflix,
 Seevia, Fada; **corpfy sempre minúsculo**. O `seo.py --copy` reprova o que conseguir ver.
 Os comentários `<!-- fonte: ... -->` ao lado de cada frase são do redator, para o juiz de
-veracidade: frase nova sem fonte não entra. A Fada (ex-beleza, renomeada em 05/12/2026; marca e robô são um só,
+veracidade: frase nova sem fonte não entra. Eles vivem SÓ no `tools/home/` (template e `build.py`): o
+`sem_notas()` tira todo comentário de HTML, CSS e JS ao gerar (12/12/2026). ⛔ Nas páginas escritas
+à mão (`404.html`, `privacidade/`) não ponha comentário: nota interna vem para este arquivo. A Fada (ex-beleza, renomeada em 05/12/2026; marca e robô são um só,
 `fada.corpfy.com`, com `beleza.corpfy.com` no ar como espelho sem 301) só diz a frase do cartão;
 os projetos sob medida são "projetos sob medida da Fada", sem detalhar. Slug interno segue `beleza`
 (`mk-beleza`, `p-beleza`, `t-beleza`, `assets/marcas/beleza.svg`); o Seevia só diz o que o roadmap do app dá como feito.
