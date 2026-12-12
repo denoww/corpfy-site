@@ -31,24 +31,28 @@ jobs:
         run: |
           CANON=$(cat .whatsapp | tr -d '[:space:]')
           echo "canônico: $CANON"
-          echo "$CANON" | grep -qE '^55[0-9]{11}$' \
-            || { echo "::error::.whatsapp deve ser 55 + DDD + 9 dígitos (13 no total), veio '$CANON'"; exit 1; }
+          # 13 dígitos, ou 12 quando o WhatsApp registrou o celular sem o nono dígito
+          # (DDD válido + 8 dígitos começando em 6-9).
+          echo "$CANON" | grep -qE '^55([0-9]{11}|[1-9]{2}[6-9][0-9]{7})$' \
+            || { echo "::error::.whatsapp deve ser 55 + DDD + celular (13 dígitos, ou 12 sem o nono), veio '$CANON'"; exit 1; }
 
       # (b) `git ls-files` confere só o que está RASTREADO.
       - name: Todo link wa.me aponta para o número canônico
         run: |
           CANON=$(cat .whatsapp | tr -d '[:space:]')
           FONTES=$(git ls-files '*.html' '*.py' '*.md' '*.txt')
+          # O produto Seu Condomínio tem comercial próprio: é o único outro número aceito.
+          SC=556231429759
           ACHADOS=$(grep -Ioh 'wa\.me/[0-9]\{10,\}' $FONTES \
-                    | sed 's|wa\.me/||' | sort -u | grep -v "^$CANON$" || true)
+                    | sed 's|wa\.me/||' | sort -u | grep -vE "^($CANON|$SC)$" || true)
           if [ -n "$ACHADOS" ]; then
             echo "::error::wa.me divergente do .whatsapp ($CANON): $ACHADOS"
-            grep -In 'wa\.me/[0-9]\{10,\}' $FONTES | grep -v "wa\.me/$CANON" || true
+            grep -In 'wa\.me/[0-9]\{10,\}' $FONTES | grep -vE "wa\.me/($CANON|$SC)" || true
             exit 1
           fi
           grep -q "wa\.me/$CANON" index.html \
             || { echo "::error::index.html não tem nenhum link wa.me/$CANON"; exit 1; }
-          echo "todos os links wa.me batem com $CANON"
+          echo "todos os links wa.me batem com $CANON ou com o comercial do Seu Condomínio"
 
       # (c)
       - name: O telefone do dado estruturado bate com o canônico
