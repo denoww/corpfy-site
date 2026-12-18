@@ -2,7 +2,7 @@
 
 Vitrine multiproduto **www.corpfy.com**: uma página só (pt-BR), estática, no GitHub Pages
 (`denoww/corpfy-site`). O lead entende em 5 s o que é, acha o produto dele e chama no WhatsApp,
-ou clica Entrar se já é cliente. Contrato de origem: 04/12/2026 (9 cartões, tokens `--cf-*`).
+ou clica Entrar se já é cliente. Contrato de origem: 04/12/2026 (9 cartões, tokens `--cf-*`). **10 produtos desde 18/12/2026** (entrou o Sistema da Escola).
 
 ## Deploy
 **Deploy = `git push` no `main`.** O Pages publica direto (~1 min + cache). Conferir:
@@ -40,7 +40,7 @@ A `privacidade/index.html` afirma que o site não carrega analytics, pixel, font
   do JSON-LD batem com ele; todo `https://<sub>.corpfy.com/logar` usa só `fada condominio
   baterponto atendeaqui vendeaqui acompanhaobra hospedagem tv`; CNAME proibido até liberar; copy.
 - `seo.yml` → `.github/scripts/seo.py`: title ≤ 60, description ≤ 155, um `<h1>`, canonical
-  `https://www.corpfy.com/`, `og:*`, JSON-LD com `Organization` + `ItemList` de 9 produtos +
+  `https://www.corpfy.com/`, `og:*`, JSON-LD com `Organization` + `ItemList` de 10 produtos (`N_PRODUTOS`) +
   `FAQPage` (cada pergunta tem de existir no texto visível), `llms.txt`, todo arquivo local
   referenciado existe em disco (inclusive og:image e logo do JSON-LD), sitemap gerado.
   Rode na mão: `python3 .github/scripts/seo.py --check`.
@@ -57,6 +57,7 @@ veracidade: frase nova sem fonte não entra. Eles vivem SÓ no `tools/home/` (te
 `fada.corpfy.com`, com `beleza.corpfy.com` no ar como espelho sem 301) só diz a frase do cartão;
 os projetos sob medida são "projetos sob medida da Fada", sem detalhar. Slug interno segue `beleza`
 (`mk-beleza`, `p-beleza`, `t-beleza`, `assets/marcas/beleza.svg`); o Seevia só diz o que o roadmap do app dá como feito.
+**Sistema da Escola** (18/12/2026, insumos da sessão Site escola): regras do `BRIEFING.md` do repo `sistemadaescola-site` mandam — sem selo de estágio (`st=None`: sem selo, sem linha "Situação", fora das trilhas), sem ano, sem preço ("Orçado no WhatsApp"), mini-telas só portão/chamada/boletim (nada de boleto, foto de aluno, contagem de presentes ou GPS). Entrar = `app.sistemadaescola.com.br/logar` (domínio próprio; não é `*.corpfy.com`, então o guarda não o cobre). Produto novo: o motor do fecho usa `nomes.length` (antes eram 9 cravados no JS).
 Mudou um produto? Atualize o cartão, o `ItemList` do JSON-LD e o `llms.txt` juntos.
 
 ## Estrutura da página (`index.html`, "Vitrine viva" + fecho do Manifesto, 05/12/2026)

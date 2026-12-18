@@ -180,6 +180,28 @@ D3 = {
 }
 # ---- fim designer3 ---------------------------------------------------------------------------
 
+# ---- Sistema da Escola (designer1, 17/12/2026). Fonte: os 3 quadros que o site www.sistemadaescola.com.br já mostra,
+# escolhidos pela sessão Site escola (portão, chamada pela entrada, boletim com publicação). Nomes fictícios,
+# sem foto de aluno, sem contagem de presentes, sem GPS, sem boleto (financeiro é roadmap).
+def esc_q(cab, sub, corpo):
+    return d1_q('sistemadaescola', d1_cab(cab, sub, 'E'), f'<div class="d1-cx">{corpo}</div>')
+TELAS_ESCOLA = [
+  esc_q('Portão', 'entrada de hoje',
+        '<div class="d1-co d1-nv" style="--s:0s"><div class="d1-co__u"><b>Ana L.</b><em>7º A</em></div>'
+        '<p class="d1-st d1-st--ok">Entrou 07:02 pela catraca</p>'
+        '<p class="d1-st d1-st--ok d1-st--m">Família avisada no WhatsApp</p>'
+        '<p class="d1-st">Aluno A · 7º A · 07:05</p></div>'),
+  esc_q('Chamada', '7º A · 1ª aula',
+        '<div class="d1-co d1-nv" style="--s:0s"><div class="d1-co__u"><b>Montada pela entrada</b><em>o professor confere</em></div>'
+        '<p class="d1-st d1-st--ok">Ana L. · presente 07:02</p>'
+        '<p class="d1-st d1-st--ok">Aluno A · atraso 07:21</p>'
+        '<p class="d1-st">Aluno B · falta justificada</p></div>'),
+  esc_q('Boletim', '7º A · 1º bimestre',
+        '<div class="d1-ac d1-nv" style="--s:0s"><p class="d1-ac__u">Matemática · Ana L.</p>'
+        '<p><span>Nota lançada</span><span>8,5</span></p><p><span>Situação</span><span>rascunho</span></p>'
+        '<p class="d1-ac__t"><span>Secretaria publica</span><b>família vê</b></p><p class="d1-ac__n">dados de exemplo</p></div>'),
+]
+
 TELAS_D1 = {
 'beleza': [
   d1_chat([0], [(1, .3), (2, 1.3)]),
@@ -207,6 +229,7 @@ TELAS_D1 = {
 
 TELAS = {
 'beleza': TELAS_D1['beleza'],
+'sistemadaescola': TELAS_ESCOLA,
 'reservarhospedagem': TELAS_D1['reservarhospedagem'],
 'vendeaqui': TELAS_D1['vendeaqui'],
 # designer2: corpflix, acompanhaobra, atendeaqui — cada quadro é uma tela inteira e opaca (.q.d2)
@@ -290,6 +313,11 @@ P = [
       desc='Cobre a falta de profissional no salão pelo WhatsApp: oferece o turno de quem faltou à equipe e confirma a cobertura.',
       preco='Orçado depois do diagnóstico.',
       wa=WA + 'Ol%C3%A1%2C%20quero%20conhecer%20a%20Fada%20para%20o%20meu%20sal%C3%A3o%20ou%20consult%C3%B3rio%20%28vim%20pelo%20corpfy%29.'),
+ dict(slug='sistemadaescola', nome='Sistema da Escola', fonte='sessão Site escola, 18/12/2026 — frase = meta description de www.sistemadaescola.com.br aprovada pelo Rodrigo; público do BRIEFING.md; sem selo de estágio, sem ano e sem preço (regra da marca)', cor='#011F42', site='https://www.sistemadaescola.com.br', logar='https://app.sistemadaescola.com.br/logar', host='app.sistemadaescola.com.br',
+      st=None, st_txt=None, cat='Gestão escolar', iso=None, data=None, pub_txt='Colégios particulares: Educação Infantil, Fundamental e Médio',
+      desc='Gestão escolar para colégios particulares: catraca com rosto ou digital, chamada pronta, boletim e aviso à família.',
+      preco='Orçado no WhatsApp.',
+      wa=WA + 'Ol%C3%A1%2C%20quero%20conhecer%20o%20Sistema%20da%20Escola%20%28vim%20pelo%20corpfy%29.'),
  dict(slug='reservarhospedagem', nome='reservarhospedagem', cor='#0F766E', site='https://www.reservarhospedagem.app', logar='https://hospedagem.corpfy.com/logar', host='hospedagem.corpfy.com',
       st='piloto', st_txt='Em piloto', cat='Hospedagem', iso='2026-10-01', data='out 2026', pub_txt='Temporada, pousada e hotel pequeno',
       desc='Reserva direta no seu site, limpeza avisada no checkout e acerto com o proprietário. 2 unidades grátis.',
@@ -336,6 +364,7 @@ FILTROS = [
  ('todos', 'Todos', '', [p['slug'] for p in P]),
  ('condominio', 'Condomínio', 'condomínio', ['seucondominio', 'seevia', 'acompanhaobra', 'corpflix', 'baterponto']),
  ('salao', 'Salão e consultório', 'salão e consultório', ['beleza', 'atendeaqui', 'baterponto']),
+ ('escolas', 'Escolas', 'escolas', ['sistemadaescola', 'atendeaqui', 'baterponto']),
  ('hospedagem', 'Hospedagem', 'hospedagem', ['reservarhospedagem', 'atendeaqui', 'baterponto']),
  ('empresa', 'Qualquer empresa', 'qualquer empresa', ['atendeaqui', 'baterponto', 'vendeaqui', 'corpflix', 'acompanhaobra']),
 ]
@@ -366,15 +395,16 @@ def janela(i, p):
     dl = [('Para quem', p['pub_txt']), ('Categoria', p['cat'])]
     if p['iso']:
         dl.append(('Lançado em', data))
-    dl.append(('Situação', p['st_txt']))
+    if p['st_txt']:
+        dl.append(('Situação', p['st_txt']))
     if p['preco']:
         dl.append(('Para começar', p['preco']))
     dls = ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in dl)
     grande = ' jan--g' if i == 0 else ''
     return f'''
-<article class="jan{grande}" id="p-{s}" data-pub="{p['pub']}" data-st="{p['st']}" style="--m:{p['cor']};--d:{round(0.42*i - 7, 2)}s">
+<article class="jan{grande}" id="p-{s}" data-pub="{p['pub']}" data-st="{p['st'] or ''}" style="--m:{p['cor']};--d:{round(0.42*i - 7, 2)}s">
   <h3 class="jan__h"><button type="button" class="jan__abrir" data-p="{s}" aria-haspopup="dialog">
-    <span class="jan__barra"><span class="jan__luzes" aria-hidden="true"></span><span class="mk mk-{s}" aria-hidden="true"></span><span class="jan__url">{p['host']}</span><span class="selo selo--{p['st']}">{SELO[p['st']]}</span></span>
+    <span class="jan__barra"><span class="jan__luzes" aria-hidden="true"></span><span class="mk mk-{s}" aria-hidden="true"></span><span class="jan__url">{p['host']}</span>{f'<span class="selo selo--{p["st"]}">{SELO[p["st"]]}</span>' if p['st'] else ''}</span>
     <span class="tela" aria-hidden="true"><span class="tela__in">{frames}</span><span class="tela__ilu">ilustração</span></span>
     <span class="jan__leg"><span class="jan__nome">{p['nome']}</span><span class="jan__meta">{leg_meta}</span><span class="jan__desc">{p['desc']}</span><span class="jan__ver" aria-hidden="true">Abrir a gaveta</span></span>
   </button></h3>
@@ -404,11 +434,11 @@ ICO_WA = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="fal
 
 FAQ = [
  ('O corpfy investe em startups?', 'Não. O corpfy não investe dinheiro em empresas e não recebe projetos de fora. Ele cria os próprios produtos, todos sobre o mesmo motor. Se você tem um problema de negócio que nenhum sistema resolve, conte no WhatsApp: o próximo produto pode sair dele.'),
- ('Já sou cliente. Onde eu entro?', 'Cada produto tem a sua entrada, no endereço produto.corpfy.com/logar: condominio, baterponto, atendeaqui, acompanhaobra, tv, vendeaqui, hospedagem e fada. O Seevia é um app para Android. No portfólio, cada cartão tem o botão Entrar.'),
- ('Quanto custa?', 'Cada produto tem o seu preço. Vários começam grátis: o baterponto até 2 pessoas, o atendeaqui com 1 atendente, o vendeaqui para 1 usuário, a primeira obra no acompanhaobra e as 2 primeiras unidades no reservarhospedagem. O Corpflix é sob orçamento, e a Fada é orçada depois do diagnóstico.'),
+ ('Já sou cliente. Onde eu entro?', 'Cada produto tem a sua entrada, no endereço produto.corpfy.com/logar: condominio, baterponto, atendeaqui, acompanhaobra, tv, vendeaqui, hospedagem e fada. O Sistema da Escola entra por app.sistemadaescola.com.br, e o Seevia é um app para Android. No portfólio, cada cartão tem o botão Entrar.'),
+ ('Quanto custa?', 'Cada produto tem o seu preço. Vários começam grátis: o baterponto até 2 pessoas, o atendeaqui com 1 atendente, o vendeaqui para 1 usuário, a primeira obra no acompanhaobra e as 2 primeiras unidades no reservarhospedagem. O Corpflix é sob orçamento, a Fada é orçada depois do diagnóstico, e o Sistema da Escola é orçado no WhatsApp.'),
  ('Os produtos são de empresas diferentes?', 'Não. Todos são da mesma empresa e rodam no mesmo motor. Cada um tem nome, site e preço próprios, e você contrata só o que usar.'),
  ('Uso mais de um produto. Tenho um login só?', 'Não. Cada produto tem a sua entrada, e não existe pacote com todos. Você entra em cada um pelo endereço dele.'),
- ('O que é o motor?', 'É o sistema próprio sobre o qual os nove produtos são construídos. A primeira linha dele foi escrita em 2012, e hoje ele roda sistemas usados todos os dias.'),
+ ('O que é o motor?', 'É o sistema próprio sobre o qual os dez produtos são construídos. A primeira linha dele foi escrita em 2012, e hoje ele roda sistemas usados todos os dias.'),
  ('Não sei qual produto serve para mim. E agora?', 'Chame no WhatsApp e conte o que acontece no seu negócio. A gente indica o produto certo, ou diz com franqueza que nenhum resolve ainda.'),
 ]
 # o texto visível diz "cada janela tem o botão Entrar" (a página não tem cartões)
@@ -422,9 +452,9 @@ def jsonld():
     g = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'Organization', '@id': 'https://www.corpfy.com/#org', 'name': 'corpfy', 'url': 'https://www.corpfy.com/',
          'logo': 'https://www.corpfy.com/s/img/corpfy-logo.svg',
-         'description': 'Casa de produtos de software: nove produtos, cada um para um problema, todos sobre o mesmo motor próprio.',
+         'description': 'Casa de produtos de software: dez produtos, cada um para um problema, todos sobre o mesmo motor próprio.',
          'contactPoint': {'@type': 'ContactPoint', 'telephone': '+556293043053', 'contactType': 'sales', 'availableLanguage': 'pt-BR'}},
-        {'@type': 'ItemList', '@id': 'https://www.corpfy.com/#portfolio', 'name': 'Portfólio do corpfy', 'numberOfItems': 9, 'itemListElement': itens},
+        {'@type': 'ItemList', '@id': 'https://www.corpfy.com/#portfolio', 'name': 'Portfólio do corpfy', 'numberOfItems': len(P), 'itemListElement': itens},
         {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in FAQ]},
     ]}
     return json.dumps(g, ensure_ascii=False, separators=(',', ':'))
@@ -459,7 +489,7 @@ def main():
     t = (SRC / 'template.html').read_text()
     entrar = ''.join(
         f'<li><a href="{p["logar"]}" style="--m:{p["cor"]}"><span class="mk mk-{p["slug"]}" aria-hidden="true"></span><span class="em__n">{p["nome"]}</span><span class="em__s">{"Google Play" if p.get("app") else p["host"]}</span></a></li>'
-        for p in ([P[8]] + P[:8]))
+        for p in ([q for q in P if q['slug'] == 'seucondominio'] + [q for q in P if q['slug'] != 'seucondominio']))
     rodape = ''.join(
         f'<li style="--m:{p["cor"]}"><a class="rp__n" href="{p["site"]}" target="_blank" rel="noopener">{p["nome"]}</a><a class="rp__e" href="{p["logar"]}" aria-label="{"App Android" if p.get("app") else "Entrar"}, {e(p["nome"])}">{"App Android" if p.get("app") else "Entrar"}</a></li>'
         for p in P)

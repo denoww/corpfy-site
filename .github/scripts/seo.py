@@ -31,7 +31,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
 BASE = 'https://www.corpfy.com/'
-N_PRODUTOS = 9
+N_PRODUTOS = 10
 TIPOS_PRODUTO = {'SoftwareApplication', 'Product', 'Service'}
 
 # Assets que o DESIGNER ainda vai entregar (contrato, assets/corpfy/*). Enquanto faltarem,
