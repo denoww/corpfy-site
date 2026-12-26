@@ -1,0 +1,15 @@
+{
+ "aprovador": "rodrigo",
+ "link_no_fim": false,
+ "propostas": [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E"
+ ],
+ "regras": [
+  "Link \"Portfólio em PDF\" (portfolio/corpfy-portfolio.pdf) continua no rodapé em qualquer proposta (Rodrigo 26/12)"
+ ],
+ "aprovado": "E com ajustes recomendados (26/12)"
+}

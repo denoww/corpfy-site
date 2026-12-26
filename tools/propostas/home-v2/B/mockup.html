@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>corpfy · Dez produtos de software sobre um motor</title>
+<meta name="description" content="Cada produto resolve um problema do seu negócio. Todos rodam sobre o mesmo motor próprio, com a primeira linha escrita em 2012.">
+<link rel="icon" href="../../../../s/img/favicon.svg">
+<link rel="stylesheet" href="../sistema.css">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* ===== Proposta B · Órbita (só a composição; tokens e peças vêm de ../sistema.css) ===== */
+.b-so-js { display: none; }
+.js .b-dica { display: block; }
+.js .b-prod__nav { display: flex; }
+
+/* topo */
+.b-nav { display: none; gap: var(--cf-e-6); margin-left: var(--cf-e-6); }
+.b-nav a { color: var(--cf-tx-2); text-decoration: none; font-size: var(--cf-t-peq); font-weight: var(--cf-peso-ui); min-height: 44px; display: inline-flex; align-items: center; }
+.b-nav a:hover { color: var(--cf-tx); }
+@media (min-width: 1024px) { .b-nav { display: flex; } }
+.b-entrar { position: relative; }
+.b-entrar > summary { list-style: none; }
+.b-entrar > summary::-webkit-details-marker { display: none; }
+.b-entrar__painel {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 60;
+  width: min(340px, calc(100vw - 2 * var(--cf-margem))); max-height: 75vh; overflow: auto;
+  padding: var(--cf-e-3); background: var(--cf-sup); border: 1px solid var(--cf-borda-forte);
+  border-radius: var(--cf-r-cartao); box-shadow: var(--cf-sombra-2);
+}
+.b-entrar__painel .cf-olho { padding: var(--cf-e-2) var(--cf-e-2) var(--cf-e-3); }
+.b-entrar__painel ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.b-entrar__painel a { display: flex; align-items: center; gap: var(--cf-e-3); min-height: 48px; padding: 6px var(--cf-e-2); border-radius: 10px; text-decoration: none; }
+.b-entrar__painel a:hover { background: var(--cf-sup-2); }
+.b-entrar__painel b { display: block; font-size: var(--cf-t-peq); }
+.b-entrar__painel small { display: block; font-size: var(--cf-t-meta); color: var(--cf-tx-3); }
+@media (max-width: 420px) { .cf-topo .cf-bt { padding-inline: 12px; gap: 8px; } }
+
+/* ---------- primeira dobra: órbita ---------- */
+.b-hero { position: relative; padding-block: var(--cf-e-5) var(--cf-e-8); overflow: clip; }
+.b-hero::before {      /* poeira de pontos do PDF, fixa */
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background:
+    radial-gradient(circle at 12% 22%, #3a3a3a 1.5px, transparent 2px),
+    radial-gradient(circle at 88% 14%, #3a3a3a 1.5px, transparent 2px),
+    radial-gradient(circle at 70% 88%, #333 1.5px, transparent 2px),
+    radial-gradient(circle at 4% 70%, #333 1.5px, transparent 2px);
+}
+.b-hero__grade {
+  position: relative; display: grid; gap: var(--cf-e-5);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "titulo" "orb" "host" "resto";
+}
+.b-hero__titulo { grid-area: titulo; display: grid; gap: var(--cf-e-4); }
+.b-hero__orb { grid-area: orb; }
+.b-hero__host { grid-area: host; scroll-margin-top: 80px; }
+.b-hero__host:empty { display: none; }
+.b-hero__resto { grid-area: resto; display: grid; gap: var(--cf-e-5); align-content: start; }
+
+@media (min-width: 1024px) {
+  .b-hero { min-height: calc(100svh - 65px); display: flex; align-items: center; padding-block: var(--cf-e-6); }
+  .b-hero > .cf-cont { flex: 1; }
+  .b-hero__grade {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 600px);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "titulo orb" "resto orb";
+    column-gap: clamp(32px, 4vw, 64px); row-gap: var(--cf-e-6);
+  }
+  .b-hero__titulo { align-self: end; }
+  .b-hero__orb { align-self: center; position: sticky; top: 88px; }
+  .b-hero__host { grid-row: 1 / 3; grid-column: 1; align-self: start; }
+  .b-hero.is-aberto .b-hero__orb { align-self: start; }
+  .b-hero.is-aberto .b-hero__titulo,
+  .b-hero.is-aberto .b-hero__resto { display: none; }
+}
+
+/* órbita navegável: um anel fino exatamente no raio dos ícones */
+.b-orb::after { content: ""; position: absolute; inset: 8cqi; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .08); pointer-events: none; }
+.b-orb { --cf-orbita-max: 600px; }
+.b-orb .cf-orbita__item { width: clamp(44px, 10cqi, 60px); }       /* alvo de toque nunca abaixo de 44 px */
+.b-orb__bt { display: block; width: 100%; height: 100%; position: relative; text-decoration: none; border-radius: 24%; }
+.b-orb__bt .cf-icone { --tam: 100%; transition: transform var(--cf-dur-2) var(--cf-ease), opacity var(--cf-dur-2) var(--cf-ease), box-shadow var(--cf-dur-2) var(--cf-ease); }
+.b-orb__bt:hover .cf-icone { transform: scale(1.1); }
+.b-orb__nome {
+  position: absolute; top: calc(100% + 6px); left: 50%; translate: -50% 0;
+  white-space: nowrap; font-size: var(--cf-t-olho); font-weight: var(--cf-peso-ui); color: var(--cf-tx-2);
+  pointer-events: none; transition: color var(--cf-dur-2) var(--cf-ease);
+}
+@media (max-width: 1023px) { .b-orb__nome { display: none; } }
+.b-orb.tem-sel .b-orb__bt .cf-icone { opacity: .42; }
+.b-orb.tem-sel .b-orb__bt .b-orb__nome { color: var(--cf-tx-3); }
+.b-orb .b-orb__bt.is-sel .cf-icone {
+  opacity: 1; transform: scale(1.16);
+  box-shadow: 0 0 0 3px var(--cf-fundo), 0 0 0 5px var(--cf-p-claro), 0 14px 34px rgba(0, 0, 0, .6);
+}
+.b-orb .b-orb__bt.is-sel .b-orb__nome { color: var(--cf-tx); }
+.b-orb__bt:focus-visible { outline-offset: 6px; border-radius: 24%; }
+/* gira devagar; cada ícone contra-gira e fica de pé; para no hover e com um produto aberto */
+.b-viva .cf-orbita__anel { animation: cf-gira 120s linear infinite; }
+.b-viva .b-orb__bt { animation: cf-contragira 120s linear infinite; }
+.b-viva .cf-orbita__nucleo { animation: cf-respira 4s var(--cf-ease-io) infinite; }
+.b-viva:hover .cf-orbita__anel, .b-viva:hover .b-orb__bt,
+.b-viva:focus-within .cf-orbita__anel, .b-viva:focus-within .b-orb__bt,
+.b-viva.is-parada .cf-orbita__anel, .b-viva.is-parada .b-orb__bt { animation-play-state: paused; }
+.b-dica { margin-top: var(--cf-e-3); text-align: center; }
+.b-dica__dedo { display: none; }
+@media (hover: none) { .b-dica__mouse { display: none; } .b-dica__dedo { display: inline; } }
+
+/* dois caminhos (cliente / lead) */
+.b-caminhos { display: grid; gap: var(--cf-e-3); grid-template-columns: 1fr; }
+@media (min-width: 560px) { .b-caminhos { grid-template-columns: 1fr 1fr; } }
+.b-caminho {
+  display: grid; gap: 6px; min-height: 64px; padding: var(--cf-e-3) var(--cf-e-4);
+  background: var(--cf-sup); border: 1px solid var(--cf-borda-forte); border-radius: var(--cf-r);
+  text-decoration: none; transition: background-color var(--cf-dur-1) var(--cf-ease);
+}
+.b-caminho:hover { background: var(--cf-sup-2); }
+.b-caminho b { display: inline-flex; align-items: center; gap: var(--cf-e-2); font-size: 1rem; }
+.b-caminho--wa { background: var(--cf-wa); border-color: var(--cf-wa-contorno); color: #fff; }
+.b-caminho--wa:hover { background: var(--cf-wa-hover); }
+.b-caminho--wa .cf-olho { color: rgba(255, 255, 255, .86); }
+
+/* ---------- painel do produto (a "página" do PDF) ---------- */
+.b-prod {
+  position: relative; background: var(--cf-sup); border: 1px solid var(--cf-borda);
+  border-radius: var(--cf-r-grande); overflow: hidden; box-shadow: var(--cf-sombra-2);
+  scroll-margin-top: 80px;
+}
+.b-prod:focus { outline: none; }
+.b-prod:focus-visible { outline: 2px solid var(--cf-marca); outline-offset: 3px; }
+.b-prod__barra { display: flex; align-items: center; justify-content: space-between; gap: var(--cf-e-3); min-height: 56px; padding: 6px 8px 6px var(--cf-e-5); border-bottom: 1px solid var(--cf-linha); }
+.b-prod__nav { gap: 6px; }
+.b-mini-bt { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--cf-borda-forte); border-radius: var(--cf-r); background: var(--cf-fundo); cursor: pointer; transition: background-color var(--cf-dur-1) var(--cf-ease); }
+.b-mini-bt:hover { background: var(--cf-sup-2); }
+.b-mini-bt svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.b-prod__midia { --cf-funde: var(--cf-sup); --cf-proporcao: 4 / 3; --cf-proporcao-md: 16 / 9; --cf-proporcao-lg: 21 / 10; max-width: none; }
+.b-canto { top: var(--cf-e-3); right: var(--cf-e-3); }
+.b-prod__midia .cf-midia__canto--esq { top: var(--cf-e-3); left: var(--cf-e-3); }
+.b-prod__midia .cf-play { top: 40%; }
+.b-rotulo { position: absolute; right: var(--cf-e-3); top: 48px; }
+.b-mini { display: none; }
+@media (min-width: 720px) { .b-mini { display: block; top: 48px; bottom: auto; right: var(--cf-e-3); width: 28%; } }
+.b-base { padding: var(--cf-e-5); align-items: flex-end; gap: var(--cf-e-4); }
+.b-base .cf-icone--g { --tam: clamp(60px, 2.6rem + 2vw, 80px); }
+.b-base__txt { display: grid; gap: 4px; min-width: 0; }
+.b-prod .b-nome { font-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.625rem); overflow-wrap: anywhere; text-shadow: 0 2px 18px rgba(0, 0, 0, .5); }
+.b-prod__corpo { display: grid; gap: var(--cf-e-4); padding: var(--cf-e-2) var(--cf-e-5) var(--cf-e-5); }
+.b-prod .cf-t2 { font-size: clamp(1.375rem, 1.1rem + .9vw, 1.875rem); }
+.b-prod .b-desc { max-width: 40rem; }
+.b-itens { order: 5; display: grid; gap: var(--cf-e-2); margin: 0; padding: 0; list-style: none; }
+@media (min-width: 720px) { .b-itens { grid-template-columns: 1fr 1fr; } }
+.b-prod .cf-item { padding: var(--cf-e-3) var(--cf-e-4); background: var(--cf-fundo); }
+.b-prod .cf-acoes { grid-template-columns: 1fr; }
+@media (min-width: 480px) {
+  .b-prod .cf-acoes { grid-template-columns: 1fr 1fr; }
+  .b-prod .cf-acoes .cf-bt--wa { grid-column: 1 / -1; }
+}
+.b-prod .cf-acoes .cf-bt { min-height: 56px; white-space: normal; padding-inline: var(--cf-e-4); }
+.b-prod .cf-bt__sub { overflow-wrap: anywhere; }
+.b-prod.b-entra { animation: b-entra var(--cf-dur-2) var(--cf-ease); }
+@keyframes b-entra { from { opacity: 0; transform: translateY(10px); } }
+
+/* ---------- quem somos ---------- */
+.b-quem__grade { display: grid; gap: var(--cf-e-4); }
+@media (min-width: 1024px) { .b-quem__grade { grid-template-columns: 3fr 9fr; } }
+.b-quem__txt { max-width: 46rem; }
+
+/* ---------- lista dos 10 (também é o que aparece sem JS e com movimento reduzido) ---------- */
+.b-cab { display: flex; align-items: baseline; justify-content: space-between; gap: var(--cf-e-4); margin-bottom: var(--cf-e-5); }
+.b-indice { list-style: none; margin: 0; padding: 0; }
+.b-indice .cf-indice__linha { min-height: 64px; padding-inline: var(--cf-e-2); border-radius: 0; }
+.b-indice .cf-indice__linha:hover .cf-indice__nome { color: var(--cf-p-claro); }
+.b-indice .cf-icone--p { --tam: 40px; }
+.b-paginas { display: grid; gap: var(--cf-vao); margin-top: var(--cf-e-7); }
+@media (min-width: 1024px) { .b-paginas { grid-template-columns: 1fr 1fr; } }
+.js .b-paginas { display: none; }
+
+/* ---------- demonstrações ---------- */
+.b-demos__cab { display: flex; align-items: center; gap: var(--cf-e-5); margin-bottom: var(--cf-e-6); }
+.b-demos__cab .cf-icone { background: #fff; }
+.b-demos__grade { display: grid; gap: var(--cf-e-5) var(--cf-vao); grid-template-columns: 1fr 1fr; }
+@media (min-width: 1024px) { .b-demos__grade { grid-template-columns: repeat(3, 1fr); } }
+.b-demo-t { font-size: var(--cf-t-peq); }
+@media (min-width: 720px) { .b-demo-t { font-size: var(--cf-t-3); } }
+
+/* ---------- fecho ---------- */
+.b-fecho__grade { display: grid; gap: var(--cf-e-7); align-items: center; }
+@media (min-width: 1024px) { .b-fecho__grade { grid-template-columns: 7fr 5fr; } }
+.b-fecho__txt { display: grid; gap: var(--cf-e-5); }
+.b-fecho__acoes { gap: var(--cf-e-5); }
+.b-orb-fecho { --cf-orbita-max: 420px; max-width: 320px; }
+@media (min-width: 1024px) { .b-orb-fecho { max-width: none; } }
+
+/* ---------- rodapé ---------- */
+.b-rod-logo { height: 20px; width: auto; }
+.b-rod-sub { margin-top: var(--cf-e-3); }
+
+@media (prefers-reduced-motion: reduce) {
+  .b-viva .cf-orbita__anel, .b-viva .b-orb__bt, .b-viva .cf-orbita__nucleo { animation: none !important; }
+  .b-prod.b-entra { animation: none; }
+}
+@media (forced-colors: active) {
+  .b-orb__bt.is-sel .cf-icone { outline: 3px solid Highlight; }
+  .b-prod, .b-caminho, .b-mini-bt { border: 1px solid CanvasText; }
+}
+.b-quem { padding-bottom: var(--cf-e-8); }
+@media (max-width: 1023px) { .b-orb-fecho { display: none; } }
+
+</style>
+</head>
+<body>
+<a class="cf-pular" href="#produtos">Pular para a lista de produtos</a>
+
+<header class="cf-topo">
+  <div class="cf-cont cf-topo__in">
+    <a href="#inicio" aria-label="corpfy, início"><img class="cf-topo__logo" src="../../../../s/img/corpfy-logo-negativo.svg" alt="corpfy" width="60" height="24"></a>
+    <nav class="b-nav" aria-label="Seções">
+      <a href="#produtos">Produtos</a><a href="#quem">Quem somos</a><a href="#demos">Demonstrações</a>
+    </nav>
+    <div class="cf-topo__acoes">
+      <details class="b-entrar" id="menu-entrar">
+        <summary class="cf-bt cf-bt--fantasma"><svg class="cf-bt__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5M15 12H3M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/></svg>Entrar</summary>
+        <div class="b-entrar__painel"><p class="cf-olho cf-olho--neutro">Entrar no meu produto</p><ul role="list"><li><a href="https://condominio.corpfy.com/logar" class="cf-p--seucondominio"><span class="cf-icone cf-icone--p"><img src="../../../../assets/marcas/seucondominio.svg" alt="" width="100" height="100"></span><span><b>Seu Condomínio</b><small>condominio.corpfy.com</small></span></a></li><li><a href="https://fada.corpfy.com/logar" class="cf-p--beleza"><span class="cf-icone cf-icone--p"><img src="../../../../assets/marcas/beleza.svg" alt="" width="100" height="100"></span><span><b>Fada</b><small>fada.corpfy.com</small></span></a></li><li><a href="https://app.sistemadaescola.com.br/logar" class="cf-p--sistemadaescola"><span class="cf-icone cf-icone--p"><img src="../../../../assets/marcas/sistemadaescola.svg" alt="" width="100" height="100"></span><span><b>Sistema da Escola</b><small>app.sistemadaescola.com.br</small></span></a></li><li><a href="https://hospedagem.corpfy.com/logar" class="cf-p--reservarhospedagem"><span class="cf-icone cf-icone--p"><img src="../../../../assets/marcas/reservarhospedagem.svg" alt="" width="100" height="100"></span><span><b>reservarhospedagem</b><small>hospedagem.corpfy.com</small></span></a></li><li><a href="https://vendeaqui.corpfy.com/logar" class="cf-p--vendeaqui"><span class="cf-icone cf-icone--p"><img src="../../../../assets/marcas/vendeaqui.svg" alt="" width="100" height="100"></span><span><b>vendeaqui</b><small>vendeaqui.corpfy.com</small></span></a></li><li><a href="https://tv.corpfy.com/logar" class="cf-p--corpflix"><span class="cf-icone cf-icone--p"><img src="../../../../assets/marcas/corpflix.svg" alt="" width="100" height="100"></span><span><b>Corpflix</b><small>tv.corpfy.com</small></span></a></li><li><a href="https://acompanhaobra.corpfy.com/logar" class="cf-p--acompanhaobra"><span class="cf-icone cf-icone--p"><img src="../../../../assets/marcas/acompanhaobra.svg" alt="" width="100" height="100"></span><span><b>acompanhaobra</b><small>acompanhaobra.corpfy.com</small></span></a></li><li><a href="https://atendeaqui.corpfy.com/logar" class="cf-p--atendeaqui"><span class="cf-icone cf-icone--p"><img src="../../../../assets/marcas/atendeaqui.svg" alt="" width="100" height="100"></span><span><b>atendeaqui</b><small>atendeaqui.corpfy.com</small></span></a></li><li><a href="https://baterponto.corpfy.com/logar" class="cf-p--baterponto"><span class="cf-icone cf-icone--p"><img src="../../../../assets/marcas/baterponto.svg" alt="" width="100" height="100"></span><span><b>baterponto</b><small>baterponto.corpfy.com</small></span></a></li><li><a href="https://play.google.com/store/apps/details?id=br.com.seevia.seevia" class="cf-p--seevia"><span class="cf-icone cf-icone--p"><img src="../../../../assets/marcas/seevia.svg" alt="" width="100" height="100"></span><span><b>Seevia</b><small>Google Play</small></span></a></li></ul></div>
+      </details>
+      <a class="cf-bt cf-bt--wa" href="https://wa.me/556293043053?text=Ol%C3%A1%2C%20vim%20pelo%20corpfy." target="_blank" rel="noopener" aria-label="WhatsApp do corpfy (abre em nova aba)"><svg class="cf-bt__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>WhatsApp</a>
+    </div>
+  </div>
+</header>
+
+<main id="inicio">
+<section class="b-hero" aria-labelledby="h1">
+  <div class="cf-cont b-hero__grade">
+    <div class="b-hero__titulo">
+      <p class="cf-olho">Portfólio de produtos</p>
+      <h1 class="cf-display" id="h1">Dez produtos de software sobre <span class="cf-destaque">um motor</span></h1>
+    </div>
+
+    <div class="b-hero__orb">
+      <div class="cf-orbita b-orb" id="orbita">
+        <span class="cf-orbita__nucleo"></span>
+        <ul class="cf-orbita__anel" role="list" aria-label="Os 10 produtos"><li class="cf-orbita__item cf-p--beleza" style="--a:0deg"><a class="b-orb__bt" href="#p-beleza" data-slug="beleza" aria-label="Fada, Robôs de WhatsApp"><span class="cf-icone "><img src="../../../../assets/marcas/beleza.svg" alt="" width="100" height="100"></span><span class="b-orb__nome" aria-hidden="true">Fada</span></a></li><li class="cf-orbita__item cf-p--sistemadaescola" style="--a:36deg"><a class="b-orb__bt" href="#p-sistemadaescola" data-slug="sistemadaescola" aria-label="Sistema da Escola, Gestão escolar"><span class="cf-icone "><img src="../../../../assets/marcas/sistemadaescola.svg" alt="" width="100" height="100"></span><span class="b-orb__nome" aria-hidden="true">Sistema da Escola</span></a></li><li class="cf-orbita__item cf-p--reservarhospedagem" style="--a:72deg"><a class="b-orb__bt" href="#p-reservarhospedagem" data-slug="reservarhospedagem" aria-label="reservarhospedagem, Hospedagem"><span class="cf-icone "><img src="../../../../assets/marcas/reservarhospedagem.svg" alt="" width="100" height="100"></span><span class="b-orb__nome" aria-hidden="true">reservarhospedagem</span></a></li><li class="cf-orbita__item cf-p--vendeaqui" style="--a:108deg"><a class="b-orb__bt" href="#p-vendeaqui" data-slug="vendeaqui" aria-label="vendeaqui, CRM de vendas"><span class="cf-icone "><img src="../../../../assets/marcas/vendeaqui.svg" alt="" width="100" height="100"></span><span class="b-orb__nome" aria-hidden="true">vendeaqui</span></a></li><li class="cf-orbita__item cf-p--corpflix" style="--a:144deg"><a class="b-orb__bt" href="#p-corpflix" data-slug="corpflix" aria-label="Corpflix, Mídia indoor"><span class="cf-icone "><img src="../../../../assets/marcas/corpflix.svg" alt="" width="100" height="100"></span><span class="b-orb__nome" aria-hidden="true">Corpflix</span></a></li><li class="cf-orbita__item cf-p--acompanhaobra" style="--a:180deg"><a class="b-orb__bt" href="#p-acompanhaobra" data-slug="acompanhaobra" aria-label="acompanhaobra, Gestão de obra"><span class="cf-icone "><img src="../../../../assets/marcas/acompanhaobra.svg" alt="" width="100" height="100"></span><span class="b-orb__nome" aria-hidden="true">acompanhaobra</span></a></li><li class="cf-orbita__item cf-p--atendeaqui" style="--a:216deg"><a class="b-orb__bt" href="#p-atendeaqui" data-slug="atendeaqui" aria-label="atendeaqui, Atendimento"><span class="cf-icone "><img src="../../../../assets/marcas/atendeaqui.svg" alt="" width="100" height="100"></span><span class="b-orb__nome" aria-hidden="true">atendeaqui</span></a></li><li class="cf-orbita__item cf-p--baterponto" style="--a:252deg"><a class="b-orb__bt" href="#p-baterponto" data-slug="baterponto" aria-label="baterponto, Ponto eletrônico"><span class="cf-icone "><img src="../../../../assets/marcas/baterponto.svg" alt="" width="100" height="100"></span><span class="b-orb__nome" aria-hidden="true">baterponto</span></a></li><li class="cf-orbita__item cf-p--seevia" style="--a:288deg"><a class="b-orb__bt" href="#p-seevia" data-slug="seevia" aria-label="Seevia, Vizinhança solidária"><span class="cf-icone "><img src="../../../../assets/marcas/seevia.svg" alt="" width="100" height="100"></span><span class="b-orb__nome" aria-hidden="true">Seevia</span></a></li><li class="cf-orbita__item cf-p--seucondominio" style="--a:324deg"><a class="b-orb__bt" href="#p-seucondominio" data-slug="seucondominio" aria-label="Seu Condomínio, Condomínio e administradora"><span class="cf-icone "><img src="../../../../assets/marcas/seucondominio.svg" alt="" width="100" height="100"></span><span class="b-orb__nome" aria-hidden="true">Seu Condomínio</span></a></li></ul>
+      </div>
+      <p class="cf-meta b-dica b-so-js"><span class="b-dica__mouse">Passe o mouse num produto para abrir</span><span class="b-dica__dedo">Toque num produto para abrir</span></p>
+    </div>
+
+    <div class="b-hero__host" id="painel" aria-live="polite"></div>
+
+    <div class="b-hero__resto">
+      <p class="cf-lede">Cada produto resolve um problema do seu negócio. Todos rodam sobre o mesmo motor próprio, com a primeira linha escrita em 2012.</p>
+      <p class="cf-marcador">Nós não investimos. Nós construímos.</p>
+      <div class="b-caminhos">
+        <a class="b-caminho" href="#entrar" data-abre-entrar><span class="cf-olho cf-olho--neutro">Já sou cliente</span><b>Entrar no meu produto</b></a>
+        <a class="b-caminho b-caminho--wa" href="https://wa.me/556293043053?text=Ol%C3%A1%2C%20vim%20pelo%20corpfy." target="_blank" rel="noopener"><span class="cf-olho cf-olho--neutro">Procuro um sistema</span><b><svg class="cf-bt__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Falar no WhatsApp</b></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cf-secao cf-secao--fio b-quem" id="quem" aria-labelledby="t-quem">
+  <div class="cf-cont b-quem__grade">
+    <h2 class="cf-olho" id="t-quem">Quem somos</h2>
+    <p class="cf-manchete b-quem__txt cf-revela">O corpfy é uma casa de produtos de software. Cada produto nasce para um problema só, tem nome, site e preço próprios, e todos rodam no mesmo motor próprio, que já roda sistemas usados todos os dias. Você contrata só o que usar: não existe pacote com todos nem login único.</p>
+  </div>
+</section>
+
+<section class="cf-secao cf-secao--colada" id="produtos" aria-labelledby="t-prod">
+  <div class="cf-cont">
+    <div class="b-cab"><h2 class="cf-t1" id="t-prod">Produtos</h2><p class="cf-meta">Toque para abrir</p></div>
+    <ol class="cf-indice b-indice" role="list"><li><a class="cf-indice__linha cf-p--beleza" href="#p-beleza" data-slug="beleza"><span class="cf-icone cf-icone--p b-ic-ind"><img src="../../../../assets/marcas/beleza.svg" alt="" width="100" height="100"></span><span class="cf-indice__nome">Fada<small>Robôs de WhatsApp</small></span><span class="cf-indice__pub">Salão e consultório</span><span class="cf-indice__num">01</span></a></li><li><a class="cf-indice__linha cf-p--sistemadaescola" href="#p-sistemadaescola" data-slug="sistemadaescola"><span class="cf-icone cf-icone--p b-ic-ind"><img src="../../../../assets/marcas/sistemadaescola.svg" alt="" width="100" height="100"></span><span class="cf-indice__nome">Sistema da Escola<small>Gestão escolar</small></span><span class="cf-indice__pub">Colégios particulares: Educação Infantil, Fundamental e Médio</span><span class="cf-indice__num">02</span></a></li><li><a class="cf-indice__linha cf-p--reservarhospedagem" href="#p-reservarhospedagem" data-slug="reservarhospedagem"><span class="cf-icone cf-icone--p b-ic-ind"><img src="../../../../assets/marcas/reservarhospedagem.svg" alt="" width="100" height="100"></span><span class="cf-indice__nome">reservarhospedagem<small>Hospedagem</small></span><span class="cf-indice__pub">Temporada, pousada e hotel pequeno</span><span class="cf-indice__num">03</span></a></li><li><a class="cf-indice__linha cf-p--vendeaqui" href="#p-vendeaqui" data-slug="vendeaqui"><span class="cf-icone cf-icone--p b-ic-ind"><img src="../../../../assets/marcas/vendeaqui.svg" alt="" width="100" height="100"></span><span class="cf-indice__nome">vendeaqui<small>CRM de vendas</small></span><span class="cf-indice__pub">Empresa</span><span class="cf-indice__num">04</span></a></li><li><a class="cf-indice__linha cf-p--corpflix" href="#p-corpflix" data-slug="corpflix"><span class="cf-icone cf-icone--p b-ic-ind"><img src="../../../../assets/marcas/corpflix.svg" alt="" width="100" height="100"></span><span class="cf-indice__nome">Corpflix<small>Mídia indoor</small></span><span class="cf-indice__pub">Empresa e condomínio</span><span class="cf-indice__num">05</span></a></li><li><a class="cf-indice__linha cf-p--acompanhaobra" href="#p-acompanhaobra" data-slug="acompanhaobra"><span class="cf-icone cf-icone--p b-ic-ind"><img src="../../../../assets/marcas/acompanhaobra.svg" alt="" width="100" height="100"></span><span class="cf-indice__nome">acompanhaobra<small>Gestão de obra</small></span><span class="cf-indice__pub">Empresa e condomínio</span><span class="cf-indice__num">06</span></a></li><li><a class="cf-indice__linha cf-p--atendeaqui" href="#p-atendeaqui" data-slug="atendeaqui"><span class="cf-icone cf-icone--p b-ic-ind"><img src="../../../../assets/marcas/atendeaqui.svg" alt="" width="100" height="100"></span><span class="cf-indice__nome">atendeaqui<small>Atendimento</small></span><span class="cf-indice__pub">Empresa</span><span class="cf-indice__num">07</span></a></li><li><a class="cf-indice__linha cf-p--baterponto" href="#p-baterponto" data-slug="baterponto"><span class="cf-icone cf-icone--p b-ic-ind"><img src="../../../../assets/marcas/baterponto.svg" alt="" width="100" height="100"></span><span class="cf-indice__nome">baterponto<small>Ponto eletrônico</small></span><span class="cf-indice__pub">Empresa e condomínio</span><span class="cf-indice__num">08</span></a></li><li><a class="cf-indice__linha cf-p--seevia" href="#p-seevia" data-slug="seevia"><span class="cf-icone cf-icone--p b-ic-ind"><img src="../../../../assets/marcas/seevia.svg" alt="" width="100" height="100"></span><span class="cf-indice__nome">Seevia<small>Vizinhança solidária</small></span><span class="cf-indice__pub">Casa e vizinhança</span><span class="cf-indice__num">09</span></a></li><li><a class="cf-indice__linha cf-p--seucondominio" href="#p-seucondominio" data-slug="seucondominio"><span class="cf-icone cf-icone--p b-ic-ind"><img src="../../../../assets/marcas/seucondominio.svg" alt="" width="100" height="100"></span><span class="cf-indice__nome">Seu Condomínio<small>Condomínio e administradora</small></span><span class="cf-indice__pub">Condomínio e administradora</span><span class="cf-indice__num">10</span></a></li></ol>
+    <div class="b-paginas" id="paginas">
+<article class="b-prod cf-p--beleza" id="p-beleza" data-slug="beleza" aria-labelledby="n-beleza">
+    <div class="b-prod__barra">
+      <span class="cf-contador">01 <span>/10</span></span>
+      <span class="b-prod__nav b-so-js">
+        <button class="b-mini-bt" type="button" data-passo="-1" aria-label="Produto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="b-mini-bt" type="button" data-passo="1" aria-label="Próximo produto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button class="b-mini-bt b-fechar" type="button" data-fechar aria-label="Fechar e voltar à órbita"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </span>
+    </div>
+    <div class="cf-midia b-prod__midia" style="--cf-foco:50% 40%">
+      <img src="../midia/p-003-014.jpg" alt="" loading="lazy">
+      <div class="cf-midia__canto b-canto"><span class="cf-selo-cat">Robôs de WhatsApp</span></div>
+      <div class="cf-midia__canto cf-midia__canto--esq"><span class="cf-selo cf-selo--novo">Novo</span></div>
+      <span class="cf-midia__mini b-mini"><img src="../midia/p-003-020.jpg" alt="" loading="lazy"></span><button class="cf-play" type="button" data-video="https://fada.corpfy.com/s/video/fada-16x9-v2.mp4" aria-label="Assistir ao vídeo: Assistir ao vídeo, 0:35"></button><span class="cf-play-rotulo b-rotulo" aria-hidden="true">Assistir ao vídeo<time>0:35</time></span>
+      <div class="cf-midia__base b-base"><span class="cf-icone cf-icone--g"><img src="../../../../assets/marcas/beleza.svg" alt="" width="100" height="100"></span><div class="b-base__txt"><h3 class="cf-t1 b-nome" id="n-beleza">Fada</h3><p class="cf-para-quem">Salão e consultório</p></div></div>
+    </div>
+    <div class="b-prod__corpo">
+      <h4 class="cf-t2">Cobre a falta de profissional no salão</h4>
+      <p class="cf-peq b-desc">Cobre a falta de profissional no salão pelo WhatsApp: oferece o turno de quem faltou à equipe e confirma a cobertura. Abrindo os primeiros clientes.</p>
+      <ol class="b-itens" role="list"><li class="cf-item"><span class="cf-item__n">01</span><span>Cobre a falta de profissional no salão pelo WhatsApp.</span></li><li class="cf-item"><span class="cf-item__n">02</span><span>Oferece o turno de quem faltou à equipe.</span></li><li class="cf-item"><span class="cf-item__n">03</span><span>Confirma a cobertura.</span></li></ol>
+      <p class="cf-preco">Orçado depois do diagnóstico.</p>
+      <div class="cf-acoes">
+      <a class="cf-bt cf-bt--wa" href="https://wa.me/556293043053?text=Ol%C3%A1%2C%20quero%20conhecer%20a%20Fada%20para%20o%20meu%20sal%C3%A3o%20ou%20consult%C3%B3rio%20%28vim%20pelo%20corpfy%29." target="_blank" rel="noopener" aria-label="WhatsApp, perguntar sobre Fada (abre em nova aba)"><svg class="cf-bt__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg><span class="cf-bt__txt">WhatsApp<span class="cf-bt__sub">(62) 9304-3053</span></span></a>
+      <a class="cf-bt cf-bt--fantasma" href="https://fada.corpfy.com" target="_blank" rel="noopener" aria-label="Site do Fada (abre em nova aba)"><svg class="cf-bt__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="cf-bt__txt">Site<span class="cf-bt__sub">fada.corpfy.com</span></span></a>
+      <a class="cf-bt cf-bt--fantasma" href="https://fada.corpfy.com/logar" aria-label="Entrar, Fada"><svg class="cf-bt__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5M15 12H3M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/></svg><span class="cf-bt__txt">Entrar<span class="cf-bt__sub">fada.corpfy.com</span></span></a>
+    </div>
+    </div>
+  </article><article class="b-prod cf-p--sistemadaescola" id="p-sistemadaescola" data-slug="sistemadaescola" aria-labelledby="n-sistemadaescola">
+    <div class="b-prod__barra">
+      <span class="cf-contador">02 <span>/10</span></span>
+      <span class="b-prod__nav b-so-js">
+        <button class="b-mini-bt" type="button" data-passo="-1" aria-label="Produto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="b-mini-bt" type="button" data-passo="1" aria-label="Próximo produto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button class="b-mini-bt b-fechar" type="button" data-fechar aria-label="Fechar e voltar à órbita"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </span>
+    </div>
+    <div class="cf-midia b-prod__midia" style="--cf-foco:70% 40%">
+      <img src="../midia/p-004-023.jpg" alt="" loading="lazy">
+      <div class="cf-midia__canto b-canto"><span class="cf-selo-cat">Gestão escolar</span></div>
+      <div class="cf-midia__canto cf-midia__canto--esq"></div>
+      <button class="cf-play" type="button" data-video="https://www.sistemadaescola.com.br/s/video/sistemadaescola-16x9.mp4" aria-label="Assistir ao vídeo: Uma manhã no Colégio Exemplo, 0:54"></button><span class="cf-play-rotulo b-rotulo" aria-hidden="true">Uma manhã no Colégio Exemplo<time>0:54</time></span>
+      <div class="cf-midia__base b-base"><span class="cf-icone cf-icone--g"><img src="../../../../assets/marcas/sistemadaescola.svg" alt="" width="100" height="100"></span><div class="b-base__txt"><h3 class="cf-t1 b-nome" id="n-sistemadaescola">Sistema da Escola</h3><p class="cf-para-quem">Colégios particulares: Educação Infantil, Fundamental e Médio</p></div></div>
+    </div>
+    <div class="b-prod__corpo">
+      <h4 class="cf-t2">A escola inteira, num sistema só</h4>
+      <p class="cf-peq b-desc">Gestão escolar para colégios particulares: catraca com rosto ou digital, chamada pronta, boletim e aviso à família. A implantação é acompanhada pela equipe, do equipamento do portão aos primeiros dias de aula.</p>
+      <ol class="b-itens" role="list"><li class="cf-item"><span class="cf-item__n">01</span><span>Catraca com rosto ou digital, que abre de verdade: não é só registro de presença.</span></li><li class="cf-item"><span class="cf-item__n">02</span><span>A chamada é montada pela entrada, e o professor confere.</span></li><li class="cf-item"><span class="cf-item__n">03</span><span>Notas e boletim pela regra da escola; a família só vê depois que a secretaria publica.</span></li><li class="cf-item"><span class="cf-item__n">04</span><span>Aviso de entrada e saída à família pelo WhatsApp, com nome e hora, sem foto.</span></li></ol>
+      <p class="cf-preco">Orçado no WhatsApp.</p>
+      <div class="cf-acoes">
+      <a class="cf-bt cf-bt--wa" href="https://wa.me/556293043053?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20Sistema%20da%20Escola%20%28vim%20pelo%20corpfy%29." target="_blank" rel="noopener" aria-label="WhatsApp, perguntar sobre Sistema da Escola (abre em nova aba)"><svg class="cf-bt__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg><span class="cf-bt__txt">WhatsApp<span class="cf-bt__sub">(62) 9304-3053</span></span></a>
+      <a class="cf-bt cf-bt--fantasma" href="https://www.sistemadaescola.com.br" target="_blank" rel="noopener" aria-label="Site do Sistema da Escola (abre em nova aba)"><svg class="cf-bt__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="cf-bt__txt">Site<span class="cf-bt__sub">www.sistemadaescola.com.br</span></span></a>
+      <a class="cf-bt cf-bt--fantasma" href="https://app.sistemadaescola.com.br/logar" aria-label="Entrar, Sistema da Escola"><svg class="cf-bt__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5M15 12H3M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/></svg><span class="cf-bt__txt">Entrar<span class="cf-bt__sub">app.sistemadaescola.com.br</span></span></a>
+    </div>
+    </div>
+  </article><article class="b-prod cf-p--reservarhospedagem" id="p-reservarhospedagem" data-slug="reservarhospedagem" aria-labelledby="n-reservarhospedagem">
+    <div class="b-prod__barra">
+      <span class="cf-contador">03 <span>/10</span></span>
+      <span class="b-prod__nav b-so-js">
+        <button class="b-mini-bt" type="button" data-passo="-1" aria-label="Produto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="b-mini-bt" type="button" data-passo="1" aria-label="Próximo produto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button class="b-mini-bt b-fechar" type="button" data-fechar aria-label="Fechar e voltar à órbita"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </span>
+    </div>
+    <div class="cf-midia b-prod__midia" style="--cf-foco:60% 35%">
+      <img src="../midia/p-005-029.jpg" alt="" loading="lazy">
+      <div class="cf-midia__canto b-canto"><span class="cf-selo-cat">Hospedagem</span></div>
+      <div class="cf-midia__canto cf-midia__canto--esq"><span class="cf-selo cf-selo--piloto">Em piloto</span></div>
+      <span class="cf-midia__mini b-mini"><img src="../midia/p-005-031.jpg" alt="" loading="lazy"></span>
+      <div class="cf-midia__base b-base"><span class="cf-icone cf-icone--g"><img src="../../../../assets/marcas/reservarhospedagem.svg" alt="" width="100" height="100"></span><div class="b-base__txt"><h3 class="cf-t1 b-nome" id="n-reservarhospedagem">reservarhospedagem</h3><p class="cf-para-quem">Temporada, pousada e hotel pequeno</p></div></div>
+    </div>
+    <div class="b-prod__corpo">
+      <h4 class="cf-t2">Reservas no seu canal, apartamento entregue pronto</h4>
+      <p class="cf-peq b-desc">Reserva direta no seu site, limpeza avisada no checkout e acerto com o proprietário. Está em piloto: em operação em um condomínio piloto de temporada, e o site de reservas e o acerto com o proprietário são marcados como piloto.</p>
+      <ol class="b-itens" role="list"><li class="cf-item"><span class="cf-item__n">01</span><span>Site de reservas próprio, no endereço do condomínio ou da pousada, com acomodações, fotos, datas, valor e regras da casa.</span></li><li class="cf-item"><span class="cf-item__n">02</span><span>O hóspede faz o pedido em três passos; ele entra como pré-reserva e a equipe confirma no sistema.</span></li><li class="cf-item"><span class="cf-item__n">03</span><span>A limpeza é disparada pelo horário de checkout, com checklist com foto para a camareira.</span></li><li class="cf-item"><span class="cf-item__n">04</span><span>Relatório de acerto por proprietário, em PDF, com o líquido a repassar.</span></li></ol>
+      <p class="cf-preco">As 2 primeiras unidades são grátis.</p>
+      <div class="cf-acoes">
+      <a class="cf-bt cf-bt--wa" href="https://wa.me/556293043053?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20reservarhospedagem%20%28vim%20pelo%20corpfy%29." target="_blank" rel="noopener" aria-label="WhatsApp, perguntar sobre reservarhospedagem (abre em nova aba)"><svg class="cf-bt__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg><span class="cf-bt__txt">WhatsApp<span class="cf-bt__sub">(62) 9304-3053</span></span></a>
+      <a class="cf-bt cf-bt--fantasma" href="https://www.reservarhospedagem.app" target="_blank" rel="noopener" aria-label="Site do reservarhospedagem (abre em nova aba)"><svg class="cf-bt__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="cf-bt__txt">Site<span class="cf-bt__sub">www.reservarhospedagem.app</span></span></a>
+      <a class="cf-bt cf-bt--fantasma" href="https://hospedagem.corpfy.com/logar" aria-label="Entrar, reservarhospedagem"><svg class="cf-bt__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5M15 12H3M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/></svg><span class="cf-bt__txt">Entrar<span class="cf-bt__sub">hospedagem.corpfy.com</span></span></a>
+    </div>
+    </div>
+  </article><article class="b-prod cf-p--vendeaqui" id="p-vendeaqui" data-slug="vendeaqui" aria-labelledby="n-vendeaqui">
+    <div class="b-prod__barra">
+      <span class="cf-contador">04 <span>/10</span></span>
+      <span class="b-prod__nav b-so-js">
+        <button class="b-mini-bt" type="button" data-passo="-1" aria-label="Produto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="b-mini-bt" type="button" data-passo="1" aria-label="Próximo produto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button class="b-mini-bt b-fechar" type="button" data-fechar aria-label="Fechar e voltar à órbita"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </span>
+    </div>
+    <div class="cf-midia b-prod__midia" style="--cf-foco:50% 35%">
+      <img src="../midia/p-006-036.jpg" alt="" loading="lazy">
+      <div class="cf-midia__canto b-canto"><span class="cf-selo-cat">CRM de vendas</span></div>
+      <div class="cf-midia__canto cf-midia__canto--esq"><span class="cf-selo cf-selo--no-ar">No ar</span></div>
+      <span class="cf-midia__mini b-mini"><img src="../midia/p-006-038.jpg" alt="" loading="lazy"></span>
+      <div class="cf-midia__base b-base"><span class="cf-icone cf-icone--g"><img src="../../../../assets/marcas/vendeaqui.svg" alt="" width="100" height="100"></span><div class="b-base__txt"><h3 class="cf-t1 b-nome" id="n-vendeaqui">vendeaqui</h3><p class="cf-para-quem">Empresa</p></div></div>
+    </div>
+    <div class="b-prod__corpo">
+      <h4 class="cf-t2">O funil anda sozinho</h4>
+      <p class="cf-peq b-desc">CRM em que o funil anda quando o time registra contato, proposta e venda. A conta é aberta pela equipe, numa conversa.</p>
+      <ol class="b-itens" role="list"><li class="cf-item"><span class="cf-item__n">01</span><span>O lead avança quando a prova é registrada: contato, demonstração, proposta ou venda.</span></li><li class="cf-item"><span class="cf-item__n">02</span><span>O funil nunca regride, e &quot;não atendeu&quot; não marca o lead como perdido.</span></li><li class="cf-item"><span class="cf-item__n">03</span><span>O botão do lead abre o WhatsApp com a mensagem pronta.</span></li><li class="cf-item"><span class="cf-item__n">04</span><span>Aviso de lead sem primeiro contato para o dono e depois para o gestor, contando só horário útil.</span></li></ol>
+      <p class="cf-preco">Grátis para 1 usuário.</p>
+      <div class="cf-acoes">
+      <a class="cf-bt cf-bt--wa" href="https://wa.me/556293043053?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20vendeaqui%20%28vim%20pelo%20corpfy%29." target="_blank" rel="noopener" aria-label="WhatsApp, perguntar sobre vendeaqui (abre em nova aba)"><svg class="cf-bt__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg><span class="cf-bt__txt">WhatsApp<span class="cf-bt__sub">(62) 9304-3053</span></span></a>
+      <a class="cf-bt cf-bt--fantasma" href="https://www.vendeaqui.app" target="_blank" rel="noopener" aria-label="Site do vendeaqui (abre em nova aba)"><svg class="cf-bt__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="cf-bt__txt">Site<span class="cf-bt__sub">www.vendeaqui.app</span></span></a>
+      <a class="cf-bt cf-bt--fantasma" href="https://vendeaqui.corpfy.com/logar" aria-label="Entrar, vendeaqui"><svg class="cf-bt__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5M15 12H3M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/></svg><span class="cf-bt__txt">Entrar<span class="cf-bt__sub">vendeaqui.corpfy.com</span></span></a>
+    </div>
+    </div>
+  </article><article class="b-prod cf-p--corpflix" id="p-corpflix" data-slug="corpflix" aria-labelledby="n-corpflix">
+    <div class="b-prod__barra">
+      <span class="cf-contador">05 <span>/10</span></span>
+      <span class="b-prod__nav b-so-js">
+        <button class="b-mini-bt" type="button" data-passo="-1" aria-label="Produto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="b-mini-bt" type="button" data-passo="1" aria-label="Próximo produto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button class="b-mini-bt b-fechar" type="button" data-fechar aria-label="Fechar e voltar à órbita"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </span>
+    </div>
+    <div class="cf-midia b-prod__midia" style="--cf-foco:50% 30%">
+      <img src="../midia/p-007-043.jpg" alt="" loading="lazy">
+      <div class="cf-midia__canto b-canto"><span class="cf-selo-cat">Mídia indoor</span></div>
+      <div class="cf-midia__canto cf-midia__canto--esq"><span class="cf-selo cf-selo--no-ar">No ar</span></div>
+      <span class="cf-midia__mini b-mini"><img src="../midia/p-007-045.jpg" alt="" loading="lazy"></span>
+      <div class="cf-midia__base b-base"><span class="cf-icone cf-icone--g"><img src="../../../../assets/marcas/corpflix.svg" alt="" width="100" height="100"></span><div class="b-base__txt"><h3 class="cf-t1 b-nome" id="n-corpflix">Corpflix</h3><p class="cf-para-quem">Empresa e condomínio</p></div></div>
+    </div>
+    <div class="b-prod__corpo">
+      <h4 class="cf-t2">A tela que trabalha enquanto as pessoas esperam</h4>
+      <p class="cf-peq b-desc">TV de mídia indoor: a equipe instala o player, publica o que você manda e acompanha a tela. Não é preciso comprar servidor: basta uma TV com Android ou um aparelho pequeno ligado a ela.</p>
+      <ol class="b-itens" role="list"><li class="cf-item"><span class="cf-item__n">01</span><span>Você manda a peça pelo WhatsApp (vídeo, imagem, áudio ou recado escrito), e quem publica é a equipe.</span></li><li class="cf-item"><span class="cf-item__n">02</span><span>Cada peça entra nos dias e horários definidos: a promoção do almoço só aparece no almoço.</span></li><li class="cf-item"><span class="cf-item__n">03</span><span>Tela fora do ar por mais de uma hora vira alerta para a equipe.</span></li><li class="cf-item"><span class="cf-item__n">04</span><span>O conteúdo fica guardado na própria TV: se a internet cai, a tela continua tocando.</span></li></ol>
+      <p class="cf-preco">Sob orçamento.</p>
+      <div class="cf-acoes">
+      <a class="cf-bt cf-bt--wa" href="https://wa.me/556293043053?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20Corpflix%20%28vim%20pelo%20corpfy%29." target="_blank" rel="noopener" aria-label="WhatsApp, perguntar sobre Corpflix (abre em nova aba)"><svg class="cf-bt__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg><span class="cf-bt__txt">WhatsApp<span class="cf-bt__sub">(62) 9304-3053</span></span></a>
+      <a class="cf-bt cf-bt--fantasma" href="https://www.corpflix.com.br" target="_blank" rel="noopener" aria-label="Site do Corpflix (abre em nova aba)"><svg class="cf-bt__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="cf-bt__txt">Site<span class="cf-bt__sub">www.corpflix.com.br</span></span></a>
+      <a class="cf-bt cf-bt--fantasma" href="https://tv.corpfy.com/logar" aria-label="Entrar, Corpflix"><svg class="cf-bt__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5M15 12H3M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/></svg><span class="cf-bt__txt">Entrar<span class="cf-bt__sub">tv.corpfy.com</span></span></a>
+    </div>
+    </div>
+  </article><article class="b-prod cf-p--acompanhaobra" id="p-acompanhaobra" data-slug="acompanhaobra" aria-labelledby="n-acompanhaobra">
+    <div class="b-prod__barra">
+      <span class="cf-contador">06 <span>/10</span></span>
+      <span class="b-prod__nav b-so-js">
+        <button class="b-mini-bt" type="button" data-passo="-1" aria-label="Produto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="b-mini-bt" type="button" data-passo="1" aria-label="Próximo produto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button class="b-mini-bt b-fechar" type="button" data-fechar aria-label="Fechar e voltar à órbita"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </span>
+    </div>
+    <div class="cf-midia b-prod__midia" style="--cf-foco:50% 30%">
+      <img src="../midia/p-008-050.jpg" alt="" loading="lazy">
+      <div class="cf-midia__canto b-canto"><span class="cf-selo-cat">Gestão de obra</span></div>
+      <div class="cf-midia__canto cf-midia__canto--esq"><span class="cf-selo cf-selo--no-ar">No ar</span></div>
+      <span class="cf-midia__mini b-mini"><img src="../midia/p-008-052.jpg" alt="" loading="lazy"></span>
+      <div class="cf-midia__base b-base"><span class="cf-icone cf-icone--g"><img src="../../../../assets/marcas/acompanhaobra.svg" alt="" width="100" height="100"></span><div class="b-base__txt"><h3 class="cf-t1 b-nome" id="n-acompanhaobra">acompanhaobra</h3><p class="cf-para-quem">Empresa e condomínio</p></div></div>
+    </div>
+    <div class="b-prod__corpo">
+      <h4 class="cf-t2">A obra deixa de morar no WhatsApp</h4>
+      <p class="cf-peq b-desc">A obra do contrato ao termo de conclusão: cotação, cronograma, medição e aditivo. Tudo dentro do sistema, sem planilha paralela.</p>
+      <ol class="b-itens" role="list"><li class="cf-item"><span class="cf-item__n">01</span><span>A cotação gera um link que o fornecedor responde sem criar login; as propostas ficam lado a lado.</span></li><li class="cf-item"><span class="cf-item__n">02</span><span>O aditivo é assinado pelas partes e aplicado na parcela seguinte do empreiteiro.</span></li><li class="cf-item"><span class="cf-item__n">03</span><span>O pagamento do empreiteiro é por medição, e a retenção de INSS entra na parcela automaticamente.</span></li><li class="cf-item"><span class="cf-item__n">04</span><span>O termo de conclusão exige a assinatura do contratante e do empreiteiro para a obra fechar.</span></li></ol>
+      <p class="cf-preco">A primeira obra é grátis.</p>
+      <div class="cf-acoes">
+      <a class="cf-bt cf-bt--wa" href="https://wa.me/556293043053?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20acompanhaobra%20%28vim%20pelo%20corpfy%29." target="_blank" rel="noopener" aria-label="WhatsApp, perguntar sobre acompanhaobra (abre em nova aba)"><svg class="cf-bt__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg><span class="cf-bt__txt">WhatsApp<span class="cf-bt__sub">(62) 9304-3053</span></span></a>
+      <a class="cf-bt cf-bt--fantasma" href="https://www.acompanhaobra.app" target="_blank" rel="noopener" aria-label="Site do acompanhaobra (abre em nova aba)"><svg class="cf-bt__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="cf-bt__txt">Site<span class="cf-bt__sub">www.acompanhaobra.app</span></span></a>
+      <a class="cf-bt cf-bt--fantasma" href="https://acompanhaobra.corpfy.com/logar" aria-label="Entrar, acompanhaobra"><svg class="cf-bt__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5M15 12H3M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/></svg><span class="cf-bt__txt">Entrar<span class="cf-bt__sub">acompanhaobra.corpfy.com</span></span></a>
+    </div>
+    </div>
+  </article><article class="b-prod cf-p--atendeaqui" id="p-atendeaqui" data-slug="atendeaqui" aria-labelledby="n-atendeaqui">
+    <div class="b-prod__barra">
+      <span class="cf-contador">07 <span>/10</span></span>
+      <span class="b-prod__nav b-so-js">
+        <button class="b-mini-bt" type="button" data-passo="-1" aria-label="Produto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="b-mini-bt" type="button" data-passo="1" aria-label="Próximo produto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button class="b-mini-bt b-fechar" type="button" data-fechar aria-label="Fechar e voltar à órbita"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </span>
+    </div>
+    <div class="cf-midia b-prod__midia" style="--cf-foco:55% 30%">
+      <img src="../midia/p-009-057.jpg" alt="" loading="lazy">
+      <div class="cf-midia__canto b-canto"><span class="cf-selo-cat">Atendimento</span></div>
+      <div class="cf-midia__canto cf-midia__canto--esq"><span class="cf-selo cf-selo--no-ar">No ar</span></div>
+      <span class="cf-midia__mini b-mini"><img src="../midia/p-009-059.jpg" alt="" loading="lazy"></span>
+      <div class="cf-midia__base b-base"><span class="cf-icone cf-icone--g"><img src="../../../../assets/marcas/atendeaqui.svg" alt="" width="100" height="100"></span><div class="b-base__txt"><h3 class="cf-t1 b-nome" id="n-atendeaqui">atendeaqui</h3><p class="cf-para-quem">Empresa</p></div></div>
+    </div>
+    <div class="b-prod__corpo">
+      <h4 class="cf-t2">Ninguém fica sem resposta</h4>
+      <p class="cf-peq b-desc">WhatsApp, chat do site e Telegram numa caixa só, com vários atendentes. Quando a conversa sai do roteiro, o robô passa para uma pessoa com o histórico inteiro.</p>
+      <ol class="b-itens" role="list"><li class="cf-item"><span class="cf-item__n">01</span><span>Uma caixa de entrada única junta WhatsApp (quantos números quiser), chat do site e Telegram.</span></li><li class="cf-item"><span class="cf-item__n">02</span><span>O robô passa para o humano com o histórico inteiro: o cliente não repete.</span></li><li class="cf-item"><span class="cf-item__n">03</span><span>A fila se distribui sozinha: rodízio, menos carregado, ou puxar na mão.</span></li><li class="cf-item"><span class="cf-item__n">04</span><span>Dois relógios de SLA marcam em vermelho quem está esperando demais.</span></li></ol>
+      <p class="cf-preco">Grátis com 1 atendente.</p>
+      <div class="cf-acoes">
+      <a class="cf-bt cf-bt--wa" href="https://wa.me/556293043053?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20atendeaqui%20%28vim%20pelo%20corpfy%29." target="_blank" rel="noopener" aria-label="WhatsApp, perguntar sobre atendeaqui (abre em nova aba)"><svg class="cf-bt__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg><span class="cf-bt__txt">WhatsApp<span class="cf-bt__sub">(62) 9304-3053</span></span></a>
+      <a class="cf-bt cf-bt--fantasma" href="https://www.atendeaqui.app" target="_blank" rel="noopener" aria-label="Site do atendeaqui (abre em nova aba)"><svg class="cf-bt__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="cf-bt__txt">Site<span class="cf-bt__sub">www.atendeaqui.app</span></span></a>
+      <a class="cf-bt cf-bt--fantasma" href="https://atendeaqui.corpfy.com/logar" aria-label="Entrar, atendeaqui"><svg class="cf-bt__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5M15 12H3M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/></svg><span class="cf-bt__txt">Entrar<span class="cf-bt__sub">atendeaqui.corpfy.com</span></span></a>
+    </div>
+    </div>
+  </article><article class="b-prod cf-p--baterponto" id="p-baterponto" data-slug="baterponto" aria-labelledby="n-baterponto">
+    <div class="b-prod__barra">
+      <span class="cf-contador">08 <span>/10</span></span>
+      <span class="b-prod__nav b-so-js">
+        <button class="b-mini-bt" type="button" data-passo="-1" aria-label="Produto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="b-mini-bt" type="button" data-passo="1" aria-label="Próximo produto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button class="b-mini-bt b-fechar" type="button" data-fechar aria-label="Fechar e voltar à órbita"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </span>
+    </div>
+    <div class="cf-midia b-prod__midia" style="--cf-foco:40% 30%">
+      <img src="../midia/p-010-064.jpg" alt="" loading="lazy">
+      <div class="cf-midia__canto b-canto"><span class="cf-selo-cat">Ponto eletrônico</span></div>
+      <div class="cf-midia__canto cf-midia__canto--esq"><span class="cf-selo cf-selo--no-ar">No ar</span></div>
+      
+      <div class="cf-midia__base b-base"><span class="cf-icone cf-icone--g"><img src="../../../../assets/marcas/baterponto.svg" alt="" width="100" height="100"></span><div class="b-base__txt"><h3 class="cf-t1 b-nome" id="n-baterponto">baterponto</h3><p class="cf-para-quem">Empresa e condomínio</p></div></div>
+    </div>
+    <div class="b-prod__corpo">
+      <h4 class="cf-t2">Ponto no celular, comprovante na tela na hora</h4>
+      <p class="cf-peq b-desc">Ponto no celular do funcionário, com o comprovante na tela no mesmo segundo. Ninguém apaga uma batida: correção é pedido do funcionário, aprovado pelo gestor.</p>
+      <ol class="b-itens" role="list"><li class="cf-item"><span class="cf-item__n">01</span><span>O registro sai com NSR (Número Sequencial de Registro) na tela do funcionário, no mesmo segundo.</span></li><li class="cf-item"><span class="cf-item__n">02</span><span>Correção existe como pedido do funcionário, aprovado pelo gestor, com histórico do antes e depois.</span></li><li class="cf-item"><span class="cf-item__n">03</span><span>Bate sem sinal, no subsolo ou na obra, com a hora real preservada, e sincroniza depois.</span></li><li class="cf-item"><span class="cf-item__n">04</span><span>Modo kiosk: um tablet na entrada atende quem não tem celular.</span></li></ol>
+      <p class="cf-preco">Grátis até 2 pessoas.</p>
+      <div class="cf-acoes">
+      <a class="cf-bt cf-bt--wa" href="https://wa.me/556293043053?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20baterponto%20%28vim%20pelo%20corpfy%29." target="_blank" rel="noopener" aria-label="WhatsApp, perguntar sobre baterponto (abre em nova aba)"><svg class="cf-bt__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg><span class="cf-bt__txt">WhatsApp<span class="cf-bt__sub">(62) 9304-3053</span></span></a>
+      <a class="cf-bt cf-bt--fantasma" href="https://www.baterponto.app" target="_blank" rel="noopener" aria-label="Site do baterponto (abre em nova aba)"><svg class="cf-bt__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="cf-bt__txt">Site<span class="cf-bt__sub">www.baterponto.app</span></span></a>
+      <a class="cf-bt cf-bt--fantasma" href="https://baterponto.corpfy.com/logar" aria-label="Entrar, baterponto"><svg class="cf-bt__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5M15 12H3M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/></svg><span class="cf-bt__txt">Entrar<span class="cf-bt__sub">baterponto.corpfy.com</span></span></a>
+    </div>
+    </div>
+  </article><article class="b-prod cf-p--seevia" id="p-seevia" data-slug="seevia" aria-labelledby="n-seevia">
+    <div class="b-prod__barra">
+      <span class="cf-contador">09 <span>/10</span></span>
+      <span class="b-prod__nav b-so-js">
+        <button class="b-mini-bt" type="button" data-passo="-1" aria-label="Produto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="b-mini-bt" type="button" data-passo="1" aria-label="Próximo produto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button class="b-mini-bt b-fechar" type="button" data-fechar aria-label="Fechar e voltar à órbita"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </span>
+    </div>
+    <div class="cf-midia b-prod__midia" style="--cf-foco:50% 50%">
+      <img src="../midia/p-011-069.jpg" alt="" loading="lazy">
+      <div class="cf-midia__canto b-canto"><span class="cf-selo-cat">Vizinhança solidária</span></div>
+      <div class="cf-midia__canto cf-midia__canto--esq"><span class="cf-selo cf-selo--no-ar">No ar</span></div>
+      <span class="cf-midia__mini b-mini"><img src="../midia/p-011-071.jpg" alt="" loading="lazy"></span>
+      <div class="cf-midia__base b-base"><span class="cf-icone cf-icone--g"><img src="../../../../assets/marcas/seevia.svg" alt="" width="100" height="100"></span><div class="b-base__txt"><h3 class="cf-t1 b-nome" id="n-seevia">Seevia</h3><p class="cf-para-quem">Casa e vizinhança</p></div></div>
+    </div>
+    <div class="b-prod__corpo">
+      <h4 class="cf-t2">As câmeras da sua casa no celular</h4>
+      <p class="cf-peq b-desc">As câmeras da sua casa no celular, ao vivo e gravadas, com os vizinhos que aceitarem ver junto. A câmera é privada por padrão, e o compartilhamento com a vizinhança depende de aceite.</p>
+      <ol class="b-itens" role="list"><li class="cf-item"><span class="cf-item__n">01</span><span>Câmeras da casa no celular, ao vivo e gravadas.</span></li><li class="cf-item"><span class="cf-item__n">02</span><span>Gravação por movimento na nuvem, com linha do tempo de 24h.</span></li><li class="cf-item"><span class="cf-item__n">03</span><span>Vizinhança compartilhada por opt-in: a câmera é privada por padrão.</span></li><li class="cf-item"><span class="cf-item__n">04</span><span>Aplicativo para Android, no Google Play.</span></li></ol>
+      
+      <div class="cf-acoes">
+      <a class="cf-bt cf-bt--wa" href="https://wa.me/556293043053?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20Seevia%20%28vim%20pelo%20corpfy%29." target="_blank" rel="noopener" aria-label="WhatsApp, perguntar sobre Seevia (abre em nova aba)"><svg class="cf-bt__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg><span class="cf-bt__txt">WhatsApp<span class="cf-bt__sub">(62) 9304-3053</span></span></a>
+      <a class="cf-bt cf-bt--fantasma" href="https://seevia.com.br" target="_blank" rel="noopener" aria-label="Site do Seevia (abre em nova aba)"><svg class="cf-bt__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="cf-bt__txt">Site<span class="cf-bt__sub">seevia.com.br</span></span></a>
+      <a class="cf-bt cf-bt--fantasma" href="https://play.google.com/store/apps/details?id=br.com.seevia.seevia" aria-label="Baixar no Google Play, Seevia"><svg class="cf-bt__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5M15 12H3M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/></svg><span class="cf-bt__txt">Entrar<span class="cf-bt__sub">Google Play</span></span></a>
+    </div>
+    </div>
+  </article><article class="b-prod cf-p--seucondominio" id="p-seucondominio" data-slug="seucondominio" aria-labelledby="n-seucondominio">
+    <div class="b-prod__barra">
+      <span class="cf-contador">10 <span>/10</span></span>
+      <span class="b-prod__nav b-so-js">
+        <button class="b-mini-bt" type="button" data-passo="-1" aria-label="Produto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="b-mini-bt" type="button" data-passo="1" aria-label="Próximo produto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button class="b-mini-bt b-fechar" type="button" data-fechar aria-label="Fechar e voltar à órbita"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </span>
+    </div>
+    <div class="cf-midia b-prod__midia" style="--cf-foco:50% 50%">
+      <img src="../midia/p-012-076.jpg" alt="" loading="lazy">
+      <div class="cf-midia__canto b-canto"><span class="cf-selo-cat">Condomínio e administradora</span></div>
+      <div class="cf-midia__canto cf-midia__canto--esq"><span class="cf-selo cf-selo--no-ar">No ar</span></div>
+      <a class="cf-play" href="https://www.youtube.com/watch?v=gKA4aAbcJWY" target="_blank" rel="noopener" aria-label="Assistir ao vídeo: Portaria do Futuro (YouTube, abre em nova aba)"></a><span class="cf-play-rotulo b-rotulo" aria-hidden="true">Portaria do Futuro</span>
+      <div class="cf-midia__base b-base"><span class="cf-icone cf-icone--g"><img src="../../../../assets/marcas/seucondominio.svg" alt="" width="100" height="100"></span><div class="b-base__txt"><h3 class="cf-t1 b-nome" id="n-seucondominio">Seu Condomínio</h3><p class="cf-para-quem">Condomínio e administradora</p></div></div>
+    </div>
+    <div class="b-prod__corpo">
+      <h4 class="cf-t2">O condomínio inteiro, num só lugar</h4>
+      <p class="cf-peq b-desc">Sistema de condomínio e administradora: financeiro, portaria, app do morador e assembleia online. Feito para síndicos, administradoras de condomínio e conselhos.</p>
+      <ol class="b-itens" role="list"><li class="cf-item"><span class="cf-item__n">01</span><span>Financeiro: cobranças, taxa de condomínio dividida entre as unidades e conferência do extrato do banco.</span></li><li class="cf-item"><span class="cf-item__n">02</span><span>Portaria: cadastro de acesso por rosto, tag, cartão e placa, e portaria ao vivo com entradas, portões e alertas.</span></li><li class="cf-item"><span class="cf-item__n">03</span><span>App do morador e chatbot no WhatsApp para os moradores.</span></li></ol>
+      
+      <div class="cf-acoes">
+      <a class="cf-bt cf-bt--wa" href="https://wa.me/556231429759?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20Seu%20Condom%C3%ADnio%20%28vim%20pelo%20corpfy%29." target="_blank" rel="noopener" aria-label="WhatsApp, perguntar sobre Seu Condomínio (abre em nova aba)"><svg class="cf-bt__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg><span class="cf-bt__txt">WhatsApp<span class="cf-bt__sub">(62) 3142-9759</span></span></a>
+      <a class="cf-bt cf-bt--fantasma" href="https://www.seucondominio.com.br" target="_blank" rel="noopener" aria-label="Site do Seu Condomínio (abre em nova aba)"><svg class="cf-bt__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="cf-bt__txt">Site<span class="cf-bt__sub">www.seucondominio.com.br</span></span></a>
+      <a class="cf-bt cf-bt--fantasma" href="https://condominio.corpfy.com/logar" aria-label="Entrar, Seu Condomínio"><svg class="cf-bt__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5M15 12H3M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/></svg><span class="cf-bt__txt">Entrar<span class="cf-bt__sub">condominio.corpfy.com</span></span></a>
+    </div>
+    </div>
+  </article>
+    </div>
+  </div>
+</section>
+
+<section class="cf-secao cf-secao--fio b-demos cf-p--seucondominio" id="demos" aria-labelledby="t-demos">
+  <div class="cf-cont">
+    <div class="b-demos__cab"><span class="cf-icone cf-icone--g"><img src="../../../../assets/marcas/seucondominio.svg" alt="" width="100" height="100"></span><div><p class="cf-olho cf-olho--produto">Seu Condomínio</p><h2 class="cf-t1" id="t-demos">Demonstrações por papel</h2></div></div>
+    <div class="b-demos__grade"><a class="cf-demo" href="https://www.youtube.com/watch?v=UOceWj1mH6M" target="_blank" rel="noopener" aria-label="Síndico: Previsão orçamentária (YouTube, abre em nova aba)"><span class="cf-demo__poster"><img src="../midia/p-013-087.jpg" alt="" width="480" height="270"><span class="cf-play cf-play--peq" aria-hidden="true"></span></span><span class="cf-olho cf-olho--produto">Síndico</span><span class="cf-t3 b-demo-t">Previsão orçamentária</span></a><a class="cf-demo" href="https://www.youtube.com/watch?v=wU-fJoX-VcI" target="_blank" rel="noopener" aria-label="Morador: 2ª via de boleto (YouTube, abre em nova aba)"><span class="cf-demo__poster"><img src="../midia/p-013-089.jpg" alt="" width="480" height="270"><span class="cf-play cf-play--peq" aria-hidden="true"></span></span><span class="cf-olho cf-olho--produto">Morador</span><span class="cf-t3 b-demo-t">2ª via de boleto</span></a><a class="cf-demo" href="https://www.youtube.com/watch?v=tUCPZsin3Uk" target="_blank" rel="noopener" aria-label="Porteiro: Visitantes (YouTube, abre em nova aba)"><span class="cf-demo__poster"><img src="../midia/p-013-091.jpg" alt="" width="480" height="270"><span class="cf-play cf-play--peq" aria-hidden="true"></span></span><span class="cf-olho cf-olho--produto">Porteiro</span><span class="cf-t3 b-demo-t">Visitantes</span></a><a class="cf-demo" href="https://www.youtube.com/watch?v=iBceBrI_aK0" target="_blank" rel="noopener" aria-label="Contador: Inadimplência (YouTube, abre em nova aba)"><span class="cf-demo__poster"><img src="../midia/p-013-093.jpg" alt="" width="480" height="270"><span class="cf-play cf-play--peq" aria-hidden="true"></span></span><span class="cf-olho cf-olho--produto">Contador</span><span class="cf-t3 b-demo-t">Inadimplência</span></a><a class="cf-demo" href="https://www.youtube.com/watch?v=CBfw9eDmiSc" target="_blank" rel="noopener" aria-label="Advogado: Acordos (YouTube, abre em nova aba)"><span class="cf-demo__poster"><img src="../midia/p-013-095.jpg" alt="" width="480" height="270"><span class="cf-play cf-play--peq" aria-hidden="true"></span></span><span class="cf-olho cf-olho--produto">Advogado</span><span class="cf-t3 b-demo-t">Acordos</span></a><a class="cf-demo" href="https://www.youtube.com/watch?v=09JJ_pgF9qU" target="_blank" rel="noopener" aria-label="Acesso biométrico: Biometria (YouTube, abre em nova aba)"><span class="cf-demo__poster"><img src="../midia/p-013-097.jpg" alt="" width="480" height="270"><span class="cf-play cf-play--peq" aria-hidden="true"></span></span><span class="cf-olho cf-olho--produto">Acesso biométrico</span><span class="cf-t3 b-demo-t">Biometria</span></a></div>
+  </div>
+</section>
+
+<section class="cf-secao cf-secao--fio b-fecho" aria-labelledby="t-fecho">
+  <div class="cf-cont b-fecho__grade">
+    <div class="b-fecho__txt">
+      <h2 class="cf-t1" id="t-fecho">Não sabe qual produto serve para você?</h2>
+      <p class="cf-lede">Chame no WhatsApp e conte o que acontece no seu negócio. A gente indica o produto certo, ou diz com franqueza que nenhum resolve ainda.</p>
+      <div class="cf-linha b-fecho__acoes">
+        <a class="cf-bt cf-bt--wa cf-bt--grande" href="https://wa.me/556293043053?text=Ol%C3%A1%2C%20vim%20pelo%20corpfy." target="_blank" rel="noopener" aria-label="WhatsApp do corpfy, (62) 9304-3053 (abre em nova aba)"><svg class="cf-bt__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg><span class="cf-bt__txt">WhatsApp<span class="cf-bt__sub">(62) 9304-3053</span></span></a>
+        <a class="cf-link" href="https://www.corpfy.com">www.corpfy.com</a>
+      </div>
+      <p class="cf-marcador">Nós não investimos. Nós construímos.</p>
+    </div>
+    <div class="cf-orbita b-orb-fecho" aria-hidden="true"><span class="cf-orbita__nucleo"></span><ul class="cf-orbita__anel" role="list"><li class="cf-orbita__item cf-p--beleza" style="--a:0deg"><span class="cf-icone "><img src="../../../../assets/marcas/beleza.svg" alt="" width="100" height="100"></span></li><li class="cf-orbita__item cf-p--sistemadaescola" style="--a:36deg"><span class="cf-icone "><img src="../../../../assets/marcas/sistemadaescola.svg" alt="" width="100" height="100"></span></li><li class="cf-orbita__item cf-p--reservarhospedagem" style="--a:72deg"><span class="cf-icone "><img src="../../../../assets/marcas/reservarhospedagem.svg" alt="" width="100" height="100"></span></li><li class="cf-orbita__item cf-p--vendeaqui" style="--a:108deg"><span class="cf-icone "><img src="../../../../assets/marcas/vendeaqui.svg" alt="" width="100" height="100"></span></li><li class="cf-orbita__item cf-p--corpflix" style="--a:144deg"><span class="cf-icone "><img src="../../../../assets/marcas/corpflix.svg" alt="" width="100" height="100"></span></li><li class="cf-orbita__item cf-p--acompanhaobra" style="--a:180deg"><span class="cf-icone "><img src="../../../../assets/marcas/acompanhaobra.svg" alt="" width="100" height="100"></span></li><li class="cf-orbita__item cf-p--atendeaqui" style="--a:216deg"><span class="cf-icone "><img src="../../../../assets/marcas/atendeaqui.svg" alt="" width="100" height="100"></span></li><li class="cf-orbita__item cf-p--baterponto" style="--a:252deg"><span class="cf-icone "><img src="../../../../assets/marcas/baterponto.svg" alt="" width="100" height="100"></span></li><li class="cf-orbita__item cf-p--seevia" style="--a:288deg"><span class="cf-icone "><img src="../../../../assets/marcas/seevia.svg" alt="" width="100" height="100"></span></li><li class="cf-orbita__item cf-p--seucondominio" style="--a:324deg"><span class="cf-icone "><img src="../../../../assets/marcas/seucondominio.svg" alt="" width="100" height="100"></span></li></ul></div>
+  </div>
+</section>
+</main>
+
+<footer class="cf-rodape">
+  <div class="cf-cont">
+    <div class="cf-rodape__grade">
+      <div><img src="../../../../s/img/corpfy-logo-negativo.svg" alt="corpfy" width="60" height="24" class="b-rod-logo"><p class="b-rod-sub">Portfólio de produtos</p></div>
+      <nav id="entrar" aria-labelledby="r-ent"><p class="cf-rodape__titulo" id="r-ent">Entrar</p><ul><li><a href="https://condominio.corpfy.com/logar">Seu Condomínio</a></li><li><a href="https://fada.corpfy.com/logar">Fada</a></li><li><a href="https://app.sistemadaescola.com.br/logar">Sistema da Escola</a></li><li><a href="https://hospedagem.corpfy.com/logar">reservarhospedagem</a></li><li><a href="https://vendeaqui.corpfy.com/logar">vendeaqui</a></li><li><a href="https://tv.corpfy.com/logar">Corpflix</a></li><li><a href="https://acompanhaobra.corpfy.com/logar">acompanhaobra</a></li><li><a href="https://atendeaqui.corpfy.com/logar">atendeaqui</a></li><li><a href="https://baterponto.corpfy.com/logar">baterponto</a></li><li><a href="https://play.google.com/store/apps/details?id=br.com.seevia.seevia">Seevia</a></li></ul></nav>
+      <nav aria-labelledby="r-sites"><p class="cf-rodape__titulo" id="r-sites">Sites</p><ul><li><a href="https://fada.corpfy.com" target="_blank" rel="noopener">fada.corpfy.com</a></li><li><a href="https://www.sistemadaescola.com.br" target="_blank" rel="noopener">www.sistemadaescola.com.br</a></li><li><a href="https://www.reservarhospedagem.app" target="_blank" rel="noopener">www.reservarhospedagem.app</a></li><li><a href="https://www.vendeaqui.app" target="_blank" rel="noopener">www.vendeaqui.app</a></li><li><a href="https://www.corpflix.com.br" target="_blank" rel="noopener">www.corpflix.com.br</a></li><li><a href="https://www.acompanhaobra.app" target="_blank" rel="noopener">www.acompanhaobra.app</a></li><li><a href="https://www.atendeaqui.app" target="_blank" rel="noopener">www.atendeaqui.app</a></li><li><a href="https://www.baterponto.app" target="_blank" rel="noopener">www.baterponto.app</a></li><li><a href="https://seevia.com.br" target="_blank" rel="noopener">seevia.com.br</a></li><li><a href="https://www.seucondominio.com.br" target="_blank" rel="noopener">www.seucondominio.com.br</a></li></ul></nav>
+      <nav aria-labelledby="r-cont"><p class="cf-rodape__titulo" id="r-cont">Contato</p><ul>
+        <li><a href="https://wa.me/556293043053?text=Ol%C3%A1%2C%20vim%20pelo%20corpfy." target="_blank" rel="noopener">WhatsApp (62) 9304-3053</a></li>
+        <li><a href="https://wa.me/556231429759?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20Seu%20Condom%C3%ADnio%20%28vim%20pelo%20corpfy%29." target="_blank" rel="noopener">Seu Condomínio (62) 3142-9759</a></li>
+        <li><a href="../../../../privacidade/">Privacidade</a></li></ul></nav>
+    </div>
+    <div class="cf-rodape__base"><span class="cf-rodape__marca">www.corpfy.com</span><span>Nós não investimos. Nós construímos.</span></div>
+  </div>
+<p style="margin:14px 0 0;text-align:center"><a href="https://www.corpfy.com/portfolio/corpfy-portfolio.pdf" download style="color:#1DB954;font-weight:600">Portfólio em PDF</a></p></footer>
+<script>
+(function () {
+  var d = document;
+  var host = d.getElementById('painel'), hero = d.querySelector('.b-hero');
+  var orb = d.getElementById('orbita'), pags = d.getElementById('paginas');
+  var menu = d.getElementById('menu-entrar');
+  var reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mouse = matchMedia('(hover: hover) and (pointer: fine)');
+  var lg = matchMedia('(min-width: 1024px)');
+  var bts = [].slice.call(d.querySelectorAll('.b-orb__bt'));
+  var slugs = bts.map(function (b) { return b.dataset.slug; });
+  var atual = null, timer = null;
+  if (!reduz) orb.classList.add('b-viva');
+  // no toque o alvo não pode andar debaixo do dedo: a órbita para ao encostar
+  orb.addEventListener('pointerdown', function (ev) { if (ev.pointerType !== 'mouse') orb.classList.add('is-parada'); });
+  function art(s) { return d.getElementById('p-' + s); }
+  function rolar() {
+    var r = host.getBoundingClientRect();
+    if (!lg.matches || r.top < 64 || r.top > innerHeight * 0.7) host.scrollIntoView({ behavior: reduz ? 'auto' : 'smooth', block: 'start' });
+  }
+  function abrir(s, o) {
+    o = o || {};
+    var a = art(s); if (!a) return;
+    if (atual !== s) {
+      if (atual) pags.appendChild(art(atual));
+      host.appendChild(a); atual = s;
+      hero.classList.add('is-aberto'); orb.classList.add('tem-sel', 'is-parada');
+      bts.forEach(function (b) {
+        var sel = b.dataset.slug === s;
+        b.classList.toggle('is-sel', sel);
+        if (sel) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+      });
+      a.classList.remove('b-entra'); void a.offsetWidth; if (!reduz) a.classList.add('b-entra');
+      history.replaceState(null, '', '#p-' + s);
+    }
+    if (o.foco) { a.setAttribute('tabindex', '-1'); a.focus({ preventScroll: true }); }
+    if (o.rolar) rolar();
+  }
+  function fechar() {
+    if (!atual) return;
+    var s = atual;
+    pags.appendChild(art(s)); atual = null;
+    hero.classList.remove('is-aberto'); orb.classList.remove('tem-sel', 'is-parada');
+    bts.forEach(function (b) { b.classList.remove('is-sel'); b.removeAttribute('aria-current'); });
+    history.replaceState(null, '', location.pathname + location.search);
+    var b = bts[slugs.indexOf(s)]; if (b) b.focus({ preventScroll: true });
+  }
+  bts.forEach(function (b) {
+    b.addEventListener('mouseenter', function () {
+      if (!mouse.matches) return;
+      clearTimeout(timer); timer = setTimeout(function () { abrir(b.dataset.slug); }, 160);
+    });
+    b.addEventListener('mouseleave', function () { clearTimeout(timer); });
+    b.addEventListener('click', function (ev) {
+      ev.preventDefault(); clearTimeout(timer);
+      abrir(b.dataset.slug, { rolar: true, foco: ev.detail === 0 });
+    });
+  });
+  [].forEach.call(d.querySelectorAll('.b-indice a'), function (a) {
+    a.addEventListener('click', function (ev) { ev.preventDefault(); abrir(a.dataset.slug, { rolar: true, foco: true }); });
+  });
+  host.addEventListener('click', function (ev) {
+    var t = ev.target.closest('button'); if (!t) return;
+    if (t.hasAttribute('data-fechar')) { fechar(); return; }
+    if (t.dataset.passo) {
+      var i = (slugs.indexOf(atual) + Number(t.dataset.passo) + slugs.length) % slugs.length;
+      abrir(slugs[i]);
+      var mesmo = host.querySelector('[data-passo="' + t.dataset.passo + '"]'); if (mesmo) mesmo.focus({ preventScroll: true });
+      return;
+    }
+    if (t.dataset.video) {   // o vídeo só carrega no clique
+      var m = t.closest('.cf-midia'), img = m.querySelector(':scope > img'), v = d.createElement('video');
+      v.src = t.dataset.video; v.controls = true; v.playsInline = true; v.autoplay = true; v.poster = img.src;
+      v.setAttribute('aria-label', t.getAttribute('aria-label'));
+      m.replaceChild(v, img); m.classList.add('cf-midia--sem-funde');
+      [].forEach.call(m.querySelectorAll('.cf-play, .b-rotulo, .b-base, .b-mini'), function (x) { x.remove(); });
+      v.focus();
+    }
+  });
+  d.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Escape') return;
+    if (menu.open) { menu.open = false; menu.querySelector('summary').focus(); return; }
+    fechar();
+  });
+  d.addEventListener('click', function (ev) { if (menu.open && !menu.contains(ev.target)) menu.open = false; });
+  [].forEach.call(d.querySelectorAll('[data-abre-entrar]'), function (a) {
+    a.addEventListener('click', function (ev) {
+      ev.preventDefault(); ev.stopPropagation(); menu.open = true;
+      scrollTo({ top: 0, behavior: reduz ? 'auto' : 'smooth' }); menu.querySelector('summary').focus({ preventScroll: true });
+    });
+  });
+  var h = location.hash.match(/^#p-([a-z]+)$/);
+  if (h && slugs.indexOf(h[1]) > -1) abrir(h[1]);
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('is-visto'); io.unobserve(x.target); } }); }, { rootMargin: '0px 0px -10% 0px' });
+    [].forEach.call(d.querySelectorAll('.cf-revela'), function (x) { io.observe(x); });
+  } else { [].forEach.call(d.querySelectorAll('.cf-revela'), function (x) { x.classList.add('is-visto'); }); }
+})();
+
+</script>
+</body>
+</html>

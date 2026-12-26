@@ -40,7 +40,7 @@ A `privacidade/index.html` afirma que o site não carrega analytics, pixel, font
   do JSON-LD batem com ele; todo `https://<sub>.corpfy.com/logar` usa só `fada condominio
   baterponto atendeaqui vendeaqui acompanhaobra hospedagem tv`; CNAME proibido até liberar; copy.
 - `seo.yml` → `.github/scripts/seo.py`: title ≤ 60, description ≤ 155, um `<h1>`, canonical
-  `https://www.corpfy.com/`, `og:*`, JSON-LD com `Organization` + `ItemList` de 10 produtos (`N_PRODUTOS`) +
+  `https://www.corpfy.com/`, `og:*`, JSON-LD com `Organization` + `ItemList` com um item por página de produto do HTML (`<article class="prod" id="p-<slug>">`; nada de número cravado desde 26/12/2026) e `numberOfItems` igual +
   `FAQPage` (cada pergunta tem de existir no texto visível), `llms.txt`, todo arquivo local
   referenciado existe em disco (inclusive og:image e logo do JSON-LD), sitemap gerado.
   Rode na mão: `python3 .github/scripts/seo.py --check`.
@@ -57,40 +57,44 @@ veracidade: frase nova sem fonte não entra. Eles vivem SÓ no `tools/home/` (te
 `fada.corpfy.com`, com `beleza.corpfy.com` no ar como espelho sem 301) só diz a frase do cartão;
 os projetos sob medida são "projetos sob medida da Fada", sem detalhar. Slug interno segue `beleza`
 (`mk-beleza`, `p-beleza`, `t-beleza`, `assets/marcas/beleza.svg`); o Seevia só diz o que o roadmap do app dá como feito.
-**Sistema da Escola** (18/12/2026, insumos da sessão Site escola): regras do `BRIEFING.md` do repo `sistemadaescola-site` mandam — sem selo de estágio (`st=None`: sem selo, sem linha "Situação", fora das trilhas), sem ano (nem na linha do tempo do `llms.txt`, nem em contagem de "lançados em 2026" — a sala de controle mostra só produtos e motor), sem preço ("Orçado no WhatsApp"), mini-telas só portão/chamada/boletim (nada de boleto, foto de aluno, contagem de presentes ou GPS). Entrar = `app.sistemadaescola.com.br/logar` (domínio próprio; não é `*.corpfy.com`, então o guarda não o cobre). Produto novo: o motor do fecho usa `nomes.length` (antes eram 9 cravados no JS).
+**Sistema da Escola** (18/12/2026, insumos da sessão Site escola): regras do `BRIEFING.md` do repo `sistemadaescola-site` mandam — sem selo de estágio (`st=None`: sem selo, sem linha "Situação", fora das trilhas), sem ano (nem na linha do tempo do `llms.txt`, nem em contagem de "lançados em 2026" — a sala de controle mostra só produtos e motor), sem preço ("Orçado no WhatsApp"), nada de boleto, contagem de presentes ou GPS. Foto: só imagem GERADA que www.sistemadaescola.com.br já publica (as crianças do "Colégio Exemplo"), nunca aluno ou escola real; a foto vem da constante `FOTO_ESCOLA` do `build.py`. Entrar = `app.sistemadaescola.com.br/logar` (domínio próprio; não é `*.corpfy.com`, então o guarda não o cobre). Produto novo: título, h1, contagens, catálogo, FAQ e JSON-LD saem de `len(P)`; é só acrescentar o dict em P (e o slug nos públicos de `FILTROS` que fizer sentido).
 Mudou um produto? Atualize o cartão, o `ItemList` do JSON-LD e o `llms.txt` juntos.
 
-## Estrutura da página (`index.html`, "Vitrine viva" + fecho do Manifesto, 05/12/2026)
-⚠️ **O `index.html` é GERADO**: edite `tools/home/template.html` (HTML/CSS/JS) e
-`tools/home/build.py` (produtos, mini-telas, FAQ, JSON-LD, links) e rode
+## Estrutura da página (`index.html`, "Guiado", proposta E aprovada pelo Rodrigo em 26/12/2026)
+⚠️ **O `index.html` é GERADO**: edite `tools/home/template.html` (HTML/CSS/JS), `tools/home/build.py`
+(produtos `P`, públicos `FILTROS`, FAQ, JSON-LD, links) e `tools/home/imagens.py` (fotos), e rode
 `python3 tools/home/build.py`. Editar o `index.html` à mão = perder na próxima geração.
-`tools/` não é publicado (`_config.yml`) nem entra no `seo.py`. Tema escuro só (sem botão de tema).
+`tools/` não é publicado (`_config.yml`) nem entra no `seo.py`. Tema escuro só. Sistema visual = `tools/propostas/home-v2/sistema.css`
+(tokens `--cf-*`), copiado no template só com as peças usadas. Decisão, parecer e protótipo: `tools/propostas/home-v2/`.
 
-Ordem: `header.topo` → `#inicio` → `#janelas` → `#trilhas` → `#como` → `#proximo` → `#duvidas` →
-`#manifesto` → `#motor` → `footer.rp` (com `nav#entrar`).
-- **Header:** logo 08e (`s/img/corpfy-logo-negativo.svg`), nav (desktop), **Entrar** =
-  `<details class="em">` com os 8 `/logar` + Seevia (Google Play), WhatsApp.
-- **`#inicio`:** H1 único "Nove produtos, nove janelas. Escolha a sua." + 2 caminhos (Entrar / WhatsApp).
-  "Entrar no meu produto" (`data-abre-entrar`) abre o menu Entrar do topo; sem JS vai para `#entrar` no rodapé.
-- **`#janelas`:** "sala de controle" (9 · 1 · 8 · set 2012 + relógio local), filtro "Para quem é"
-  (barra presa sob o topo; no celular, linha única que rola de lado). A lista `FILTROS` do `build.py` manda:
-  ordem de cada público (o 1º vira a janela grande), contagem do chip e `data-pub`. Filtrar ESCONDE (`hidden`)
-  e reordena o DOM (ordem visual = Tab), anima (FLIP, só sem movimento reduzido), rola até o resultado se ele
-  estiver abaixo de 55% da tela ou já tiver passado, e grava `?para=<público>` (replaceState; canonical segue `/`).
-  Com 3 produtos, no desktop, a grade vira 8+4 (`.mosaico.tres`). "Todos" segue a ordem de P (Fada grande). 9 `article.jan#p-<slug>`
-  com mini-telas ILUSTRATIVAS (dados de exemplo, selo "ilustração") que trocam a cada 7 s.
-  Troca = regra GLOBAL (`@keyframes troca`): quadro opaco com corte seco de `visibility` (só um quadro na
-  tela por vez, sem fantasma) e o miolo apaga/acende 0,5 s em volta do corte (`miolo`). Sem ruído/scanline.
-  Selo no topo à direita nas 9, também no celular (a barra de título reserva `--ilu`); piso de texto `--piso`
-  (8 px numa tela de 170 px). Cada designer tem seu bloco de CSS (`designer1/2/3`) e de HTML no `build.py`.
-  Clicar abre a **gaveta** (`<dialog>`) com descrição, ficha e Conhecer/WhatsApp/Entrar; sem JS
-  a `.info` aparece embaixo de cada janela. `#p-<slug>` na URL abre a gaveta daquele produto
-  (`?para=condominio#p-seevia` filtra e abre; a gaveta anda só entre os filtrados, "Produto 2 de 5").
-- **`#trilhas`:** Em piloto (reservarhospedagem) · Novo (Fada) · No ar (7).
-- **`#manifesto` + `#motor`** (fecho trazido da versão Manifesto): 3 frases-manifesto com ponto
-  verde e, em seguida, seção de 280vh com palco sticky em SVG: 9 pontos verdes se juntam no núcleo
-  e os 9 produtos entram em 3 órbitas, sob "UM MOTOR.". Fonte condensada "Manifesto" embutida
-  (woff2 base64, ~12 KB). **Movimento reduzido e headless/robô (`navigator.webdriver`) = quadro
-  final parado e seção com altura normal (`.motor--parado`)**; `?anim` força o caminho de usuário
-  no headless e `?anim&ir=0.5` rola até essa fração do fecho (para print).
+Ordem: `header.topo` → `#inicio` (h1 + pergunta + cartões + `#painel-entrar`) → índice "Por negócio" (só sem JS) →
+`#escolhido` (só com JS) → `#pool` (as páginas de produto) → `#todos` (catálogo) → `#duvidas` → fecho → `footer.rp` (com `nav#entrar`).
+- **Header:** logo, nav (Qual é o seu negócio? · Ver todos · Dúvidas · Blog, só no desktop), **Entrar** =
+  `<details class="em">` com um destino por produto de P (rótulo e linha de baixo de `acesso(p)`), WhatsApp. Depois de
+  uma escolha, o WhatsApp do topo passa a levar a mensagem do produto principal ("WhatsApp · Sistema da Escola").
+- **`#inicio`:** h1 único = "Dez produtos de software sobre um motor" (capa do PDF; o número é `len(P)` por extenso), lede,
+  e a pergunta "Qual é o seu negócio?" (h2) sobre os cartões: um por público de `FILTROS` (foto, até 3 ícones, nomes), mais
+  "Já sou cliente" (abre `#painel-entrar` com os acessos; Esc fecha) e "Ver todos". Os 3 primeiros cartões carregam já
+  (o 1º com `fetchpriority="high"`); o resto é `loading="lazy"`.
+- **Escolha (JS):** cartão/chip `data-para` → `?para=<chave>` (replaceState; canonical segue `/`); `?p=<slug>` e `#p-<slug>`
+  abrem um produto só. A escolha MOVE os `article.prod` do `#pool` para `#escolhido`: o 1º slug do público = página grande
+  (com demos), o 2º e o 3º = "Também para …" compactos, os demais = links "Também:". No celular aparece a barra fixa de
+  WhatsApp do produto principal. Foco vai para o título da escolha. Chaves antigas de `?para=` seguem valendo.
+- **Sem JS:** tudo aparece em ordem (cartões → painel Entrar → índice "Por negócio" → as páginas de produto → catálogo).
+  O `#pool` só some com `html.js`; nenhum texto de produto depende de JS.
+- **Página de produto** (formato do PDF): foto com tinta da cor do produto, selo de categoria, mini-foto, play (vídeo dos
+  nossos domínios só carrega no clique; YouTube é link para fora, sem iframe), ícone, nome, "Para quem", selo de estado
+  (Sistema da Escola sem selo), manchete, parágrafo e itens 01–04 do PDF, preço e WhatsApp | Site | Entrar.
+  Campos opcionais em P: `manchete`, `lede`, `itens`, `foto`, `foco`, `mini`, `video`, `demos`, `acesso_rot`/`acesso_sub`
+  (ex.: Seevia = "Baixar" / "Google Play"; padrão "Entrar" + host).
+- **Fotos:** originais em `tools/propostas/home-v2/midia/` (e `FOTO_ESCOLA`); o `imagens.py` gera WebP q75 em
+  `s/img/home/<nome>-<largura>.webp` (480/800/1200, sem ampliar), toda `<img>` com `width`/`height`, e apaga o que não
+  for mais usado. Fora da escolha, as fotos do `#pool` pedem a menor variante (`sizes="1px"`, a mesma do catálogo) e o
+  `sizes` real volta quando a página aparece — sem isso o Chrome baixava as de 1200 px escondidas.
+- **`#todos`:** um cartão por produto (foto, ícone, categoria, descrição, WhatsApp e acesso). **`#duvidas`:** `<details>`
+  com o mesmo texto do `FAQPage`. Fecho: "Não sabe qual produto serve para você?" + WhatsApp geral.
+- **Rodapé:** acessos por produto, Blog · Privacidade · Portfólio em PDF (`portfolio/corpfy-portfolio.pdf`, com `download`).
+- Movimento: só entrada suave dos cartões e da escolha; `prefers-reduced-motion` desliga tudo. Foco visível verde.
 - ⛔ O motor é genérico ("motor próprio, primeira linha em 2012"): NUNCA dizer que é o Seu Condomínio.
+- Saiu na troca: mini-telas, sala de controle, trilhas, "Como nasce", "O próximo produto", gaveta e o fecho animado do motor
+  (estão no histórico do git, commit anterior a esta home).

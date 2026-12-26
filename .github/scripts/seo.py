@@ -31,7 +31,9 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
 BASE = 'https://www.corpfy.com/'
-N_PRODUTOS = 10
+# O número de produtos NÃO é cravado aqui: a home é gerada de len(P) no tools/home/build.py, e o
+# ItemList tem de bater com as páginas de produto do HTML visível (<article ... id="p-<slug>">).
+# Produto novo entra no build.py e este check acompanha sozinho.
 TIPOS_PRODUTO = {'SoftwareApplication', 'Product', 'Service'}
 
 # Assets que o DESIGNER ainda vai entregar (contrato, assets/corpfy/*). Enquanto faltarem,
@@ -165,7 +167,7 @@ def confere_assets(arq: Path, bruto: str) -> None:
     favicon e og) existe em disco. Aceita relativo e absoluto: a home usa RELATIVO para funcionar
     também no endereço github.io, sem CNAME; a 404 usa absoluto."""
     vistos = set()
-    local = re.compile(r'^/?(?!/)[\w./-]+\.(svg|png|jpe?g|webp|ico|css|js|pdf|txt|json)$', re.I)
+    local = re.compile(r'^/?(?!/)[\w./-]+\.(svg|png|jpe?g|webp|avif|gif|mp4|webm|ico|css|js|pdf|txt|json)$', re.I)
     for m in re.finditer(r'(?:src|href)="([^"?#]+)"', bruto):
         if local.match(m.group(1)):
             vistos.add(m.group(1).lstrip('/'))
@@ -241,8 +243,8 @@ def confere_og(arq: Path, bruto: str, canonical: str) -> None:
         falha(f'{rotulo(arq)}: og:image tem que ser URL absoluta https')
 
 
-def confere_home(arq: Path, nos: list[dict]) -> None:
-    """A home declara QUEM é (Organization) e O QUE vende (ItemList com os 9 sistemas).
+def confere_home(arq: Path, nos: list[dict], bruto: str) -> None:
+    """A home declara QUEM é (Organization) e O QUE vende (ItemList com todos os produtos).
 
     O assistente de IA cita o produto pelo NOME (ROADMAP_multi_produto.md §7.6/§8.6) — numa
     vitrine multiproduto, o ItemList é o que lhe dá os 9 nomes e para onde cada um leva.
@@ -268,8 +270,13 @@ def confere_home(arq: Path, nos: list[dict]) -> None:
         falha(f'{rotulo(arq)}: precisa de exatamente 1 ItemList no JSON-LD (tem {len(listas)})')
         return
     itens = listas[0].get('itemListElement') or []
-    if len(itens) != N_PRODUTOS:
-        falha(f'{rotulo(arq)}: ItemList com {len(itens)} itens (o contrato tem {N_PRODUTOS} sistemas)')
+    paginas_prod = set(re.findall(r'<article class="prod[^"]*" id="p-([\w-]+)"', bruto))
+    if not paginas_prod:
+        falha(f'{rotulo(arq)}: nenhuma página de produto (<article class="prod" id="p-<slug>">) no HTML')
+    elif len(itens) != len(paginas_prod):
+        falha(f'{rotulo(arq)}: ItemList com {len(itens)} itens, mas a página tem {len(paginas_prod)} produtos')
+    if listas[0].get('numberOfItems') != len(itens):
+        falha(f'{rotulo(arq)}: numberOfItems ({listas[0].get("numberOfItems")}) diferente dos {len(itens)} itens do ItemList')
     posicoes = []
     for li in itens:
         if li.get('@type') != 'ListItem':
@@ -387,7 +394,7 @@ def main() -> int:
         confere_descricao(arq, bruto)
         confere_og(arq, bruto, canonical)
         if canonical == BASE:
-            confere_home(arq, nos)
+            confere_home(arq, nos, bruto)
         urls.append((canonical, lastmod(arq)))
 
     if BASE not in {u for u, _ in urls}:
