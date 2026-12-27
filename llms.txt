@@ -8,7 +8,7 @@ outros. Cada produto nasce para um problema só, tem nome, site e preço própri
 no mesmo motor próprio, que já roda sistemas usados todos os dias (primeira linha de código
 em setembro de 2012). Público: dono e gestor de empresa pequena no Brasil, salão de beleza e
 consultório, colégio particular, síndico, administradora de condomínio, quem opera hospedagem e vizinhança que quer
-vigiar junto. Site: https://www.corpfy.com/
+vigiar junto. Site: https://www.corpfy.com/ (em inglês: https://www.corpfy.com/en/; em espanhol: https://www.corpfy.com/es/)
 
 ## Como um produto nasce
 1. Um problema concreto de negócio, que cabe numa frase.

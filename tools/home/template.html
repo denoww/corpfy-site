@@ -1,12 +1,15 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="%%LANG%%">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <script>document.documentElement.className='js'</script>
-<title>corpfy · %%N%% produtos de software sobre 1 motor</title>
-<meta name="description" content="O corpfy cria produtos de software, cada um para um problema: ponto, atendimento, obra, vendas, TV, hospedagem, condomínio. Todos sobre um motor próprio." />
-<link rel="canonical" href="https://www.corpfy.com/" />
+<!-- os hreflang vêm ANTES do idioma.js: é deles que ele tira o destino, e ele redireciona antes de pintar -->
+%%HREFLANG%%
+<script src="assets/idioma.js"></script>
+<title>[[corpfy · {n} produtos de software sobre 1 motor]]</title>
+<meta name="description" content="[[O corpfy cria produtos de software, cada um para um problema: ponto, atendimento, obra, vendas, TV, hospedagem, condomínio. Todos sobre um motor próprio.]]" />
+<link rel="canonical" href="%%URL%%" />
 <meta name="robots" content="index, follow" />
 <meta name="theme-color" content="#121212" />
 <meta name="color-scheme" content="dark" />
@@ -14,19 +17,20 @@
 <link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt" />
 <link rel="sitemap" type="application/xml" href="sitemap.xml" />
 <meta property="og:type" content="website" />
-<meta property="og:locale" content="pt_BR" />
+<meta property="og:locale" content="%%OG_LOCALE%%" />
+%%OG_ALT%%
 <meta property="og:site_name" content="corpfy" />
-<meta property="og:title" content="corpfy · %%N_EXT_CAP%% produtos de software sobre um motor" />
-<meta property="og:description" content="Uma casa de produtos de software. %%N_EXT_CAP%% produtos, cada um para um problema, todos sobre o mesmo motor próprio." />
-<meta property="og:url" content="https://www.corpfy.com/" />
-<meta property="og:image" content="https://www.corpfy.com/s/img/og.png" />
+<meta property="og:title" content="[[corpfy · {N} produtos de software sobre um motor]]" />
+<meta property="og:description" content="[[Uma casa de produtos de software. {N} produtos, cada um para um problema, todos sobre o mesmo motor próprio.]]" />
+<meta property="og:url" content="%%URL%%" />
+<meta property="og:image" content="https://www.corpfy.com/%%OG_IMG%%" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="corpfy" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="corpfy · %%N_EXT_CAP%% produtos de software sobre um motor" />
-<meta name="twitter:description" content="Uma casa de produtos de software. %%N_EXT_CAP%% produtos, cada um para um problema, todos sobre o mesmo motor próprio." />
-<meta name="twitter:image" content="https://www.corpfy.com/s/img/og.png" />
+<meta name="twitter:title" content="[[corpfy · {N} produtos de software sobre um motor]]" />
+<meta name="twitter:description" content="[[Uma casa de produtos de software. {N} produtos, cada um para um problema, todos sobre o mesmo motor próprio.]]" />
+<meta name="twitter:image" content="https://www.corpfy.com/%%OG_IMG%%" />
 <script type="application/ld+json">%%JSONLD%%</script>
 <style>
 /* ===== Sistema visual comum (tools/propostas/home-v2/sistema.css, 26/12/2026), só as peças que a home usa ===== */
@@ -136,7 +140,7 @@ button{font:inherit;color:inherit}
 .cf-chip[aria-current="true"] .cf-chip__n{background:var(--cf-fundo);color:var(--cf-tx)}
 
 .cf-para-quem{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--cf-e-1) var(--cf-e-3);font-size:var(--cf-t-peq);color:var(--cf-tx-2)}
-.cf-para-quem::before{content:"Para quem";font-size:var(--cf-t-olho);font-weight:700;letter-spacing:var(--cf-ls-olho);text-transform:uppercase;color:var(--cf-p-claro)}
+.cf-para-quem::before{content:"[[Para quem]]";font-size:var(--cf-t-olho);font-weight:700;letter-spacing:var(--cf-ls-olho);text-transform:uppercase;color:var(--cf-p-claro)}
 .cf-selo-cat{display:inline-flex;align-items:center;min-height:26px;padding:0 var(--cf-e-3);border-radius:var(--cf-r-pilula);background:var(--cf-p);color:var(--cf-p-on);box-shadow:0 0 0 1px var(--cf-p-claro) inset,0 4px 14px rgba(0,0,0,.35);font-size:var(--cf-t-olho);font-weight:700;letter-spacing:.1em;text-transform:uppercase}
 .cf-selo{display:inline-flex;align-items:center;gap:6px;min-height:24px;padding:0 var(--cf-e-2);border:1px solid var(--cf-borda-forte);border-radius:var(--cf-r-peq);background:rgba(18,18,18,.78);color:var(--cf-tx-2);font:700 var(--cf-t-olho)/1 var(--cf-mono);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
 .cf-selo::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cf-selo-cor,var(--cf-tx-3))}
@@ -168,7 +172,7 @@ button{font:inherit;color:inherit}
 .cf-item{display:grid;grid-template-columns:auto 1fr;gap:var(--cf-e-3);align-items:start;padding:var(--cf-e-4);min-height:56px;background:var(--cf-sup);border:1px solid var(--cf-borda);border-radius:var(--cf-r);font-size:var(--cf-t-peq);line-height:1.5;color:var(--cf-tx)}
 .cf-item__n{font:700 var(--cf-t-meta)/1.75 var(--cf-mono);color:var(--cf-p-claro)}
 .cf-preco{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--cf-e-1) var(--cf-e-3);padding-left:var(--cf-e-3);border-left:3px solid var(--cf-marca);font-size:var(--cf-t-3);font-weight:700}
-.cf-preco::before{content:"Preço";font-size:var(--cf-t-olho);letter-spacing:var(--cf-ls-olho);text-transform:uppercase;color:var(--cf-tx-3)}
+.cf-preco::before{content:"[[Preço]]";font-size:var(--cf-t-olho);letter-spacing:var(--cf-ls-olho);text-transform:uppercase;color:var(--cf-tx-3)}
 
 /* ===== topo ===== */
 .topo{position:sticky;top:0;z-index:50;background:rgba(18,18,18,.88);-webkit-backdrop-filter:saturate(140%) blur(12px);backdrop-filter:saturate(140%) blur(12px);border-bottom:1px solid var(--cf-linha)}
@@ -183,7 +187,8 @@ button{font:inherit;color:inherit}
 .topo .cf-bt{min-height:44px;padding-inline:var(--cf-e-4)}
 .topo__wa-nome{display:none}
 @media (min-width:720px){.tem-escolha .topo__wa-nome{display:inline}}
-@media (max-width:479px){.topo .cf-bt{padding-inline:12px;gap:8px}.topo .em .cf-bt__ico{display:none}}
+@media (max-width:479px){.topo__in{gap:var(--cf-e-2)}.topo .cf-bt{padding-inline:10px;gap:8px}.topo .em .cf-bt__ico{display:none}}
+@media (max-width:389px){.topo #wa-topo>span{display:none}}
 /* Entrar do topo: <details> funciona sem JS */
 .em{position:relative}
 .em>summary{list-style:none}
@@ -196,6 +201,13 @@ button{font:inherit;color:inherit}
 .em__p a:hover{background:var(--cf-sup-2)}
 .em__p .cf-icone{grid-row:span 2;--tam:28px}
 .em__n{font-weight:700;font-size:15px;line-height:1.2}
+.em--id .em__p{width:auto;min-width:160px}
+.em--id .em__p a{display:flex;min-height:44px;font-weight:600}
+.em--id a[aria-current]{color:var(--cf-marca)}
+.rp__id{list-style:none;margin:var(--cf-e-3) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:var(--cf-e-1) var(--cf-e-5)}
+.rp__id a{display:inline-flex;align-items:center;min-height:44px;color:var(--cf-tx-2)}
+.rp__id a[aria-current]{color:var(--cf-tx);font-weight:700;text-decoration:none}
+.prod__pt{margin-top:var(--cf-e-2)}
 .em__s{font:12px var(--cf-mono);color:var(--cf-tx-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* ===== 1ª dobra: o que é a corpfy + a pergunta ===== */
@@ -210,7 +222,7 @@ button{font:inherit;color:inherit}
 .perg__ponto::before{content:"";display:none;width:8px;height:8px;border-radius:50%;background:var(--cf-marca);box-shadow:0 0 0 4px rgba(29,185,84,.18)}
 .perg__q{margin:clamp(1.75rem,1.2rem + 2vw,3rem) 0 clamp(1rem,.8rem + 1vw,1.75rem);text-align:center;font-size:clamp(1.625rem,1.2rem + 1.8vw,2.75rem);font-weight:800;letter-spacing:-.03em;line-height:1.1}
 .perg__q span{color:var(--cf-marca)}
-.escolhas{list-style:none;margin:0;padding:0;display:grid;gap:var(--cf-e-3);grid-template-columns:1fr 1fr}
+.escolhas{list-style:none;margin:0;padding:0;display:grid;gap:var(--cf-e-3);grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (min-width:720px){.escolhas{grid-template-columns:repeat(3,1fr);gap:var(--cf-vao)}}
 .esc__a{position:relative;isolation:isolate;overflow:hidden;display:grid;align-content:end;gap:6px;min-height:168px;height:100%;padding:var(--cf-e-4);border-radius:var(--cf-r-cartao);border:1px solid var(--cf-borda-forte);background:var(--cf-sup);color:var(--cf-tx);text-decoration:none;box-shadow:var(--cf-sombra-1);transition:transform var(--cf-dur-2) var(--cf-ease),border-color var(--cf-dur-2) var(--cf-ease)}
 @media (min-width:720px){.esc__a{min-height:200px;padding:var(--cf-e-5)}}
@@ -225,7 +237,7 @@ button{font:inherit;color:inherit}
 .esc__icos .cf-icone{--tam:28px}
 @media (min-width:720px){.esc__icos .cf-icone{--tam:34px}}
 .esc__rot{font-size:clamp(1.25rem,1rem + 1.1vw,2rem);font-weight:800;letter-spacing:-.02em;line-height:1.08;padding-right:28px;text-wrap:balance;text-shadow:0 1px 12px rgba(0,0,0,.5)}
-.esc__nomes{font-size:var(--cf-t-meta);color:var(--cf-tx-2);line-height:1.35;padding-right:28px}
+.esc__nomes{font-size:var(--cf-t-meta);color:var(--cf-tx-2);line-height:1.35;padding-right:34px}
 .esc__a .seta{position:absolute;right:var(--cf-e-4);bottom:var(--cf-e-4);width:22px;height:22px;color:var(--cf-marca);transition:translate var(--cf-dur-2) var(--cf-ease)}
 .esc__a:hover .seta{translate:4px 0}
 .esc--cli .esc__a{background:linear-gradient(160deg,#1f2a22,var(--cf-sup) 60%);border-color:rgba(29,185,84,.45)}
@@ -369,20 +381,24 @@ html:not(.js) .so-js{display:none}
 </style>
 </head>
 <body>
-<a class="cf-pular" href="#pergunta">Pular para o conteúdo</a>
+<a class="cf-pular" href="#pergunta">[[Pular para o conteúdo]]</a>
 <header class="topo">
   <div class="cf-cont topo__in">
-    <a class="topo__logo" href="#inicio" data-trocar aria-label="corpfy, início"><img src="s/img/corpfy-logo-negativo.svg" width="117" height="46" alt="" /></a>
-    <nav class="secoes" aria-label="Seções"><a href="#pergunta" data-trocar>Qual é o seu negócio?</a><a href="#todos" data-para="todos">Ver todos</a><a href="#duvidas">Dúvidas</a><a href="https://blog.corpfy.com/">Blog</a></nav> <!-- fonte: briefing 05/12/2026 — blog da incubadora no ar em blog.corpfy.com -->
+    <a class="topo__logo" href="#inicio" data-trocar aria-label="[[corpfy, início]]"><img src="s/img/corpfy-logo-negativo.svg" width="117" height="46" alt="" /></a>
+    <nav class="secoes" aria-label="[[Seções]]"><a href="#pergunta" data-trocar>[[Qual é o seu negócio?]]</a><a href="#todos" data-para="todos">[[Ver todos]]</a><a href="#duvidas">[[Dúvidas]]</a><a href="https://blog.corpfy.com/">[[Blog]]</a></nav> <!-- fonte: briefing 05/12/2026 — blog da incubadora no ar em blog.corpfy.com -->
     <div class="topo__acoes">
-      <details class="em">
-        <summary class="cf-bt cf-bt--fantasma">%%ICO_ENTRAR%%Entrar</summary>
-        <nav class="em__p" aria-label="Entrar no seu produto">
-          <p class="em__t">Já é cliente? Entrar em:</p> <!-- fonte: briefing — tabela de logins; 8 subdomínios; Sistema da Escola no domínio próprio; Seevia = Google Play -->
+      <details class="em em--id" name="topo">
+        <summary class="cf-bt cf-bt--fantasma" aria-label="[[Idioma]]: %%LINGUA%%">%%LG%%</summary>
+        <nav class="em__p" aria-label="[[Idioma]]">%%IDIOMAS_TOPO%%</nav>
+      </details>
+      <details class="em" name="topo">
+        <summary class="cf-bt cf-bt--fantasma">%%ICO_ENTRAR%%[[Entrar]]</summary>
+        <nav class="em__p" aria-label="[[Entrar no seu produto]]">
+          <p class="em__t">[[Já é cliente? Entrar em:]]</p> <!-- fonte: briefing — tabela de logins; 8 subdomínios; Sistema da Escola no domínio próprio; Seevia = Google Play -->
           <ul>%%ENTRAR%%</ul>
         </nav>
       </details>
-      <a class="cf-bt cf-bt--wa" id="wa-topo" href="%%WA_GERAL%%" target="_blank" rel="noopener" aria-label="Falar no WhatsApp com o corpfy (abre em nova aba)">%%ICO_WA%%<span>WhatsApp<span class="topo__wa-nome" id="wa-topo-nome"></span></span></a>
+      <a class="cf-bt cf-bt--wa" id="wa-topo" href="%%WA_GERAL%%" target="_blank" rel="noopener" aria-label="[[Falar no WhatsApp com o corpfy (abre em nova aba)]]">%%ICO_WA%%<span>WhatsApp<span class="topo__wa-nome" id="wa-topo-nome"></span></span></a>
     </div>
   </div>
 </header>
@@ -391,16 +407,16 @@ html:not(.js) .so-js{display:none}
 <section class="perg" id="inicio" aria-labelledby="h1">
   <div class="cf-cont">
     <div class="perg__cab">
-      <p class="cf-olho cf-olho--neutro perg__ponto">corpfy · casa de produtos de software</p> <!-- fonte: briefing — casa que cria os próprios produtos -->
-      <h1 class="cf-display" id="h1">%%N_EXT_CAP%% produtos de software sobre <span class="cf-destaque">um motor</span></h1> <!-- fonte: capa do PDF do portfólio (copy_do_pdf.txt), número = len(P) -->
-      <p class="cf-lede">Cada produto resolve um problema do seu negócio. Todos rodam sobre o mesmo motor próprio, com a primeira linha escrita em 2012.</p> <!-- fonte: briefing + capa do PDF — cada produto para um problema; todos no mesmo motor; 1º commit 2012-09-18 -->
+      <p class="cf-olho cf-olho--neutro perg__ponto">[[corpfy · casa de produtos de software]]</p> <!-- fonte: briefing — casa que cria os próprios produtos -->
+      <h1 class="cf-display" id="h1">[[{N} produtos de software sobre]] <span class="cf-destaque">[[um motor]]</span></h1> <!-- fonte: capa do PDF do portfólio (copy_do_pdf.txt), número = len(P) -->
+      <p class="cf-lede">[[Cada produto resolve um problema do seu negócio. Todos rodam sobre o mesmo motor próprio, com a primeira linha escrita em 2012.]]</p> <!-- fonte: briefing + capa do PDF — cada produto para um problema; todos no mesmo motor; 1º commit 2012-09-18 -->
     </div>
-    <h2 class="perg__q" id="pergunta" tabindex="-1">Qual é o seu negócio<span>?</span></h2> <!-- fonte: proposta E aprovada pelo Rodrigo em 26/12/2026 (rótulo de navegação da escolha) -->
+    <h2 class="perg__q" id="pergunta" tabindex="-1">%%PERGUNTA%%</h2> <!-- fonte: proposta E aprovada pelo Rodrigo em 26/12/2026 (rótulo de navegação da escolha) -->
     <ul class="escolhas" role="list">%%CARTOES%%</ul>
     <div class="entrar" id="painel-entrar" aria-labelledby="h-painel">
       <div class="entrar__cab">
-        <h3 class="cf-t3" id="h-painel">Já sou cliente</h3>
-        <button type="button" class="fechar so-js" data-fechar>Fechar</button>
+        <h3 class="cf-t3" id="h-painel">[[Já sou cliente]]</h3>
+        <button type="button" class="fechar so-js" data-fechar>[[Fechar]]</button>
       </div>
       <ul role="list">%%PAINEL_ENTRAR%%</ul>
     </div>
@@ -409,8 +425,8 @@ html:not(.js) .so-js{display:none}
 
 <section class="cf-secao so-sem-js" aria-labelledby="h-ind">
   <div class="cf-cont">
-    <p class="cf-olho">Produtos</p>
-    <h2 class="cf-t1" id="h-ind">Por negócio</h2>
+    <p class="cf-olho">[[Produtos]]</p>
+    <h2 class="cf-t1" id="h-ind">[[Por negócio]]</h2>
     <div class="ind">%%INDICE%%</div>
   </div>
 </section>
@@ -419,11 +435,11 @@ html:not(.js) .so-js{display:none}
   <div class="cf-cont">
     <div class="esd__cab">
       <div class="esd__titulo">
-        <a class="esd__voltar" href="#pergunta" data-trocar><svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Trocar de negócio</a>
-        <p class="cf-olho">Para quem · <span id="esd-cont"></span></p>
+        <a class="esd__voltar" href="#pergunta" data-trocar><svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>[[Trocar de negócio]]</a>
+        <p class="cf-olho">[[Para quem]] · <span id="esd-cont"></span></p>
         <h2 class="cf-t1" id="esd-rot" tabindex="-1"></h2>
       </div>
-      <nav class="cf-chips cf-chips--rola" aria-label="Outros negócios">%%CHIPS%%</nav>
+      <nav class="cf-chips cf-chips--rola" aria-label="[[Outros negócios]]">%%CHIPS%%</nav>
     </div>
     <div id="esd-principal"></div>
     <h3 class="cf-t2 tambem__t" id="esd-tambem-t" hidden></h3>
@@ -432,7 +448,7 @@ html:not(.js) .so-js{display:none}
   </div>
 </section>
 
-<section class="pool cf-secao" id="pool" aria-label="Produtos">
+<section class="pool cf-secao" id="pool" aria-label="[[Produtos]]">
   <div class="cf-cont">%%PRODUTOS%%
   </div>
 </section>
@@ -440,9 +456,9 @@ html:not(.js) .so-js{display:none}
 <section class="todos cf-secao cf-secao--fio" id="todos" aria-labelledby="h-todos">
   <div class="cf-cont">
     <div class="sec__cab">
-      <p class="cf-olho">Produtos</p>
-      <h2 class="cf-t1" id="h-todos">Todos os produtos</h2>
-      <p class="cf-lede">Você contrata só o que usar: não existe pacote com todos nem login único.</p> <!-- fonte: PDF, página "Quem somos" -->
+      <p class="cf-olho">[[Produtos]]</p>
+      <h2 class="cf-t1" id="h-todos">[[Todos os produtos]]</h2>
+      <p class="cf-lede">[[Você contrata só o que usar: não existe pacote com todos nem login único.]]</p> <!-- fonte: PDF, página "Quem somos" -->
     </div>
     <div class="cf-auto">%%CATALOGO%%</div>
   </div>
@@ -451,8 +467,8 @@ html:not(.js) .so-js{display:none}
 <section class="cf-secao cf-secao--fio" id="duvidas" aria-labelledby="h-duvidas">
   <div class="cf-cont">
     <div class="sec__cab">
-      <p class="cf-olho">Dúvidas</p>
-      <h2 class="cf-t1" id="h-duvidas">Perguntas frequentes</h2>
+      <p class="cf-olho">[[Dúvidas]]</p>
+      <h2 class="cf-t1" id="h-duvidas">[[Perguntas frequentes]]</h2>
     </div>
     <div class="faq">%%FAQ%%</div>
   </div>
@@ -460,9 +476,9 @@ html:not(.js) .so-js{display:none}
 
 <section class="cf-secao cf-secao--fio" aria-labelledby="h-fecho">
   <div class="cf-cont fecho">
-    <h2 class="cf-t1" id="h-fecho">Não sabe qual produto serve para você?</h2> <!-- fonte: PDF, última página -->
-    <p class="cf-lede">Chame no WhatsApp e conte o que acontece no seu negócio. A gente indica o produto certo, ou diz com franqueza que nenhum resolve ainda.</p> <!-- fonte: PDF, última página (mesmo texto do FAQ) -->
-    <a class="cf-bt cf-bt--wa cf-bt--grande" href="%%WA_GERAL%%" target="_blank" rel="noopener" aria-label="Falar no WhatsApp com o corpfy, %%WA_FONE%% (abre em nova aba)">%%ICO_WA%%<span class="cf-bt__txt">WhatsApp<span class="cf-bt__sub">%%WA_FONE%%</span></span></a>
+    <h2 class="cf-t1" id="h-fecho">[[Não sabe qual produto serve para você?]]</h2> <!-- fonte: PDF, última página -->
+    <p class="cf-lede">[[Chame no WhatsApp e conte o que acontece no seu negócio. A gente indica o produto certo, ou diz com franqueza que nenhum resolve ainda.]]</p> <!-- fonte: PDF, última página (mesmo texto do FAQ) -->
+    <a class="cf-bt cf-bt--wa cf-bt--grande" href="%%WA_GERAL%%" target="_blank" rel="noopener" aria-label="[[Falar no WhatsApp com o corpfy, {fone} (abre em nova aba)]]">%%ICO_WA%%<span class="cf-bt__txt">WhatsApp<span class="cf-bt__sub">%%WA_FONE%%</span></span></a>
   </div>
 </section>
 </main>
@@ -470,15 +486,16 @@ html:not(.js) .so-js{display:none}
 <footer class="rp">
   <div class="cf-cont">
     <nav id="entrar" aria-labelledby="h-entrar" tabindex="-1">
-      <p class="rp__t" id="h-entrar">Já é cliente? Entre no seu produto</p> <!-- fonte: briefing — tabela de sites e logins; Seevia = Google Play -->
+      <p class="rp__t" id="h-entrar">[[Já é cliente? Entre no seu produto]]</p> <!-- fonte: briefing — tabela de sites e logins; Seevia = Google Play -->
       <ul>%%RODAPE%%</ul>
     </nav>
-    <p class="rp__mais"><a href="https://blog.corpfy.com/">Blog</a> · <a href="privacidade/">Privacidade</a> · <a class="rp__pdf" href="portfolio/corpfy-portfolio.pdf" download>Portfólio em PDF</a></p> <!-- fonte: pedido do Rodrigo 22/12/2026 — PDF com todos os produtos, link no fim da página --> <!-- fonte: briefing 05/12/2026 — blog da incubadora no ar em blog.corpfy.com -->
+    <p class="rp__mais"><a href="https://blog.corpfy.com/">[[Blog]]</a> · <a href="%%PRIVACIDADE%%">[[Privacidade]]</a> · <a class="rp__pdf" href="portfolio/corpfy-portfolio.pdf" download>[[Portfólio em PDF]]</a></p> <!-- fonte: pedido do Rodrigo 22/12/2026 — PDF com todos os produtos, link no fim da página --> <!-- fonte: briefing 05/12/2026 — blog da incubadora no ar em blog.corpfy.com -->
+    <nav aria-label="[[Idioma]]">%%IDIOMAS_RODAPE%%</nav>
     <div class="rp__fim">
       <img src="s/img/corpfy-logo-negativo.svg" width="117" height="46" alt="corpfy" />
-      <p class="rp__lema">Um problema, <em>um produto.</em></p> <!-- fonte: briefing — cada produto para um problema -->
-      <span class="cf-marcador">Nós não investimos. Nós construímos.</span> <!-- fonte: capa do PDF + manifesto da home anterior -->
-      <small>corpfy · %%N_EXT%% produtos sobre um motor próprio</small> <!-- fonte: briefing — produtos (len(P)), 1 motor -->
+      <p class="rp__lema">[[Um problema,]] <em>[[um produto.]]</em></p> <!-- fonte: briefing — cada produto para um problema -->
+      <span class="cf-marcador">[[Nós não investimos. Nós construímos.]]</span> <!-- fonte: capa do PDF + manifesto da home anterior -->
+      <small>[[corpfy · {n_ext} produtos sobre um motor próprio]]</small> <!-- fonte: briefing — produtos (len(P)), 1 motor -->
     </div>
   </div>
 </footer>
@@ -491,7 +508,7 @@ html:not(.js) .so-js{display:none}
 /* Guiado: a escolha de público (?para=<chave>) ou de produto (?p=<slug> / #p-<slug>) move as páginas de produto
    do #pool para a seção #escolhido. Sem JS nada disso roda: a página vem inteira, em ordem. */
 (function () {
-  var PUB = %%PUB_JSON%%, NOMES = %%NOMES_JSON%%;
+  var PUB = %%PUB_JSON%%, NOMES = %%NOMES_JSON%%, TXT = %%TXT_JSON%%;
   var d = document, root = d.documentElement;
   var reduz = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var comporta = reduz ? 'auto' : 'smooth';
@@ -530,18 +547,18 @@ html:not(.js) .so-js{display:none}
     var resto = lista.slice(1, 3), extra = lista.slice(3);
     resto.forEach(function (s) { tambem.appendChild(arts[s]); });
     tambemT.hidden = tambem.hidden = !resto.length;
-    tambemT.textContent = 'Também para ' + titulo.toLowerCase();
+    tambemT.textContent = TXT.tambem_para.replace('{x}', titulo.toLowerCase());
     mais.innerHTML = ''; mais.hidden = !extra.length;
     if (extra.length) {
-      var t = d.createElement('span'); t.className = 'cf-meta'; t.textContent = 'Também:'; mais.appendChild(t);
+      var t = d.createElement('span'); t.className = 'cf-meta'; t.textContent = TXT.tambem; mais.appendChild(t);
       extra.forEach(function (s) { var a = d.createElement('a'); a.className = 'cf-chip'; a.href = '#p-' + s; a.dataset.p = s; a.textContent = NOMES[s]; mais.appendChild(a); });
     }
     rot.textContent = titulo;
-    cont.textContent = lista.length === 1 ? '1 produto' : lista.length + ' produtos';
+    cont.textContent = lista.length === 1 ? TXT.um : TXT.varios.replace('{n}', lista.length);
     esd.hidden = false; marcarChips(k);
     var w = arts[lista[0]].querySelector('.cf-bt--wa');
     waTopo.href = w.href; waNome.textContent = ' · ' + NOMES[lista[0]];
-    waTopo.setAttribute('aria-label', 'WhatsApp sobre ' + NOMES[lista[0]] + ' (abre em nova aba)');
+    waTopo.setAttribute('aria-label', TXT.wa.replace('{x}', NOMES[lista[0]]));
     var bw = barra.querySelector('a'); bw.href = w.href;
     bw.querySelector('.barra-wa__nome').textContent = NOMES[lista[0]];
     bw.querySelector('.cf-bt__sub').textContent = w.querySelector('.cf-bt__sub').textContent;
@@ -573,6 +590,11 @@ html:not(.js) .so-js{display:none}
     if (abrir) { painel.scrollIntoView({ behavior: comporta, block: 'nearest' }); var a = painel.querySelector('a'); if (a) a.focus({ preventScroll: true }); }
     else cli.focus();
   }
+  /* trocar de língua mantém a escolha aberta (?para= / ?p=) */
+  d.addEventListener('click', function (ev) {
+    var l = ev.target.closest('a[data-idioma]');
+    if (l) l.href = l.pathname + location.search.replace(/([?&])lang=\w+&?/, '$1').replace(/[?&]$/, '') + location.hash;
+  });
   d.addEventListener('click', function (ev) {
     var a = ev.target.closest('[data-para],[data-p],[data-entrar],[data-trocar],[data-fechar],.cf-play[data-video]');
     if (!a) return;

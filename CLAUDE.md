@@ -1,6 +1,6 @@
 # corpfy-site — playbook
 
-Vitrine multiproduto **www.corpfy.com**: uma página só (pt-BR), estática, no GitHub Pages
+Vitrine multiproduto **www.corpfy.com**: uma página só, em três línguas (pt na raiz, `/en/` e `/es/`), estática, no GitHub Pages
 (`denoww/corpfy-site`). O lead entende em 5 s o que é, acha o produto dele e chama no WhatsApp,
 ou clica Entrar se já é cliente. Contrato de origem: 04/12/2026 (9 cartões, tokens `--cf-*`). **10 produtos desde 18/12/2026** (entrou o Sistema da Escola).
 
@@ -21,6 +21,21 @@ do domínio; numa URL funda (`/a/b/c`) o logo some (`onerror`), mas a página e 
 A `404.html` não é indexada, mas os links dela são seguidos (`follow`): o crawler reencontra as páginas boas.
 A `privacidade/index.html` afirma que o site não carrega analytics, pixel, fonte nem script de terceiro
 (conferido em 09/12/2026): no dia em que entrar GA4 ou similar, ela muda NO MESMO COMMIT.
+
+## Idiomas (27/12/2026, pedido do Rodrigo: abrir na língua do aparelho)
+- **O português é a fonte.** `build.py` gera `index.html`, `en/index.html` e `es/index.html`. No template, texto vai entre
+  `[[...]]`; no `build.py`, por `T('...')`. A tradução fica em `tools/home/idiomas.py`, com a frase em português como chave:
+  **frase nova ou mudada sem tradução derruba o build** e ele lista o que falta. Inglês dos EUA, espanhol da Colômbia com "tú",
+  termos do glossário do ERP (`config/i18n/glossario/`). fr/it só quando o Rodrigo liberar.
+- **`assets/idioma.js`** (molde do baterponto-site), síncrono no `<head>`, DEPOIS dos `<link hreflang>`. Ordem: `?lang=xx` >
+  escolha gravada (`localStorage` `cf_idioma`; aí não redireciona) > `navigator.languages` > en. Robô nunca é redirecionado.
+  Seletor no topo e no rodapé (`data-idioma`), que mantém `?para=`/`?p=`.
+- SEO: canonical para a própria página, hreflang recíproco nas quatro (`x-default` = en) e no sitemap. O `seo.py` confere a
+  reciprocidade, o `lang` da pasta e português esquecido em página en/es.
+- Escritas à mão nas três línguas: `privacidade/`, `en/privacy/`, `es/privacidad/` (mudou uma, mude as três). A `404.html` é
+  uma só e troca o texto por JS. Imagem de compartilhamento: `s/img/og.png` (pt), `og-en.png`, `og-es.png`.
+- Só o baterponto tem site em en/es (`site_lang` no produto); nos outros, a página diz que o site está em português. Quando
+  outro produto traduzir o site, acrescente o `site_lang` dele. O `/logar` não aceita idioma pela URL.
 
 ## Logo e cor da corpfy
 - **Logo é PLACEHOLDER** (04/12/2026), em caminhos FIXOS: `s/img/corpfy-logo.svg`,

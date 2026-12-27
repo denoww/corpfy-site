@@ -31,6 +31,11 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
 BASE = 'https://www.corpfy.com/'
+HOMES = {BASE, BASE + 'en/', BASE + 'es/'}  # a mesma home em três línguas (tools/home/idiomas.py)
+# Palavras que só existem em português: numa página en/es são texto que ficou sem traduzir.
+SO_PT = re.compile(r'\b(quem|preço|n[ãa]o|voc[êe]s?|uma|com|em|seu|sua|pelo|pela|ao|à|às|é|são|você|também|'
+                   r'\w+(ção|ções|ões|ão|nh[oa]s?))\b', re.I)
+PODE_PT = re.compile(r'Sistema da Escola|Seu Condomínio|Colégio Exemplo|Português|[\w-]+(\.[\w-]+)+(/[\w-]*)*')
 # O número de produtos NÃO é cravado aqui: a home é gerada de len(P) no tools/home/build.py, e o
 # ItemList tem de bater com as páginas de produto do HTML visível (<article ... id="p-<slug>">).
 # Produto novo entra no build.py e este check acompanha sozinho.
@@ -348,11 +353,42 @@ def confere_http(urls: list[str]) -> None:
                 aviso(f'<loc> {u} respondeu {codigo} (URL nova ou domínio ainda não ligado)')
 
 
+def confere_idioma(arq: Path, bruto: str, visivel: str) -> None:
+    lang = (re.search(r'<html lang="([^"]+)"', bruto) or [None, ''])[1]
+    pasta = arq.relative_to(RAIZ).parts[0]
+    if lang[:2] != (pasta if pasta in ('en', 'es') else 'pt'):
+        falha(f'{rotulo(arq)}: <html lang="{lang}"> não bate com a pasta')
+    if lang[:2] in ('en', 'es'):
+        rotulos = ' '.join(re.findall(r'(?:aria-label|alt|title|content)="([^"]*)"', bruto))
+        rotulos += ' ' + ' '.join(re.findall(r'content:"([^"]*)"', bruto))  # texto posto pelo CSS
+        limpo = PODE_PT.sub(' ', visivel + ' ' + H.unescape(rotulos))
+        achados = {m.group(0) for m in SO_PT.finditer(limpo)}
+        if achados:
+            falha(f'{rotulo(arq)}: texto em português numa página "{lang}": {sorted(achados)[:8]}')
+
+
+def confere_hreflang(alts: dict[str, dict[str, str]]) -> None:
+    """Cada página lista as três línguas e a si mesma, e as outras apontam de volta (senão o Google ignora)."""
+    for url, a in alts.items():
+        if set(a) != {'pt-BR', 'en', 'es', 'x-default'}:
+            falha(f'{url}: hreflang incompleto: {sorted(a)}')
+        elif url not in a.values():
+            falha(f'{url}: hreflang não inclui a própria página')
+        for outra in set(a.values()):
+            if alts.get(outra) != a:
+                falha(f'{url}: hreflang não é recíproco com {outra}')
+
+
+ALTS: dict[str, dict[str, str]] = {}
+
+
 def gravar(urls: list[tuple[str, str]]) -> None:
     linhas = ['<?xml version="1.0" encoding="UTF-8"?>',
-              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for loc, mod in sorted(urls):
-        linhas += ['  <url>', f'    <loc>{loc}</loc>', f'    <lastmod>{mod}</lastmod>', '  </url>']
+        linhas += ['  <url>', f'    <loc>{loc}</loc>', f'    <lastmod>{mod}</lastmod>']
+        linhas += [f'    <xhtml:link rel="alternate" hreflang="{h}" href="{u}"/>' for h, u in ALTS.get(loc, {}).items()]
+        linhas.append('  </url>')
     linhas.append('</urlset>')
     (RAIZ / 'sitemap.xml').write_text('\n'.join(linhas) + '\n', encoding='utf-8')
 
@@ -393,7 +429,9 @@ def main() -> int:
         confere_titulo(arq, bruto, titulos)
         confere_descricao(arq, bruto)
         confere_og(arq, bruto, canonical)
-        if canonical == BASE:
+        confere_idioma(arq, bruto, visivel)
+        ALTS[canonical] = dict(re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"', bruto))
+        if canonical in HOMES:
             confere_home(arq, nos, bruto)
         urls.append((canonical, lastmod(arq)))
 
@@ -402,6 +440,7 @@ def main() -> int:
     if len(urls) != len({u for u, _ in urls}):
         falha('duas páginas declaram o MESMO canonical')
 
+    confere_hreflang(ALTS)
     if not so_confere and not erros:
         gravar(urls)
     if '--http' in sys.argv and not erros:

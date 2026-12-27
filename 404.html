@@ -4,11 +4,11 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Página não encontrada · corpfy</title>
-<meta name="description" content="Esta página não existe. Volte ao início, veja o portfólio com os nove produtos ou fale com a gente no WhatsApp." />
+<meta name="description" content="Esta página não existe. Volte ao início, veja todos os produtos ou fale com a gente no WhatsApp." />
 <meta name="robots" content="noindex, follow" />
 <meta name="theme-color" content="#121212" />
 <meta name="color-scheme" content="dark" />
-<link rel="icon" type="image/svg+xml" href="s/img/favicon.svg" />
+<link rel="icon" type="image/svg+xml" href="/s/img/favicon.svg" />
 <style>
   :root{color-scheme:dark;--cf-fundo:#121212;--cf-texto:#F2F2F2;--cf-suave:#A8A8A8;--cf-borda:#6E6E6E;--cf-foco:#1DB954;--cf-verde:#1DB954;--cf-wa:#0B7A6D;--cf-vis-claro:none;--cf-vis-escuro:block}
   *{box-sizing:border-box}
@@ -31,16 +31,32 @@
 </head>
 <body>
   <main>
-    <img class="so-claro" src="s/img/corpfy-logo.svg" alt="corpfy" width="100" height="34" onerror="this.remove()" />
-    <img class="so-escuro" src="s/img/corpfy-logo-negativo.svg" alt="corpfy" width="117" height="46" onerror="this.remove()" />
+    <img class="so-claro" src="/s/img/corpfy-logo.svg" alt="corpfy" width="100" height="34" onerror="this.remove()" />
+    <img class="so-escuro" src="/s/img/corpfy-logo-negativo.svg" alt="corpfy" width="117" height="46" onerror="this.remove()" />
     <span class="rotulo">Erro 404</span>
     <h1>Esta página não existe.</h1>
-    <p class="sub">Os nove produtos existem, e estão todos a um clique.</p>
+    <p class="sub">Os produtos existem, e estão todos a um clique.</p>
     <nav aria-label="Caminhos">
       <a class="btn prim" href="/">Voltar ao início</a>
-      <a class="btn sec" href="/#janelas">Ver o portfólio</a>
+      <a class="btn sec" href="/#todos">Ver os produtos</a>
       <a class="btn wa" href="https://wa.me/556293043053?text=Ol%C3%A1%2C%20vim%20pelo%20corpfy%20e%20quero%20ajuda%20para%20escolher%20um%20sistema." target="_blank" rel="noopener" aria-label="Falar no WhatsApp com o corpfy (abre em nova aba)">Falar no WhatsApp</a>
     </nav>
   </main>
+<script>
+(function () {
+  var T = {"en": ["en", "Page not found · corpfy", "Error 404", "This page does not exist.", "The products do exist, and they are all one click away.", "Back to home", "See the products", "Chat on WhatsApp", "/en/", "/en/#todos", "https://wa.me/556293043053?text=Hi%2C%20I%20came%20from%20corpfy%20and%20I%20would%20like%20help%20choosing%20a%20system.", "Chat with corpfy on WhatsApp (opens in a new tab)", "Where to go"], "es": ["es", "Página no encontrada · corpfy", "Error 404", "Esta página no existe.", "Los productos sí existen, y están todos a un clic.", "Volver al inicio", "Ver los productos", "Hablar por WhatsApp", "/es/", "/es/#todos", "https://wa.me/556293043053?text=Hola%2C%20vengo%20de%20corpfy%20y%20quiero%20ayuda%20para%20elegir%20un%20sistema.", "Hablar con corpfy por WhatsApp (se abre en otra pestaña)", "Opciones"]}, l = '', S = ['pt', 'en', 'es'], d = document;
+  function b(x) { x = String(x || '').slice(0, 2).toLowerCase(); return S.indexOf(x) > -1 ? x : ''; }
+  l = b((/^\/(en|es)\//.exec(location.pathname) || [])[1]);
+  try { l = l || b(localStorage.getItem('cf_idioma')); } catch (e) {}
+  var ls = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+  for (var i = 0; i < ls.length && !l; i++) l = b(ls[i]);
+  var t = T[l || 'en']; if (!t) return;
+  d.documentElement.lang = t[0]; d.title = t[1];
+  d.querySelector('.rotulo').textContent = t[2]; d.querySelector('h1').textContent = t[3]; d.querySelector('.sub').textContent = t[4];
+  var a = d.querySelectorAll('nav a');
+  for (i = 0; i < 3; i++) { a[i].textContent = t[5 + i]; a[i].href = t[8 + i]; }
+  a[2].setAttribute('aria-label', t[11]); d.querySelector('nav').setAttribute('aria-label', t[12]);
+})();
+</script>
 </body>
 </html>

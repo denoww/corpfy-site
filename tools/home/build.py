@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera o index.html da home ("Guiado", proposta E aprovada em 26/12/2026). Rode: python3 tools/home/build.py
+"""Gera a home em três línguas: index.html (pt), en/index.html e es/index.html ("Guiado", proposta E aprovada em 26/12/2026). Rode: python3 tools/home/build.py
 
 Tudo que conta produto sai de len(P): título, h1, contagens, JSON-LD, FAQ e catálogo. Produto novo
 = um dict a mais em P (e, se quiser, o slug na lista de algum público em FILTROS).
@@ -7,24 +7,29 @@ Tudo que conta produto sai de len(P): título, h1, contagens, JSON-LD, FAQ e cat
 import json, re, urllib.parse, pathlib, html, sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import idiomas  # noqa: E402
 import imagens  # noqa: E402
+from idiomas import T  # noqa: E402
 
 SITE = pathlib.Path(__file__).resolve().parents[2]
-OUT = SITE / 'index.html'
 SRC = pathlib.Path(__file__).parent
 e = html.escape
 
 NUMERO = (SITE / '.whatsapp').read_text().strip()
 WA = f'https://wa.me/{NUMERO}?text='
-WA_GERAL = WA + 'Ol%C3%A1%2C%20vim%20pelo%20corpfy%20e%20quero%20ajuda%20para%20escolher%20um%20sistema.'
 
-def wa_prod(nome):
-    return WA + 'Ol%C3%A1%2C%20quero%20conhecer%20o%20' + urllib.parse.quote(nome) + '%20%28vim%20pelo%20corpfy%29.'
+def wa_txt(url, txt):
+    return url.split('?text=')[0] + '?text=' + urllib.parse.quote(txt, safe='')
+
+def wa_geral():
+    return wa_txt(WA, T('Olá, vim pelo corpfy e quero ajuda para escolher um sistema.'))
+
 
 def fone(url):
     """(62) 9304-3053 a partir do wa.me/55DDDNNNNNNNN (é o que o PDF mostra embaixo de "WhatsApp")."""
     d = re.search(r'wa\.me/55(\d\d)(\d+)', url)
-    return f'({d[1]}) {d[2][:-4]}-{d[2][-4:]}'
+    local = f'{d[2][:-4]}-{d[2][-4:]}'
+    return f'({d[1]}) {local}' if idiomas.ATUAL == 'pt' else f'+55 {d[1]} {local}'
 
 # ---------------------------------------------------------------- fotos
 MIDIA = 'tools/propostas/home-v2/midia/'
@@ -48,7 +53,7 @@ P = [
       st='novo', st_txt='Novo · primeiros clientes', cat='Robôs de WhatsApp', iso='2026-12-04', data='dez 2026', pub_txt='Salão e consultório',
       desc='Cobre a falta de profissional no salão pelo WhatsApp: oferece o turno de quem faltou à equipe e confirma a cobertura.',
       preco='Orçado depois do diagnóstico.',
-      wa=WA + 'Ol%C3%A1%2C%20quero%20conhecer%20a%20Fada%20para%20o%20meu%20sal%C3%A3o%20ou%20consult%C3%B3rio%20%28vim%20pelo%20corpfy%29.',
+      wa_msg='Olá, quero conhecer a Fada para o meu salão ou consultório (vim pelo corpfy).',
       manchete='Cobre a falta de profissional no salão',
       lede='Cobre a falta de profissional no salão pelo WhatsApp: oferece o turno de quem faltou à equipe e confirma a cobertura. Abrindo os primeiros clientes.',
       itens=['Cobre a falta de profissional no salão pelo WhatsApp.', 'Oferece o turno de quem faltou à equipe.', 'Confirma a cobertura.'],
@@ -58,7 +63,6 @@ P = [
       st=None, st_txt=None, cat='Gestão escolar', iso=None, data=None, pub_txt='Colégios particulares: Educação Infantil, Fundamental e Médio',
       desc='Gestão escolar para colégios particulares: catraca com rosto ou digital, chamada pronta, boletim e aviso à família.',
       preco='Orçado no WhatsApp.',
-      wa=WA + 'Ol%C3%A1%2C%20quero%20conhecer%20o%20Sistema%20da%20Escola%20%28vim%20pelo%20corpfy%29.',
       manchete='A escola inteira, num sistema só',
       lede='Gestão escolar para colégios particulares: catraca com rosto ou digital, chamada pronta, boletim e aviso à família. A implantação é acompanhada pela equipe, do equipamento do portão aos primeiros dias de aula.',
       itens=['Catraca com rosto ou digital, que abre de verdade: não é só registro de presença.', 'A chamada é montada pela entrada, e o professor confere.',
@@ -112,7 +116,7 @@ P = [
       itens=['Uma caixa de entrada única junta WhatsApp (quantos números quiser), chat do site e Telegram.', 'O robô passa para o humano com o histórico inteiro: o cliente não repete.',
              'A fila se distribui sozinha: rodízio, menos carregado, ou puxar na mão.', 'Dois relógios de SLA marcam em vermelho quem está esperando demais.'],
       foto=MIDIA + 'p-009-057.jpg', foco='55% 35%', mini=MIDIA + 'p-009-059.jpg'),
- dict(slug='baterponto', nome='baterponto', cor='#7C3AED', claro='#A97DF3', site='https://www.baterponto.app', logar='https://baterponto.corpfy.com/logar', host='baterponto.corpfy.com',
+ dict(slug='baterponto', nome='baterponto', cor='#7C3AED', claro='#A97DF3', site='https://www.baterponto.app', site_lang={'en': 'https://www.baterponto.app/en/', 'es': 'https://www.baterponto.app/es/'}, logar='https://baterponto.corpfy.com/logar', host='baterponto.corpfy.com',
       st='no-ar', st_txt='No ar · app iOS e Android', cat='Ponto eletrônico', iso='2026-07-10', data='jul 2026', pub_txt='Empresa e condomínio',
       desc='Ponto no celular do funcionário, com o comprovante na tela no mesmo segundo. Grátis até 2 pessoas.',
       preco='Grátis até 2 pessoas.',
@@ -131,7 +135,7 @@ P = [
       itens=['Câmeras da casa no celular, ao vivo e gravadas.', 'Gravação por movimento na nuvem, com linha do tempo de 24h.',
              'Vizinhança compartilhada por opt-in: a câmera é privada por padrão.', 'Aplicativo para Android, no Google Play.'],
       foto=MIDIA + 'p-011-069.jpg', foco='60% 50%', mini=MIDIA + 'p-011-071.jpg'),
- dict(slug='seucondominio', wa='https://wa.me/556231429759?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20Seu%20Condom%C3%ADnio%20%28vim%20pelo%20corpfy%29.', nome='Seu Condomínio', cor='#00789f', claro='#4A9FBB', site='https://www.seucondominio.com.br', logar='https://condominio.corpfy.com/logar', host='condominio.corpfy.com',
+ dict(slug='seucondominio', wa='https://wa.me/556231429759?text=', nome='Seu Condomínio', cor='#00789f', claro='#4A9FBB', site='https://www.seucondominio.com.br', logar='https://condominio.corpfy.com/logar', host='condominio.corpfy.com',
       st='no-ar', st_txt='No ar', cat='Condomínio e administradora', iso=None, data=None, pub_txt='Condomínio e administradora',
       desc='Sistema de condomínio e administradora: financeiro, portaria, app do morador e assembleia online.',
       preco=None,
@@ -150,16 +154,15 @@ P = [
 ]
 SELO = {'novo': 'Novo', 'piloto': 'Em piloto', 'no-ar': 'No ar'}
 N = len(P)
-EXTENSO = ['zero', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez', 'onze', 'doze',
-           'treze', 'catorze', 'quinze', 'dezesseis', 'dezessete', 'dezoito', 'dezenove', 'vinte']
-N_EXT = EXTENSO[N] if N < len(EXTENSO) else str(N)
+N_EXT = idiomas.EXTENSO['pt'][N]
 POR_SLUG = {p['slug']: p for p in P}
 
 def acesso(p):
-    return p.get('acesso_rot', 'Entrar'), p.get('acesso_sub', p['host'])
+    return T(p.get('acesso_rot', 'Entrar')), p.get('acesso_sub', p['host'])
 
 def wa_de(p):
-    return p.get('wa') or wa_prod(p['nome'])
+    msg = T(p['wa_msg']) if p.get('wa_msg') else T('Olá, quero conhecer o {x} (vim pelo corpfy).', x=p['nome'])
+    return wa_txt(p.get('wa') or WA, msg)
 
 # ---------------------------------------------------------------- públicos ("Qual é o seu negócio?")
 # Cada público vira um cartão da 1ª dobra, um chip da seção escolhida e um ?para=<chave>. A lista de slugs vai
@@ -186,7 +189,7 @@ for _f in FILTROS:
     assert set(_f['s']) <= set(POR_SLUG) and len(set(_f['s'])) == len(_f['s']), _f['k']
 
 def plural(n):
-    return f'{n} produto' + ('' if n == 1 else 's')
+    return T('1 produto') if n == 1 else T('{n} produtos', n=n)
 
 # ---------------------------------------------------------------- ícones
 def svg(d, fill=False):
@@ -222,14 +225,14 @@ def cartoes():
     out.append(f'''<li class="esc esc--cli" style="--i:{i}">
       <a class="esc__a" href="#painel-entrar" data-entrar aria-controls="painel-entrar" aria-expanded="false">
         <span class="esc__icos" aria-hidden="true"><svg class="esc__big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 16l4-4-4-4M14 12H4"/></svg></span>
-        <span class="esc__rot">Já sou cliente</span>
-        <span class="esc__nomes">Entrar no meu produto</span>
+        <span class="esc__rot">{T('Já sou cliente')}</span>
+        <span class="esc__nomes">{T('Entrar no meu produto')}</span>
         {ICO_SETA}
       </a></li>''')
     out.append(f'''<li class="esc esc--todos" style="--i:{i + 1}">
-      <a class="esc__a" href="#todos" data-para="todos" aria-label="Ver todos: {plural(N)}">
+      <a class="esc__a" href="#todos" data-para="todos" aria-label="{T('Ver todos')}: {plural(N)}">
         <span class="esc__mosaico" aria-hidden="true">{''.join(icone(p) for p in P)}</span>
-        <span class="esc__rot">Ver todos</span>
+        <span class="esc__rot">{T('Ver todos')}</span>
         <span class="esc__nomes">{plural(N)}</span>
         {ICO_SETA}
       </a></li>''')
@@ -253,7 +256,7 @@ def indice():
 
 def chips():
     out = [f'<a class="cf-chip" href="#para-{f["k"]}" data-para="{f["k"]}">{f["rot"]}<span class="cf-chip__n" aria-hidden="true">{len(f["s"])}</span></a>' for f in FILTROS]
-    out.append(f'<a class="cf-chip" href="#todos" data-para="todos">Ver todos<span class="cf-chip__n" aria-hidden="true">{N}</span></a>')
+    out.append(f'<a class="cf-chip" href="#todos" data-para="todos">{T('Ver todos')}<span class="cf-chip__n" aria-hidden="true">{N}</span></a>')
     return ''.join(out)
 
 # ---------------------------------------------------------------- página de cada produto (o formato do PDF)
@@ -268,10 +271,10 @@ def midia(p):
     play = ''
     v = p.get('video')
     if v and v.get('fora'):
-        play = (f'<a class="cf-play" href="{v["url"]}" target="_blank" rel="noopener" aria-label="Assistir ao vídeo: {e(v["rot"])} (YouTube, abre em nova aba)"></a>'
+        play = (f'<a class="cf-play" href="{v["url"]}" target="_blank" rel="noopener" aria-label="{e(T('Assistir ao vídeo: {x} (YouTube, abre em nova aba)', x=v["rot"]))}"></a>'
                 f'<span class="rotulo-video cf-play-rotulo" aria-hidden="true">{v["rot"]}</span>')
     elif v:
-        play = (f'<button type="button" class="cf-play" data-video="{v["url"]}" aria-label="Assistir ao vídeo: {e(v["rot"])}, {v["dur"]}"></button>'
+        play = (f'<button type="button" class="cf-play" data-video="{v["url"]}" aria-label="{e(T('Assistir ao vídeo: {x}, {dur}', x=v["rot"], dur=v["dur"]))}"></button>'
                 f'<span class="rotulo-video cf-play-rotulo" aria-hidden="true">{v["rot"]}<time>{v["dur"]}</time></span>')
     return f'''<div class="cf-midia prod__midia" style="--cf-foco:{p.get('foco', '50% 40%')}">
       {foto}
@@ -279,13 +282,16 @@ def midia(p):
       {mini}{play}
     </div>'''
 
+def com_artigo(p):
+    return (p.get('art', 'o') + ' ' if idiomas.ATUAL == 'pt' else '') + p['nome']
+
 def acoes(p, grande=True):
     wa = wa_de(p)
     rot, sub = acesso(p)
-    host_site = p['site'].split('://', 1)[1]
+    host_site = p['site'].split('://', 1)[1].rstrip('/')
     return f'''<div class="cf-acoes">
-      <a class="cf-bt cf-bt--wa{' cf-bt--grande' if grande else ''}" href="{wa}" target="_blank" rel="noopener" aria-label="WhatsApp sobre {p.get('art', 'o')} {e(p['nome'])}, {fone(wa)} (abre em nova aba)">{ICO_WA}<span class="cf-bt__txt">WhatsApp<span class="cf-bt__sub">{fone(wa)}</span></span></a>
-      <a class="cf-bt cf-bt--fantasma" href="{p['site']}" target="_blank" rel="noopener" aria-label="Site {'da' if p.get('art') == 'a' else 'do'} {e(p['nome'])}, {host_site} (abre em nova aba)">{ICO_SITE}<span class="cf-bt__txt">Site<span class="cf-bt__sub">{host_site}</span></span></a>
+      <a class="cf-bt cf-bt--wa{' cf-bt--grande' if grande else ''}" href="{wa}" target="_blank" rel="noopener" aria-label="{e(T('WhatsApp sobre {x}, {fone} (abre em nova aba)', x=com_artigo(p), fone=fone(wa)))}">{ICO_WA}<span class="cf-bt__txt">WhatsApp<span class="cf-bt__sub">{fone(wa)}</span></span></a>
+      <a class="cf-bt cf-bt--fantasma" href="{p['site']}" target="_blank" rel="noopener" aria-label="{e(T('Site: {x}, {host} (abre em nova aba)', x=p['nome'], host=host_site))}">{ICO_SITE}<span class="cf-bt__txt">{T('Site')}<span class="cf-bt__sub">{host_site}</span></span></a>
       <a class="cf-bt cf-bt--fantasma" href="{p['logar']}" aria-label="{rot}, {e(p['nome'])}">{ICO_ENTRAR}<span class="cf-bt__txt">{rot}<span class="cf-bt__sub">{sub}</span></span></a>
     </div>'''
 
@@ -293,21 +299,24 @@ def demos(p):
     if not p.get('demos'):
         return ''
     cs = ''.join(
-        f'<a class="cf-demo" href="https://www.youtube.com/watch?v={yt}" target="_blank" rel="noopener" aria-label="Demonstração para {papel.lower()}: {e(tit)} (YouTube, abre em nova aba)">'
+        f'<a class="cf-demo" href="https://www.youtube.com/watch?v={yt}" target="_blank" rel="noopener" aria-label="{e(T('Demonstração para {papel}: {x} (YouTube, abre em nova aba)', papel=papel.lower(), x=tit))}">'
         f'<span class="cf-demo__poster">{imagens.img(MIDIA + arq, nome_foto(arq), "(min-width: 1024px) 190px, 45vw")}<span class="cf-play cf-play--peq" aria-hidden="true"></span></span>'
         f'<span class="cf-olho cf-olho--neutro">{papel}</span><span class="demo__t">{tit}</span></a>'
         for papel, tit, yt, arq in p['demos'])
-    return f'<div class="prod__demos"><p class="cf-olho cf-olho--produto">Demonstrações por papel</p><div class="demos">{cs}</div></div>'
+    return f'<div class="prod__demos"><p class="cf-olho cf-olho--produto">{T('Demonstrações por papel')}</p><div class="demos">{cs}</div></div>'
 
 def artigo(p):
     s = p['slug']
     fonte = p.get('fonte', 'site atual — cartão do ' + p['nome'] + ' (descrição, categoria, data, status e preço iguais ao cartão anterior)')
-    selo = f'<span class="cf-selo cf-selo--{p["st"]}">{SELO[p["st"]]}</span>' if p['st'] else ''
+    selo = f'<span class="cf-selo cf-selo--{p["st"]}">{T(SELO[p["st"]])}</span>' if p['st'] else ''
     itens = ''
     if p.get('itens'):
         itens = '<ol class="prod__itens" role="list">' + ''.join(
             f'<li class="cf-item"><span class="cf-item__n">{n:02d}</span><span>{t}</span></li>' for n, t in enumerate(p['itens'], 1)) + '</ol>'
     preco = f'<p class="cf-preco">{p["preco"]}</p>' if p.get('preco') else ''
+    aviso = ''  # fora do pt: o que o clique abre ainda está em português (só o baterponto tem site em en/es)
+    if idiomas.ATUAL != 'pt' and not p.get('site_lang'):
+        aviso = f'<p class="cf-meta prod__pt">{T("Site e vídeo em português." if p.get("video") else "Site em português.")}</p>'
     return f'''
 <article class="prod cf-p--{s}" id="p-{s}" data-slug="{s}" aria-labelledby="t-{s}">
   {midia(p)}
@@ -329,6 +338,7 @@ def artigo(p):
     <div class="prod__pe">
       {preco}
       {acoes(p)}
+      {aviso}
     </div>
   </div>
 </article>'''
@@ -337,7 +347,7 @@ def catalogo():
     out = []
     for i, p in enumerate(P):
         rot, _ = acesso(p)
-        selo = f'<span class="cf-cartao__canto"><span class="cf-selo cf-selo--{p["st"]}">{SELO[p["st"]]}</span></span>' if p['st'] else ''
+        selo = f'<span class="cf-cartao__canto"><span class="cf-selo cf-selo--{p["st"]}">{T(SELO[p["st"]])}</span></span>' if p['st'] else ''
         foto = ''
         if p.get('foto'):
             foto = (f'<div class="cf-midia cf-midia--no-cartao cf-cartao__midia" style="--cf-foco:{p.get("foco", "50% 40%")}">'
@@ -350,7 +360,7 @@ def catalogo():
       <p class="cf-cartao__cat">{p['cat']}</p>
       <p class="cf-cartao__txt">{p['desc']}</p> <!-- fonte: site atual — descrição do cartão do {p['nome']} -->
       <div class="cf-cartao__pe">
-        <a class="cf-bt cf-bt--wa" href="{wa_de(p)}" target="_blank" rel="noopener" aria-label="WhatsApp sobre {p.get('art', 'o')} {e(p['nome'])} (abre em nova aba)">{ICO_WA}WhatsApp</a>
+        <a class="cf-bt cf-bt--wa" href="{wa_de(p)}" target="_blank" rel="noopener" aria-label="{e(T('WhatsApp sobre {x} (abre em nova aba)', x=com_artigo(p)))}">{ICO_WA}WhatsApp</a>
         <a class="cf-bt cf-bt--fantasma" href="{p['logar']}" aria-label="{rot}, {e(p['nome'])}">{rot}</a>
       </div>
     </div>
@@ -358,27 +368,27 @@ def catalogo():
     return ''.join(out)
 
 # ---------------------------------------------------------------- dúvidas
-FAQ = [
+FAQ_PT = [
  ('O corpfy investe em startups?', 'Não. O corpfy não investe dinheiro em empresas e não recebe projetos de fora. Ele cria os próprios produtos, todos sobre o mesmo motor. Se você tem um problema de negócio que nenhum sistema resolve, conte no WhatsApp: o próximo produto pode sair dele.'),
  ('Já sou cliente. Onde eu entro?', 'Cada produto tem a sua entrada, no endereço produto.corpfy.com/logar: condominio, baterponto, atendeaqui, acompanhaobra, tv, vendeaqui, hospedagem e fada. O Sistema da Escola entra por app.sistemadaescola.com.br, e o Seevia é um app para Android. No portfólio, cada cartão tem o botão Entrar.'),
  ('Quanto custa?', 'Cada produto tem o seu preço. Vários começam grátis: o baterponto até 2 pessoas, o atendeaqui com 1 atendente, o vendeaqui para 1 usuário, a primeira obra no acompanhaobra e as 2 primeiras unidades no reservarhospedagem. O Corpflix é sob orçamento, a Fada é orçada depois do diagnóstico, e o Sistema da Escola é orçado no WhatsApp.'),
  ('Os produtos são de empresas diferentes?', 'Não. Todos são da mesma empresa e rodam no mesmo motor. Cada um tem nome, site e preço próprios, e você contrata só o que usar.'),
  ('Uso mais de um produto. Tenho um login só?', 'Não. Cada produto tem a sua entrada, e não existe pacote com todos. Você entra em cada um pelo endereço dele.'),
- ('O que é o motor?', f'É o sistema próprio sobre o qual os {N_EXT} produtos são construídos. A primeira linha dele foi escrita em 2012, e hoje ele roda sistemas usados todos os dias.'),
+ ('O que é o motor?', 'É o sistema próprio sobre o qual os {n_ext} produtos são construídos. A primeira linha dele foi escrita em 2012, e hoje ele roda sistemas usados todos os dias.'),
  ('Não sei qual produto serve para mim. E agora?', 'Chame no WhatsApp e conte o que acontece no seu negócio. A gente indica o produto certo, ou diz com franqueza que nenhum resolve ainda.'),
 ]
 
 def jsonld():
     itens = []
     for n, p in enumerate(P, 1):
-        d = ('Em piloto. ' if p['st'] == 'piloto' else '') + p['desc']
+        d = (T('Em piloto. ') if p['st'] == 'piloto' else '') + p['desc']
         itens.append({'@type': 'ListItem', 'position': n, 'item': {'@type': 'Service', 'name': p['nome'], 'url': p['site'], 'description': d}})
     g = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'Organization', '@id': 'https://www.corpfy.com/#org', 'name': 'corpfy', 'url': 'https://www.corpfy.com/',
          'logo': 'https://www.corpfy.com/s/img/corpfy-logo.svg',
-         'description': f'Casa de produtos de software: {N_EXT} produtos, cada um para um problema, todos sobre o mesmo motor próprio.',
+         'description': T('Casa de produtos de software: {n_ext} produtos, cada um para um problema, todos sobre o mesmo motor próprio.', n_ext=N_EXT),
          'contactPoint': {'@type': 'ContactPoint', 'telephone': f'+{NUMERO}', 'contactType': 'sales', 'availableLanguage': 'pt-BR'}},
-        {'@type': 'ItemList', '@id': 'https://www.corpfy.com/#portfolio', 'name': 'Portfólio do corpfy', 'numberOfItems': N, 'itemListElement': itens},
+        {'@type': 'ItemList', '@id': 'https://www.corpfy.com/#portfolio', 'name': T('Portfólio do corpfy'), 'numberOfItems': N, 'itemListElement': itens},
         {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in FAQ]},
     ]}
     return json.dumps(g, ensure_ascii=False, separators=(',', ':'))
@@ -404,8 +414,47 @@ def sem_notas(t):
     assert '<!--' not in t and '/*' not in t, 'sobrou comentário no HTML publicado'
     return t
 
-def main():
+CAMPOS = ('cat', 'pub_txt', 'desc', 'preco', 'manchete', 'lede')
+
+def traduzir(p):
+    """Cópia do produto na língua atual (nome de marca, cores, links e fotos não mudam)."""
+    q = dict(p)
+    for c in CAMPOS:
+        if p.get(c):
+            q[c] = T(p[c])
+    if p.get('itens'):
+        q['itens'] = [T(t) for t in p['itens']]
+    if p.get('video'):
+        q['video'] = dict(p['video'], rot=T(p['video']['rot']))
+    if p.get('demos'):
+        q['demos'] = [(T(papel), T(tit), yt, arq) for papel, tit, yt, arq in p['demos']]
+    q['site'] = p.get('site_lang', {}).get(idiomas.ATUAL, p['site'])
+    return q
+
+P_PT, FILTROS_PT = P, FILTROS
+URL = 'https://www.corpfy.com/'
+
+def seletor(cls):
+    """Links das três línguas. O idioma.js grava a escolha (data-idioma); sem JS são links comuns."""
+    out = []
+    for l in idiomas.LINGUAS:
+        cur = ' aria-current="true"' if l == idiomas.ATUAL else ''
+        out.append(f'<li><a href="/{idiomas.CAMINHO[l]}" data-idioma="{l}" hreflang="{idiomas.HTML_LANG[l]}" lang="{idiomas.HTML_LANG[l]}"{cur}>{idiomas.NOME[l]}</a></li>')
+    return f'<ul class="{cls}">{"".join(out)}</ul>'
+
+def pagina(lingua):
+    global P, FILTROS, POR_SLUG, N_EXT, FAQ
+    idiomas.ATUAL = lingua
+    N_EXT = idiomas.EXTENSO[lingua][N]
+    P = [traduzir(p) for p in P_PT]
+    POR_SLUG = {p['slug']: p for p in P}
+    FILTROS = [dict(f, rot=T(f['rot'])) for f in FILTROS_PT]
+    FAQ = [(T(q), T(a, n_ext=N_EXT) if '{' in a else T(a)) for q, a in FAQ_PT]
+    num = {'n': N, 'n_ext': N_EXT, 'N': N_EXT[:1].upper() + N_EXT[1:]}
+
     t = (SRC / 'template.html').read_text()
+    # [[frase]] no template = texto da página, traduzido pelo idiomas.py
+    t = re.sub(r'\[\[(.+?)\]\]', lambda m: T(m[1], **(num | {'fone': fone(WA)})) if '{' in m[1] else T(m[1]), t)
     entrar = ''.join(
         f'<li><a href="{p["logar"]}" class="cf-p--{p["slug"]}">{icone(p)}<span class="em__n">{p["nome"]}</span><span class="em__s">{acesso(p)[1]}</span></a></li>'
         for p in ([q for q in P if q['slug'] == 'seucondominio'] + [q for q in P if q['slug'] != 'seucondominio']))
@@ -415,21 +464,42 @@ def main():
     faq = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details> <!-- fonte: site atual — FAQ (mesmo texto) -->' for q, a in FAQ)
     pub = {f['k']: {'rot': f['rot'], 's': f['s']} for f in FILTROS}
     nomes = {p['slug']: p['nome'] for p in P}
+    # frases que o JS monta; {n} e {x} são trocados no navegador
+    txt = {'um': T('1 produto'), 'varios': T('{n} produtos'), 'tambem_para': T('Também para {x}'), 'tambem': T('Também:'),
+           'wa': T('WhatsApp sobre {x} (abre em nova aba)')}
+    hreflang = '\n'.join(f'<link rel="alternate" hreflang="{h}" href="{URL}{idiomas.CAMINHO[l]}" />'
+                         for h, l in [(idiomas.HTML_LANG[l], l) for l in idiomas.LINGUAS] + [('x-default', 'en')])
+    og_alt = '\n'.join(f'<meta property="og:locale:alternate" content="{idiomas.OG_LOCALE[l]}" />' for l in idiomas.LINGUAS if l != lingua)
     rep = {
+        '%%LANG%%': idiomas.HTML_LANG[lingua], '%%LG%%': lingua.upper(), '%%LINGUA%%': idiomas.NOME[lingua], '%%URL%%': URL + idiomas.CAMINHO[lingua],
+        '%%HREFLANG%%': hreflang, '%%OG_LOCALE%%': idiomas.OG_LOCALE[lingua], '%%OG_ALT%%': og_alt,
+        '%%OG_IMG%%': 's/img/og.png' if lingua == 'pt' else f's/img/og-{lingua}.png',
+        '%%IDIOMAS_TOPO%%': seletor('em__id'), '%%IDIOMAS_RODAPE%%': seletor('rp__id'), '%%PRIVACIDADE%%': idiomas.PRIVACIDADE[lingua],
+        '%%PERGUNTA%%': re.sub(r'([¿?])', r'<span>\1</span>', T('Qual é o seu negócio?')),
         '%%MARCAS%%': marcas_css(), '%%JSONLD%%': jsonld(),
-        '%%N%%': str(N), '%%N_EXT%%': N_EXT, '%%N_EXT_CAP%%': N_EXT[:1].upper() + N_EXT[1:],
         '%%CARTOES%%': cartoes(), '%%PAINEL_ENTRAR%%': painel_entrar(), '%%INDICE%%': indice(), '%%CHIPS%%': chips(),
         '%%PRODUTOS%%': ''.join(artigo(p) for p in P), '%%CATALOGO%%': catalogo(),
         '%%ENTRAR%%': entrar, '%%RODAPE%%': rodape, '%%FAQ%%': faq,
         '%%PUB_JSON%%': json.dumps(pub, ensure_ascii=False), '%%NOMES_JSON%%': json.dumps(nomes, ensure_ascii=False),
-        '%%WA_GERAL%%': WA_GERAL, '%%WA_FONE%%': fone(WA_GERAL), '%%ICO_WA%%': ICO_WA, '%%ICO_ENTRAR%%': ICO_ENTRAR,
+        '%%TXT_JSON%%': json.dumps(txt, ensure_ascii=False),
+        '%%WA_GERAL%%': wa_geral(), '%%WA_FONE%%': fone(WA), '%%ICO_WA%%': ICO_WA, '%%ICO_ENTRAR%%': ICO_ENTRAR,
     }
     for k, v in rep.items():
         t = t.replace(k, v)
     assert '%%' not in t, re.findall(r'%%\w+%%', t)
-    t = sem_notas(t)
-    OUT.write_text(t)
+    assert '[[' not in t, re.findall(r'\[\[.{0,60}', t)
+    if lingua != 'pt':  # /en/ e /es/ são pastas: o caminho relativo dos arquivos vira absoluto
+        t = re.sub(r'(?<=["\s])(?=(?:s/img|assets|portfolio)/|llms\.txt"|sitemap\.xml")', '/', t)
+    return sem_notas(t)
+
+def main():
+    prontas = {l: pagina(l) for l in idiomas.LINGUAS}
+    idiomas.confere()
+    for l, t in prontas.items():
+        out = SITE / idiomas.CAMINHO[l] / 'index.html'
+        out.parent.mkdir(exist_ok=True)
+        out.write_text(t)
+        print(out, len(t.encode()), 'bytes')
     imagens.limpar()
-    print(OUT, len(t.encode()), 'bytes')
 
 main()
