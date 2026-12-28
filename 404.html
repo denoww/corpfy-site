@@ -47,9 +47,11 @@
   var T = {"en": ["en", "Page not found · corpfy", "Error 404", "This page does not exist.", "The products do exist, and they are all one click away.", "Back to home", "See the products", "Chat on WhatsApp", "/en/", "/en/#todos", "https://wa.me/556293043053?text=Hi%2C%20I%20came%20from%20corpfy%20and%20I%20would%20like%20help%20choosing%20a%20system.", "Chat with corpfy on WhatsApp (opens in a new tab)", "Where to go"], "es": ["es", "Página no encontrada · corpfy", "Error 404", "Esta página no existe.", "Los productos sí existen, y están todos a un clic.", "Volver al inicio", "Ver los productos", "Hablar por WhatsApp", "/es/", "/es/#todos", "https://wa.me/556293043053?text=Hola%2C%20vengo%20de%20corpfy%20y%20quiero%20ayuda%20para%20elegir%20un%20sistema.", "Hablar con corpfy por WhatsApp (se abre en otra pestaña)", "Opciones"]}, l = '', S = ['pt', 'en', 'es'], d = document;
   function b(x) { x = String(x || '').slice(0, 2).toLowerCase(); return S.indexOf(x) > -1 ? x : ''; }
   l = b((/^\/(en|es)\//.exec(location.pathname) || [])[1]);
-  try { l = l || b(localStorage.getItem('cf_idioma')); } catch (e) {}
-  var ls = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
-  for (var i = 0; i < ls.length && !l; i++) l = b(ls[i]);
+  var ls = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language], dev = '', i;
+  for (i = 0; i < ls.length && !dev; i++) dev = b(ls[i]);
+  // Mesma regra do assets/idioma.js: a escolha gravada ("<escolha>|<aparelho>") só vale com o aparelho no mesmo idioma.
+  try { var g = String(localStorage.getItem('cf_idioma') || '').split('|'); if (g.length === 2 && g[1] === dev) l = l || b(g[0]); } catch (e) {}
+  l = l || dev;
   var t = T[l || 'en']; if (!t) return;
   d.documentElement.lang = t[0]; d.title = t[1];
   d.querySelector('.rotulo').textContent = t[2]; d.querySelector('h1').textContent = t[3]; d.querySelector('.sub').textContent = t[4];

@@ -28,7 +28,11 @@ A `privacidade/index.html` afirma que o site não carrega analytics, pixel, font
   **frase nova ou mudada sem tradução derruba o build** e ele lista o que falta. Inglês dos EUA, espanhol da Colômbia com "tú",
   termos do glossário do ERP (`config/i18n/glossario/`). fr/it só quando o Rodrigo liberar.
 - **`assets/idioma.js`** (molde do baterponto-site), síncrono no `<head>`, DEPOIS dos `<link hreflang>`. Ordem: `?lang=xx` >
-  escolha gravada (`localStorage` `cf_idioma`; aí não redireciona) > `navigator.languages` > en. Robô nunca é redirecionado.
+  escolha gravada > `navigator.languages` > en. Robô nunca é redirecionado. A escolha fica em `localStorage` `cf_idioma`
+  como `<escolha>|<idioma do aparelho na hora>` e **vai** para a página dela; só vale enquanto o aparelho estiver no mesmo
+  idioma. ☠️ Até 28/12/2026 a escolha gravada fazia o script **não redirecionar**: quem clicou EN uma vez e voltava em
+  www.corpfy.com caía em português, e quem clicou PT num aparelho em inglês ficava preso no português mesmo trocando o
+  idioma do aparelho (valor antigo, só `pt`, agora é ignorado). A `404.html` repete a regra: mudou uma, mude a outra.
   Seletor no topo e no rodapé (`data-idioma`), que mantém `?para=`/`?p=`.
 - SEO: canonical para a própria página, hreflang recíproco nas quatro (`x-default` = en) e no sitemap. O `seo.py` confere a
   reciprocidade, o `lang` da pasta e português esquecido em página en/es.
